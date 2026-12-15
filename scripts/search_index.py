@@ -20,6 +20,21 @@ SITEMAP = BASE + "/sitemap.xml"
 
 
 def http(url, payload=None):
+    # Retry only idempotent reads. A timed-out POST may already have arrived.
+    if payload is not None:
+        return request(url, payload)
+    for attempt in range(3):
+        try:
+            status, body = request(url)
+            if status not in (408, 500, 502, 503, 504) or attempt == 2:
+                return status, body
+        except RuntimeError:
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
+
+
+def request(url, payload=None):
     # Supply the public IndexNow ownership proof through stdin, never log it.
     config = "url = " + json.dumps(url) + "\n"
     if payload:
