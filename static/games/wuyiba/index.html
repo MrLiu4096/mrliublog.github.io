@@ -55,12 +55,62 @@ dialog .close{border:0;margin-top:14px}
 @keyframes kick{30%{scale:1.08;rotate:-3deg}}
 .yell .face{animation:shout .33s}
 .emphasis{animation:kick .3s}
-@media(orientation:landscape) and (max-height:560px){main{width:320px}}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{width:min(548px,95vw,max(280px,54svh),98%);min-width:0}
+nav span{font-weight:700}
+nav button,nav a{min-height:36px;display:flex;align-items:center;font-size:clamp(14px,3.6cqw,18px);color:#59554f}
+nav button{margin:0 5cqw 0 auto}
+#board{border-radius:clamp(14px,3cqw,24px)}
+footer{width:90%;gap:1cqw}
+footer button{min-width:0;flex:1;min-height:36px}
+kbd{font:600 .75em/1.3 system-ui;border:1px solid;border-radius:.4em;display:inline-block;padding:.1em .38em;opacity:.83;vertical-align:.1em}
+#keys kbd{display:block;width:fit-content;margin:0 auto .2em;font-size:.65em}
+#keys button{line-height:1.2}
+button:disabled{opacity:.65;cursor:default}
+dialog{border-radius:18px;max-height:92svh;overflow:auto}
+dialog h3{margin-bottom:10px}
+#guide p{text-align:left;margin:10px 0;font-size:15px;line-height:1.7}
+#guide .close,#break .close{background:var(--chalk);color:var(--bg);width:100%;font-weight:700}
+#break .close{margin-top:8px}
+body:has(dialog[open]) #scene *{animation-play-state:paused}
+@media(pointer:coarse){main kbd,#keys kbd{display:none}}
+@media(min-width:720px) and (min-aspect-ratio:6/5), (orientation:landscape) and (max-height:560px) and (min-width:470px){
+ main{width:min(960px,94vw,143svh,98%)}
+ nav{margin:0 1cqw 1.3cqw;font-size:clamp(18px,3cqw,29px)}
+ nav button,nav a{font-size:clamp(14px,2cqw,18px)}
+ #board{display:grid;grid-template-columns:62% 38%;grid-template-rows:auto auto auto 1fr auto;align-items:center;padding:2.5cqw 0}
+ .row,.meter,h2,#scene,#hint{grid-column:1}
+ .row{height:3.3cqw;margin:0 5cqw;font-size:2.2cqw}
+ #clock{font-size:2.8cqw}
+ .meter{height:1.8cqw;margin:1.2cqw 5cqw 0}
+ #fill:after{width:.48cqw;right:-.9cqw;border-left-width:.9cqw}
+ h2{font-size:3.4cqw;line-height:4.3cqw;margin:1.7cqw 0 0}
+ #scene{width:89%;margin:auto}
+ #hint{font-size:2.25cqw;height:3cqw;line-height:3cqw;margin:1cqw 0 0}
+ .keys,footer{grid-column:2;margin:0 3.4cqw 0 1.8cqw;width:auto}
+ .keys{grid-row:1/5;flex-direction:column;align-items:stretch;align-self:stretch;gap:1.8cqw;padding:1.5cqw 0 2.5cqw}
+ .keys button{height:auto;border-radius:2cqw;font-size:3cqw;border-width:.34cqw;position:relative}
+ #keys kbd{position:absolute;left:1.6cqw;top:50%;transform:translateY(-50%);font-size:1.7cqw}
+ #result button{font-size:2.55cqw}
+ footer{grid-row:5;height:4.1cqw;gap:1cqw;font-size:1.95cqw;white-space:nowrap}
+ footer button{height:auto;min-height:6cqw;flex:auto}
+ footer kbd{display:none}
+ #pick{margin-top:1.3cqw;font-size:2.2cqw;height:5.6cqw;min-height:32px}
+}
+@media(max-height:440px) and (orientation:landscape){
+ main{width:min(95vw,133svh,98%);padding:2px 0}
+ nav{font-size:16px;margin-bottom:3px}
+ nav button,nav a{min-height:25px;font-size:13px}
+ #pick{font-size:14px;margin-top:4px}
+ footer{font-size:clamp(11px,2.4cqw,14px)}
+ dialog{padding:12px}
+ .choices svg{max-height:32svh}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
 <body>
 <main>
-<nav><span>吴一把</span><a href="https://www.ljx1.com/">回博客 ›</a></nav>
+<nav><span>吴一把</span><button id="how" aria-keyshortcuts="?">玩法与按键</button><a href="https://www.ljx1.com/">回博客 ›</a></nav>
 <section id="board">
 <div class="row"><span>我方</span><span id="clock">30s</span><span>对手</span></div>
 <div class="meter" role="meter" aria-label="我方气势" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div id="fill"></div></div>
@@ -70,12 +120,18 @@ dialog .close{border:0;margin-top:14px}
 <path id="bolt" d="M280 190l-14 21 13-1-10 21" fill="none"/>
 </svg>
 <div id="hint">点任意一句，开始吵架</div>
-<div class="keys" id="keys"><button>老吴！</button><button>内个内个</button><button>哈——！</button></div>
+<div class="keys" id="keys"><button aria-keyshortcuts="1 Q"><kbd>1 · Q</kbd>老吴！</button><button aria-keyshortcuts="2 W"><kbd>2 · W</kbd>内个内个</button><button aria-keyshortcuts="3 E"><kbd>3 · E</kbd>哈——！</button></div>
 <div class="keys" id="result" hidden><button class="again">再吴一把</button><button id="details">查看本局 · 分享</button></div>
-<footer><button id="sound" aria-pressed="true">音效已开</button><button id="reset">重新吵架</button></footer>
+<footer><button id="sound" aria-pressed="true" aria-keyshortcuts="M"><span>音效已开</span> <kbd>M</kbd></button><button id="freeze" aria-keyshortcuts="Space">暂停</button><button id="reset" aria-keyshortcuts="R">重新吵架 <kbd>R</kbd></button></footer>
 </section>
-<button id="pick">选猫再吴一把</button>
+<button id="pick" aria-keyshortcuts="C">选猫再吴一把 <kbd>C</kbd></button>
 </main>
+<dialog id="guide" aria-labelledby="rules"><h3 id="rules">怎么玩</h3>
+<p>点任意一句开吵。换着喊能涨气势，对手开口时按「哈——！」就能打断。气势拉满先赢，30 秒到时气势高的猫赢。</p>
+<p><kbd>1</kbd> 或 <kbd>Q</kbd> 老吴！　<kbd>2</kbd> 或 <kbd>W</kbd> 内个内个<br><kbd>3</kbd> 或 <kbd>E</kbd> 哈——！</p>
+<p><kbd>空格</kbd> 暂停或继续　<kbd>M</kbd> 音效<br><kbd>R</kbd> 重开　<kbd>C</kbd> 选猫　<kbd>?</kbd> 玩法<br>选猫时按数字 1–3，或用方向键选中再按回车。按 Esc 返回。</p>
+<button class="close">知道了</button></dialog>
+<dialog id="break" aria-label="已暂停"><h3>休息一下</h3><button class="close">继续吵架</button></dialog>
 <dialog id="select"><h3>选猫再吴一把</h3><div class="choices"></div><button class="close">返回</button></dialog>
 <dialog id="report"><h3></h3><p></p><button id="copy">分享战绩</button><button class="close">返回</button></dialog>
 <script>
@@ -186,7 +242,7 @@ function normal(){
 }
 function reset(){
  clearInterval(timer);stopVoice(0);stopVoice(1);
- phase='ready';score=50;last=reply=-Infinity;lastKey=-1;counts=[0,0,0];blocks=streak=0;paused=null;
+ $('#freeze').disabled=true;phase='ready';score=50;last=reply=-Infinity;lastKey=-1;counts=[0,0,0];blocks=streak=0;paused=null;
  $('#board').classList.remove('over');$('#keys').hidden=false;$('#result').hidden=true;
  $('#clock').textContent='30s';$('#bolt').style.display='';
  keys.forEach(b=>{clearTimeout(b.timer);b.className=''});
@@ -194,7 +250,7 @@ function reset(){
  hint.textContent='点任意一句，开始吵架';
 }
 function finish(now){
- phase='over';clearInterval(timer);
+ $('#freeze').disabled=true;phase='over';clearInterval(timer);
  $('#board').classList.add('over');$('#keys').hidden=true;$('#result').hidden=false;
  $('#clock').textContent=score+' / '+(100-score);
  const win=score>50,draw=score===50;
@@ -233,7 +289,7 @@ function play(k){
  if(phase==='over'||paused!==null||$('dialog[open]'))return;
  const now=performance.now();
  if(phase==='ready'){
-  phase='playing';deadline=now+30000;turn=now+560;timer=setInterval(tick,40);
+  $('#freeze').disabled=false;phase='playing';deadline=now+30000;turn=now+560;timer=setInterval(tick,40);
   $('#bolt').style.display='none';
  }
  tick(now);
@@ -286,7 +342,7 @@ $('#pick').onclick=()=>{
   b.onclick=()=>{chosen=i;$('#select').close();reset()};
   box.append(b);
  });
- $('#select').showModal();pause();
+ $('#select').showModal();box.children[chosen].focus();pause();
 };
 $('#details').onclick=()=>$('#report').showModal();
 $('#copy').onclick=async()=>{
@@ -300,12 +356,44 @@ $('#copy').onclick=async()=>{
 $('#sound').onclick=()=>{
  enabled=!enabled;
  $('#sound').setAttribute('aria-pressed',enabled);
- $('#sound').textContent=enabled?'音效已开':'音效已关';
+ $('#sound span').textContent=enabled?'音效已开':'音效已关';
  if(enabled)sound(0);else{stopVoice(0);stopVoice(1)}
 };
 keys.forEach((b,i)=>b.onclick=()=>play(i));
+$('#how').onclick=()=>{$('#guide').showModal();pause()};
+$('#freeze').onclick=()=>{
+ if(phase!=='playing')return;
+ stopVoice(0);stopVoice(1);
+ $('#break').showModal();pause();
+};
 document.addEventListener('keydown',e=>{
- if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[123]$/.test(e.key))play(Number(e.key)-1);
+ if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||e.defaultPrevented)return;
+ const key=e.key.toLowerCase();
+ const dialog=$('dialog[open]');
+ const digit=/^[123]$/.test(key)?Number(key)-1:-1;
+ if(dialog){
+  if(dialog.id==='select'){
+   const options=$('.choices').children;
+   if(digit>=0){e.preventDefault();if(!e.repeat)options[digit].click()}
+   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+    e.preventDefault();
+    const index=Array.from(options).indexOf(document.activeElement);
+    const step=['ArrowLeft','ArrowUp'].includes(e.key)?-1:1;
+    options[(index+step+options.length)%options.length].focus();
+   }
+  }
+  if(dialog.id==='break'&&key===' '){e.preventDefault();if(!e.repeat)dialog.close()}
+  return;
+ }
+ const n=digit>=0?digit:['q','w','e'].indexOf(key);
+ const commands={m:'#sound',c:'#pick',r:'#reset','?':'#how'};
+ const target=Object.hasOwn(commands,key)?commands[key]:null;
+ if(n>=0||target||(key===' '&&phase==='playing'&&!e.target.matches('button:focus-visible:not(#keys button)'))){
+  e.preventDefault();
+  if(e.repeat)return;
+  if(n>=0){play(n);return}
+  $(target||'#freeze').click();
+ }
 });
 $('.again').onclick=$('#reset').onclick=reset;
 reset();

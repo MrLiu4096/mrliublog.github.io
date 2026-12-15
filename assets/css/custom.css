@@ -1,0 +1,16 @@
+.prose a.cat-game {
+  display:flex; align-items:center; gap:clamp(6px,3vw,16px);
+  max-width:365px; margin:0 auto 1.5rem; padding:12px 16px;
+  color:#fffdf8; background:#393634; text-decoration:none;
+  border:1px solid #ffffff40; border-radius:18px;
+  box-shadow:0 5px 16px #22180820;
+  text-align:left; line-height:1.35; font-size:19px; font-weight:700;
+}
+.cat-game > svg {width:26%; height:auto}
+.cat-game small {display:block; color:#ede5db; font-size:13px; font-weight:400; margin-top:3px}
+.cat-game .cat-start {
+  margin-left:auto; background:#ffe4ad; color:#30261d; padding:9px 13px;
+  display:flex; align-items:center; gap:6px; border-radius:24px; font-size:15px;
+}
+.cat-game:hover .cat-start,.cat-game:focus-visible .cat-start {background:#fff}
+@media(max-width:359px){.prose a.cat-game{padding:10px}.cat-game .cat-start{padding:8px}}
