@@ -265,7 +265,7 @@ function kitty(type,mood,weak=false){
  if(tab)markings=path('M106 42l3 11m12-12v20m16-19-3 11M45 101l16 4m-13 8 13 2m121-10 14-4m-13 14 11-2',4.5);
  if(calico)markings=path(droop?'M48 46l22 4-14 10Z M182 55q-8 16 5 27l-16-6q-9-9-2-20Z':'M63 25l19 17-17 10Z M150 45q18-16 30-21l-1 36q-18 8-29-15Z',3,white,white)+path('M45 105q21 0 21 21',3);
  if(sphinx)markings=path('M97 45q23 10 46 0m-39 9q16 7 32 0m-25 8q9 4 18 0',2.7)+(droop?'':path('M49 26l17 32 10-6m90 0 9 6 16-32',3.2));
- const nose=path('M121 103l7 5 8-5',3.7);
+ const nose=path('M119 103l7 5 7-5',3.7);
  let eyes=path('M81 80q14 6 27 13m40-1 26-13',5.6);
  if(['wide','hiss'].includes(mood)){
   eyes=[95,157].map(x=>`<ellipse cx="${x}" cy="86" rx="13" ry="14" stroke-width="4"/>`+dot(x+3,87,4.7)).join('');
@@ -274,17 +274,20 @@ function kitty(type,mood,weak=false){
  else if(mood==='talk')eyes=path('M83 86h21m43 0h20',5);
  // Leave the cheeks and whiskers clear of the ear patches.
  const cheeks=path('M72 107l-3 5m11-5-3 6m99-6-3 6m11-6-3 5',2.8);
- let mouth=path('M104 114Q124 109 151 113Q150 138 132 138Q114 137 104 114Z',2,white,white)+path('M136 114l5 8 4-8Z',1,ink,ink)+path('M121 135q6-5 15-2',3,ink);
- if(mood==='sad')mouth=path('M115 122q13-12 26 0',4);
- if(down)mouth=path('M118 118q4-5 10 0t10 0',3.6);
- if(['talk','win','smile'].includes(mood))mouth=path('M111 114q15-6 32 0-6 24-32 0Z',2,white,white);
- if(mood==='idle')mouth=path('M111 113q8 11 17-2 8 13 17 2',3.7);
+ // Keep the mouth anchored below the nose even when the head tilts.
+ let mouth;
+ if(down)mouth=path('M116 118q5-5 10 0t10 0',3.6);
+ else if(mood==='sad')mouth=path('M113 122q13-12 26 0',4);
+ else if(mood==='idle')mouth=path('M111 114q7 8 15-2 8 10 15 2',3.7);
+ else if(['talk','win','smile'].includes(mood))mouth=path('M112 114Q126 109 140 114C140 131 114 131 112 114Z',2,white,white);
+ else mouth=path('M105 114Q125 109 147 113C148 127 140 137 128 137C117 137 108 127 105 114Z',2,white,white)
+  +path('M133 114l4 7 4-7Z',1,ink,ink)+path('M120 134q6-5 15-2',3,ink);
  const tail=down?'M62 182Q22 188 16 163Q11 150 22 143Q32 140 31 152':'M56 181C15 186 3 153 22 134Q33 124 26 111';
  const body=down?'M39 174Q45 136 106 133L171 145Q194 175 177 193Q166 202 81 200Q32 203 39 174Z':
  'M43 174Q38 145 79 135L158 129Q183 149 178 178Q176 202 159 201L124 200Q106 204 73 202Q46 201 43 174Z';
  const paws=down?path('M63 188q0-11 19-14 25 0 25 17 0 11-23 11-21 0-21-14Zm70 2q2-15 24-15 21 2 20 15 0 12-22 12-22 0-22-12Z',4.3,white,ink):
  path('M124 200q-4-6 1-13m29 14q-6-5-2-11',3.8);
- const tilt=down?6:mood==='victory'?5:droop?-6:-3;
+ const tilt=down?6:mood==='victory'?2:droop?-6:-2;
  return `<g class="tail">${path(tail,4.6)}</g>
  ${path(body,4.7,white,ink)}
  ${tab?path('M55 162q9 5 15 1m-13 9q8 4 15 0',4):calico?path('M56 157q19 0 21 15t-18 20',3):''}
