@@ -1,0 +1,3 @@
+# Prune stale pages and assets from the production output on every Hugo build.
+[build.cleanDestinationDir]
+  enable = true
