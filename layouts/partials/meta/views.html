@@ -1,0 +1,22 @@
+<span>
+  {{ $id := "null" }}
+  {{ if eq .Kind "taxonomy" }}
+    {{ $id = delimit (slice "views_taxonomy_" .Page.Data.Plural) "" }}
+  {{ else if eq .Kind "term" }}
+    {{ $id = delimit (slice "views_term_" .Page.Data.Term) "" }}
+  {{ else }}
+    {{ $translations := .AllTranslations }}
+    {{ with .File }}
+      {{ $path := .Path }}
+      {{ range $translations }}
+        {{ $lang := print "." .Language.Name ".md" }}
+        {{ $path = replace $path $lang ".md" }}
+      {{ end }}
+      {{ $id = delimit (slice "views_" $path) "" }}
+    {{ end }}
+  {{ end }}
+  {{ $key := replace $id "/" "-" }}
+  {{ $count := index hugo.Data.viewcounts $key | default 0 }}
+  <span id="{{ $id }}" title="views" data-count="{{ $key }}">{{ $count }}</span>
+  <span class="inline-block align-text-bottom">{{ partial "icon.html" "eye" }}</span>
+</span>

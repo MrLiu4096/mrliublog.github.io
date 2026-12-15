@@ -1,0 +1,20 @@
+{{/* The build snapshot is visible even without JavaScript. Cache the last live value per article. */}}
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  for (const node of document.querySelectorAll("[data-count]")) {
+    const key = "last-count:" + node.dataset.count;
+    const current = () => Number(node.textContent.replaceAll(",", ""));
+    try {
+      const previous = Number(localStorage.getItem(key));
+      if (Number.isSafeInteger(previous) && previous > current())
+        node.textContent = previous.toLocaleString("en-US");
+      new MutationObserver(() => {
+        const n = current();
+        if (Number.isSafeInteger(n) && n >= 0) {
+          try { localStorage.setItem(key, String(n)); } catch {}
+        }
+      }).observe(node, {childList:true, characterData:true, subtree:true});
+    } catch {}
+  }
+});
+</script>
