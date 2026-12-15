@@ -106,12 +106,118 @@ body:has(dialog[open]) #scene *{animation-play-state:paused}
  .choices svg{max-height:32svh}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:root{color-scheme:light;--bg:#fcfaf1;--chalk:#24231f;--muted:#615e54;--shade:#eeece2;--rule:#cecbc1;--edge:#d8d5c9}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--bg:#343432;--chalk:#fffcf3;--muted:#d7d5cd;--shade:#41413f;--rule:#656562;--edge:#595955}
+}
+body{background:var(--bg);color:var(--chalk)}
+main{padding:4px 0}
+nav{margin:0 4% 1.6cqw;gap:clamp(7px,2.1cqw,14px)}
+nav .brand{margin-right:auto;text-align:left;line-height:1}
+.brand svg{width:clamp(88px,31cqw,142px);display:block;height:auto}
+.brand small{font-size:clamp(10px,2.8cqw,13px);color:var(--muted);font-weight:400;white-space:nowrap}
+nav button,nav a{color:inherit;font-size:clamp(13px,3.35cqw,16px);margin:0;min-height:36px;white-space:nowrap}
+nav button{border:1.6px solid;padding:0 .7em;border-radius:22px;font-weight:600}
+nav a{color:var(--muted)}
+nav button:hover,.choices [aria-pressed=true],#again,.primary{color:var(--bg);background:var(--chalk)}
+#board{padding:4cqw 0 2cqw}
+.row{font-weight:600;margin-inline:5cqw;font-size:3.6cqw;display:grid;grid-template-columns:1fr auto 1fr}
+.row span:first-child{text-align:left}.row span:last-child{text-align:right}
+.row b{font-weight:800}
+.meter{margin-inline:5cqw;background:var(--rule);position:relative}
+.meter:after{content:"";width:100%;height:1cqw;position:absolute;left:0;top:calc(100% + .85cqw);opacity:.55;background:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px 5%)}
+h2{margin-top:5cqw;font-weight:800}
+h2:before,h2:after{content:"";display:inline-block;width:.35em;height:.45em;border-inline:.095em solid;transform:skew(32deg) translateY(-.07em);margin:0 .6em}
+h2:after{transform:skew(-32deg) translateY(-.07em)}
+#hint,footer{color:var(--muted)}
+#hint{margin-bottom:2.7cqw}
+#board.over #hint{font-weight:700;color:var(--chalk)}
+.keys button{border-width:clamp(2px,.58cqw,3px)}
+.keys button:active,.keys .flash,.keys .lit,.keys .again{background:var(--chalk);color:var(--bg)}
+footer{margin-top:2.7cqw}
+#pick{display:block;color:var(--chalk);background:var(--shade);width:91%;margin:1.7cqw auto 0;border-radius:6cqw;font-weight:600}
+#pick:active{background:var(--rule)}
+dialog{border:1px solid var(--edge);box-shadow:0 20px 80px #0003}
+dialog button{border-color:var(--rule)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices button{background:var(--shade);color:var(--chalk)}
+.choices svg{height:min(19svh,130px)}
+.choices button[aria-pressed=true] svg{fill:var(--bg);background:var(--bg);border-radius:9px}
+#numbers{display:flex;margin:0 4.6% 2.6cqw;padding-block:1cqw}
+#numbers span{flex:1;font-size:3.3cqw;color:var(--muted)}
+#numbers b{display:block;font-size:4.65cqw;color:var(--chalk);font-variant-numeric:tabular-nums}
+#numbers span+span{border-left:1px solid var(--rule)}
+#board.over footer{display:none}
+#result button{height:13cqw;border-radius:8cqw}
+#report{padding:12px;width:min(96vw,475px);overflow:auto}
+#poster{display:block;max-height:calc(88svh - 100px);max-width:100%;margin:auto;object-fit:contain;user-select:auto;-webkit-touch-callout:default}
+.actions{display:flex;gap:7px;margin:10px auto 0;max-width:430px}
+.actions>*{border-radius:14px;line-height:1.2;min-height:44px;display:grid;place-items:center;flex:1;padding:4px;margin:0;font-size:15px}
+.actions a{border:1px solid var(--rule)}
+.actions button.close{margin:0}
+#reportNote{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+#records{padding:18px 14px}
+#records h3{margin-bottom:14px}
+#totals{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 4px;padding:14px 0;background:var(--shade);border-radius:12px;font-size:12px}
+#totals strong{font-size:20px;display:block;line-height:1.5}
+#records p{font-size:13px;line-height:1.6;color:var(--muted)}
+#recent{max-height:42svh;overflow:auto}
+#recent button{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:6px;border:0;border-top:1px dashed var(--rule);width:100%;font-size:14px;border-radius:0;padding:12px 4px}
+#recent small{display:block;font-size:12px;margin-top:4px;color:var(--muted)}
+#recent button:hover{background:var(--shade)}
+#recent button b{font-size:15px;white-space:nowrap}
+#records .close{width:100%;margin-top:8px}
+@media(max-height:700px) and (orientation:portrait){.brand small{display:none}#board{padding-top:2cqw}nav{margin-bottom:0}#board.over #scene{max-height:33svh}}
+@media(min-width:720px) and (min-aspect-ratio:6/5), (orientation:landscape) and (max-height:560px) and (min-width:470px){
+ main{width:min(960px,94vw,127svh,98%)}
+ nav{margin:0 3.4cqw 1.2cqw;gap:1.8cqw}
+ .brand svg{width:clamp(86px,16cqw,142px)}
+ #board{padding:2cqw 0 1.5cqw;border-top:1px dashed var(--rule);border-radius:0}
+ .row{font-size:2cqw}
+ h2{margin-top:2.7cqw}
+ #hint{margin-bottom:0}
+ #pick{margin-top:1.2cqw;width:94%}
+ #board.over #numbers{grid-column:2;grid-row:1/4;align-self:center;margin:0 3.4cqw 0 1.8cqw}
+ #numbers span{font-size:1.54cqw}
+ #numbers b{font-size:2.13cqw}
+ #board.over #result{grid-row:4/6}
+ #result button{height:auto}
+}
+@media(max-height:510px) and (orientation:landscape){
+ .brand small{display:none}
+ nav button,nav a{min-height:28px;font-size:12px}
+ #pick{height:5cqw;min-height:26px}
+ #numbers span{font-size:max(10px,1.54cqw)}
+ #numbers b{font-size:max(11px,2.13cqw)}
+ .choices{grid-template-columns:repeat(4,1fr)}
+ #report{width:94vw;max-width:600px}
+ #report[open]{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+ #poster{grid-row:1/3;max-height:78svh}
+ .actions{flex-direction:column;width:90%}
+}
+@media(max-width:355px){nav{margin-inline:2%;gap:5px}nav button{padding:0 8px}}
+nav .brand{color:inherit;display:block}
+#board.waiting #left .face{animation:groom 6.4s ease-in-out infinite}
+#board.waiting #right .face{animation:groom 7.2s ease-in-out -3s infinite}
+.paw{opacity:0;transform-origin:146px 180px;animation:lick 6.4s ease-in-out infinite}
+#right .paw{animation-duration:7.2s;animation-delay:-3s}
+@keyframes groom{0%,61%,90%,100%{transform:none}69%,82%{transform:translate(1px,5px) rotate(10deg)}75%{transform:translateY(10px) rotate(15deg)}}
+@keyframes lick{0%,62%,89%,100%{opacity:0;transform:translateY(26px)}69%,82%{opacity:1;transform:translateY(0)}75%{opacity:1;transform:translateY(6px)}}
+@media(max-height:375px) and (orientation:landscape){main{width:min(94vw,122svh,98%)}}
 </style></head>
 <body>
 <main>
-<nav><span>吴一把</span><button id="how">玩法与按键</button><a href="https://www.ljx1.com/">回博客 ›</a></nav>
+<nav>
+<a class="brand" href="https://www.ljx1.com/" aria-label="回博客首页">
+<svg id="logo" role="img" aria-label="吴一把" viewBox="0 0 212 87" fill="none" stroke="var(--chalk)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-5 99 48)">
+<path d="M10 17l2 18 32-2 1-19-35 3M10 44l38-2M5 55l48-3M27 43Q25 62 6 68M27 53l22 13M60 42l46-2M126 10l2 50q-1 6-9 3m-4-35 22-6m-21 23 20-10M145 53V17l35-3-2 25-33 2m17-24v22M145 40q-4 29 9 26l26-2q5-1 6-10M190 16l5-10m1 18 12-6m-10 15 8 1"/>
+</g><path d="M5 82Q91 68 185 73" stroke-width="4"/>
+</svg><small>没事别吵，有事吴一把。</small></a>
+<button id="history">战绩</button><button id="how" aria-label="玩法与按键">玩法</button><a href="/games/">小游戏 ›</a>
+</nav>
 <section id="board">
-<div class="row"><span>我方</span><span id="clock">30s</span><span>对手</span></div>
+<div class="row"><span>我方 <b id="myName"></b></span><span id="clock">30s</span><span><b id="theirName"></b> 对手</span></div>
 <div class="meter" role="meter" aria-label="我方气势" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div id="fill"></div></div>
 <h2 id="title" aria-live="polite">谁也不服谁</h2>
 <svg id="scene" viewBox="0 0 548 363" aria-hidden="true">
@@ -119,31 +225,36 @@ body:has(dialog[open]) #scene *{animation-play-state:paused}
 <path id="bolt" d="M280 190l-14 21 13-1-10 21" fill="none"/>
 </svg>
 <div id="hint">点任意一句，开始吵架</div>
+<div id="numbers" hidden><span><b id="timeTaken"></b>用时</span><span><b id="useful"></b>有效输出</span><span><b id="interrupts"></b>成功打断</span></div>
 <div class="keys" id="keys"><button aria-keyshortcuts="1 Q"><kbd>1 · Q</kbd>老吴！</button><button aria-keyshortcuts="2 W"><kbd>2 · W</kbd>内个内个</button><button aria-keyshortcuts="3 E"><kbd>3 · E</kbd>哈——！</button></div>
-<div class="keys" id="result" hidden><button class="again">再吴一把</button><button id="details">查看本局 · 分享</button></div>
+<div class="keys" id="result" hidden><button class="again">再吴一把</button><button id="details">战报 · 分享</button></div>
 <footer><button id="sound" aria-pressed="true"><span>音效已开</span></button><button id="freeze" aria-keyshortcuts="Space">暂停</button><button id="reset">重新吵架</button></footer>
 </section>
 <button id="pick">选猫再吴一把</button>
 </main>
 <dialog id="guide" aria-labelledby="rules"><h3 id="rules">怎么玩</h3>
-<p>点任意一句开吵。换着喊能涨气势，对手开口时按「哈——！」就能打断。气势拉满先赢，30 秒到时气势高的猫赢。</p>
+<p>点任意一句开吵。换着喊能涨气势，对手开口时按「哈——！」就能打断。气势拉满先赢，30 秒到时气势高的猫赢。涨气势才算一句有效输出。</p>
 <p><kbd>1</kbd> 或 <kbd>Q</kbd> 老吴！　<kbd>2</kbd> 或 <kbd>W</kbd> 内个内个<br><kbd>3</kbd> 或 <kbd>E</kbd> 哈——！</p>
 <p><kbd>空格</kbd> 暂停或继续</p>
 <button class="close">知道了</button></dialog>
 <dialog id="break" aria-label="已暂停"><h3>休息一下</h3><button class="close">继续吵架</button></dialog>
 <dialog id="select"><h3>选猫再吴一把</h3><div class="choices"></div><button class="close">返回</button></dialog>
-<dialog id="report"><h3></h3><p></p><button id="copy">分享战绩</button><button class="close">返回</button></dialog>
+<dialog id="records" aria-label="我的战绩"><h3>我的战绩</h3><div id="totals"></div><p id="statsLine"></p><div id="recent"></div><p id="saved"></p><button class="close">返回</button></dialog>
+<dialog id="report" aria-label="对局战报">
+<img id="poster" alt="战报" hidden>
+<div class="actions"><a id="download" class="primary" download hidden>保存图片</a><button id="copy">分享</button><button class="close">返回</button></div>
+<p id="reportNote" role="status"></p></dialog>
 <script>
 'use strict';
 const $=s=>document.querySelector(s);
-const ink='#393634',white='#fffdf8';
+const ink='var(--bg)',white='var(--chalk)';
 const path=(d,w=4,c=white,fill='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${fill}"/>`;
 const dot=(x,y,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${white}" stroke="none"/>`;
-const names=['小黑','虎斑','小花'];
+const names=['哈基米','英短','三花','无毛猫'];
 function kitty(type,mood,weak=false){
- const tab=type===1,fluff=mood==='hiss',flat=weak&&!fluff;
+ const tab=type===1,fluff=mood==='hiss'||mood==='victory',flat=weak&&!fluff;
  const back=fluff?'M47 171l-15-14 19 2-17-16 21 4-13-17 17 3':'M47 171Q43 143 75 139';
- const face=flat?'M63 67Q70 49 68 37Q85 43 97 42Q124 38 146 43L181 44 177 65':
+ const face=type===3&&!flat?'M63 67Q39 36 39 1L103 39Q120 33 144 40L204 6 188 65':flat?'M63 67Q70 49 68 37Q85 43 97 42Q124 38 146 43L181 44 177 65':
  tab?'M63 67L72 16 109 39Q129 34 145 41Q174 28 189 29L190 66':
  'M63 67L62 11Q85 24 109 43Q124 39 139 42Q161 20 180 5L188 65';
  let eyes=path('M91 86l27 12m29-1 25-12',5.8);
@@ -151,11 +262,13 @@ function kitty(type,mood,weak=false){
  if(['wide','hiss','sad','lost'].includes(mood)){
   eyes=[105,159].map(x=>`<ellipse cx="${x}" cy="87" rx="12.3" ry="13.5" stroke-width="3.7"/>`+dot(x+2,87,4.2)).join('');
  }
- if(mood==='smile'||mood==='win')eyes=path('M89 90q10-16 23-3m32 2q11-15 23-3',5);
+ if(['smile','win','victory'].includes(mood))eyes=path('M89 90q10-16 23-3m32 2q11-15 23-3',5);
  if(mood==='talk')eyes=path('M92 89l20-1m34-1 19-1',5);
  if(mood==='sad')mouth=path('M117 119q14-11 28 0',4);
  if(['talk','win','lost','smile'].includes(mood))mouth=path('M115 112Q151 103 146 115Q141 133 115 112Z',2,white,white);
- const stripes=tab?path('M108 40l3 13m13-13v22m17-20-2 11M59 103l17-5m-10 15 13-4m101-10 19 5m-21 5 16 4',4.8):type===2?path('M67 29l11 10-11 3ZM165 28l11-14 2 21Z',3,white,white)+path('M62 94q28 2 33-28l-12-20',4):'';
+ if(mood==='idle')mouth=path('M114 112q7 10 18 0 11 10 17 0',3);
+ if(mood==='victory')mouth+=path('M145 114l5 8 4-8Z',1,ink,ink);
+ const stripes=type===3?path('M104 46q20 9 37-1m-33 8q15 7 29-1m-23 8q9 4 17-1',2.6)+(flat?'':path('M54 21l20 34 8-6m80-1 9 7 20-33',3)):tab?path('M108 40l3 13m13-13v22m17-20-2 11M59 103l17-5m-10 15 13-4m101-10 19 5m-21 5 16 4',4.8):type===2?path('M67 29l11 10-11 3ZM165 28l11-14 2 21Z',3,white,white)+path('M62 94q28 2 33-28l-12-20',4):'';
  return `<g class="tail">${path('M50 178Q11 179 13 145Q13 135 20 128Q27 122 20 106',4.2)}${tab?path('M17 160l11-6m-8 15 12-8',3):''}</g>
  ${path(back+'L94 112 165 122Q190 162 174 190Q170 202 155 200L131 199Q92 207 59 200Q46 196 47 171Z',4.6,white,ink)}
  ${path('M131 199q-4-5 1-12m25 13q-5-4-1-11',3.6)}
@@ -225,7 +338,7 @@ function paint(who,mood,key,action=false){
  const z=(key===1 ? .82 : 1)*(weak ? .88 : 1);
  el.innerHTML=`<g transform="translate(${x} 343) scale(${sx*side} ${sy})">
  <g opacity=".36">${path('M-79 4Q-5 8 87 3m-149 6 29 1m51-2 42 1',2)}</g>
- <g transform="translate(-113 -202)" class="${action?'yell':''}">${kitty(who?(chosen+1)%3:chosen,mood,weak)}</g></g>
+ <g transform="translate(-113 -202)" class="${action?'yell':''}">${kitty(who?opponent:chosen,mood,weak)}${phase==='ready'?'<ellipse class="paw" cx="143" cy="144" rx="14" ry="18"/>':''}</g></g>
  <g transform="translate(${x} ${y}) rotate(${-side*8}) scale(${z})">${call(key,who)}</g>`;
 }
 function meter(){
@@ -241,11 +354,15 @@ function normal(){
 }
 function reset(){
  clearInterval(timer);stopVoice(0);stopVoice(1);
+ opponent=(chosen+1+Math.floor(Math.random()*(names.length-1)))%names.length;
+ effective=0;current=null;
+ $('#myName').textContent=names[chosen];$('#theirName').textContent=names[opponent];
+ $('#numbers').hidden=true;$('#pick').textContent='选猫再吴一把';
  $('#freeze').disabled=true;phase='ready';score=50;last=reply=-Infinity;lastKey=-1;counts=[0,0,0];blocks=streak=0;paused=null;
- $('#board').classList.remove('over');$('#keys').hidden=false;$('#result').hidden=true;
+ $('#board').classList.add('waiting');$('#board').classList.remove('over');$('#keys').hidden=false;$('#result').hidden=true;
  $('#clock').textContent='30s';$('#bolt').style.display='';
  keys.forEach(b=>{clearTimeout(b.timer);b.className=''});
- normal();meter();paint(0,'angry',0);paint(1,'wide',2);
+ normal();meter();paint(0,'idle',-1);paint(1,'wide',-1);
  hint.textContent='点任意一句，开始吵架';
 }
 function finish(now){
@@ -253,13 +370,16 @@ function finish(now){
  $('#board').classList.add('over');$('#keys').hidden=true;$('#result').hidden=false;
  $('#clock').textContent=score+' / '+(100-score);
  const win=score>50,draw=score===50;
- message(draw?'谁也不服谁':win?'吴门宗师':'甘拜下风',true);
- hint.textContent=draw?'平局 · 谁也没吵过谁。':win?'胜利 · 没事别吵，有事吴一把。':'惜败 · 喝口水，再吴一把。';
- paint(0,draw?'talk':win?'win':'lost',draw?1:win?0:3);
- paint(1,draw?'talk':win?'lost':'win',draw?1:win?3:0);
- $('#report h3').textContent=title.textContent;
- $('#report p').textContent=names[chosen]+'  '+score+'  /  '+(100-score)+'  '+names[(chosen+1)%3]+'\n用时 '+Math.min(30,Math.ceil((now-deadline+30000)/1000))+' 秒，打断 '+blocks+' 次\n老吴 × '+counts[0]+'　内个 × '+counts[1]+'　哈 × '+counts[2];
- $('#copy').textContent='分享战绩';
+ current={at:Date.now(),score,cat:chosen,rival:opponent,effective,blocks,shouts:counts.slice(),
+  seconds:Math.min(30,Math.round((now-deadline+30000)/10)/100)};
+ record(current);
+ message(draw?'谁也不服谁':win?'今日吴王':'下次再战',true);
+ hint.textContent=(win?'赢啦':outcome(current))+' · '+medal(current)[0];
+ paint(0,draw?'talk':win?'victory':'lost',draw?1:win?0:3);
+ paint(1,draw?'talk':win?'lost':'victory',draw?1:win?3:0);
+ $('#timeTaken').textContent=seconds(current);
+ $('#useful').textContent=effective+'句';$('#interrupts').textContent=blocks+'次';
+ $('#numbers').hidden=false;$('#pick').textContent='换只猫吵';
 }
 function shift(n,now){
  score=Math.min(100,Math.max(0,score+n));meter();
@@ -288,7 +408,7 @@ function play(k){
  if(phase==='over'||paused!==null||$('dialog[open]'))return;
  const now=performance.now();
  if(phase==='ready'){
-  $('#freeze').disabled=false;phase='playing';deadline=now+30000;turn=now+560;timer=setInterval(tick,40);
+  $('#freeze').disabled=false;phase='playing';$('#board').classList.remove('waiting');deadline=now+30000;turn=now+560;timer=setInterval(tick,40);
   $('#bolt').style.display='none';
  }
  tick(now);
@@ -314,6 +434,7 @@ function play(k){
   if(fast)gain=Math.min(1,gain);
   hint.textContent=reply>now?'趁现在，哈它！':'换着喊，比一直复读管用';
  }
+ if(gain>0)effective++;
  if(shift(gain,now))return;
  if(k!==2)normal();
  paint(0,['angry','talk','hiss'][k],k,true);
@@ -336,24 +457,169 @@ $('#pick').onclick=()=>{
  const box=$('.choices');box.replaceChildren();
  names.forEach((name,i)=>{
   const b=document.createElement('button');
-  b.innerHTML='<svg viewBox="0 -5 220 230" aria-hidden="true">'+kitty(i,['angry','wide','win'][i])+'</svg>'+name;
+  b.innerHTML='<svg viewBox="0 -5 220 230" aria-hidden="true">'+kitty(i,['angry','wide','win','idle'][i])+'</svg>'+name;
   b.setAttribute('aria-pressed',i===chosen);
-  b.onclick=()=>{chosen=i;$('#select').close();reset()};
+  b.onclick=()=>{chosen=i;preferences();$('#select').close();reset()};
   box.append(b);
  });
  $('#select').showModal();box.children[chosen].focus();pause();
 };
-$('#details').onclick=()=>$('#report').showModal();
-$('#copy').onclick=async()=>{
- const text='《吴一把》 '+title.textContent+'\n'+$('#report p').textContent,url='https://www.ljx1.com/games/wuyiba/';
+const theme=matchMedia('(prefers-color-scheme: dark)');
+const storageKey='wuyiba:matches:v1';
+let canSave=true;
+const emptyStats=()=>({wins:0,losses:0,draws:0,run:0,best:0,fastest:0,blocks:0,recent:[]});
+function readStats(){
  try{
-  if(navigator.share){await navigator.share({title:'吴一把',text,url});return}
-  await navigator.clipboard.writeText(text+'\n'+url);
-  $('#copy').textContent='战绩已复制';
- }catch(e){if(e.name!=='AbortError')window.prompt('复制战绩',text+' '+url)}
+  const saved=JSON.parse(localStorage.getItem(storageKey));
+  if(saved&&Array.isArray(saved.recent))return saved;
+ }catch{canSave=false}
+ return emptyStats();
+}
+let stats=readStats(),current=null,viewing=null,opponent=1,effective=0;
+function preferences(){
+ try{localStorage.setItem('wuyiba:settings',JSON.stringify({chosen,enabled}))}catch{}
+}
+function restore(){
+ try{
+  const pref=JSON.parse(localStorage.getItem('wuyiba:settings'));
+  if(pref&&Number.isInteger(pref.chosen)&&names[pref.chosen])chosen=pref.chosen;
+  if(pref?.enabled===false)enabled=false;
+ }catch{}
+ $('#sound').setAttribute('aria-pressed',enabled);
+ $('#sound span').textContent=enabled?'音效已开':'音效已关';
+}
+function outcome(m){return m.score>50?'胜利':m.score===50?'平局':'惜败'}
+function seconds(m){return m.seconds.toFixed(2)+'秒'}
+function label(m){return m.score+' / '+(100-m.score)}
+function medal(m){
+ if(m.score===50)return ['旗鼓相当','吵了半天，谁也没说服谁。'];
+ if(m.score<50)return m.blocks>=3?['逆风斗士','嗓门输了，气场没输。']:['嘴硬选手','我没输，我只是渴了。'];
+ if(m.blocks>=5)return ['哈气仙人','它张了张嘴，没排上号。'];
+ if(m.seconds<12)return ['闪电吴王','它还没热身，我已经赢了。'];
+ if(m.shouts[1]>m.shouts[0])return ['碎碎念大师','一句内个，胜过千言万语。'];
+ if(m.score<=55)return ['险胜一喵','最后一声，刚刚好。'];
+ return ['吴门宗师','没事别吵，有事吴一把。'];
+}
+function record(m){
+ if(canSave)stats=readStats();
+ const win=m.score>50;
+ stats[win?'wins':m.score===50?'draws':'losses']++;
+ stats.run=win?stats.run+1:0;
+ stats.best=Math.max(stats.best,stats.run);
+ stats.blocks=Math.max(stats.blocks,m.blocks);
+ if(win&&(!stats.fastest||stats.fastest>m.seconds))stats.fastest=m.seconds;
+ stats.recent=[m,...stats.recent].slice(0,30);
+ try{localStorage.setItem(storageKey,JSON.stringify(stats))}catch{canSave=false}
+}
+function historyPanel(){
+ if(canSave)stats=readStats();
+ const total=stats.wins+stats.draws+stats.losses;
+ const totals=$('#totals');totals.replaceChildren();
+ for(const [v,name] of [[total,'完成对局'],[stats.wins,'胜场'],[total?Math.round(stats.wins/total*100)+'%':'—','胜率'],[stats.best,'最高连胜'],[stats.blocks,'单局最多打断'],[stats.fastest?stats.fastest.toFixed(2)+'秒':'—','最快获胜']]){
+  const el=document.createElement('span'),num=document.createElement('strong');
+  num.textContent=v;el.append(num,name);totals.append(el);
+ }
+ $('#statsLine').textContent=total?stats.wins+' 胜 · '+stats.draws+' 平 · '+stats.losses+' 负　当前 '+stats.run+' 连胜':'还没吵完一局，快去试试！';
+ const list=$('#recent');list.replaceChildren();
+ for(const m of stats.recent){
+  const row=document.createElement('button'),a=document.createElement('span'),t=document.createElement('small'),b=document.createElement('b');
+  a.textContent=names[m.cat]+' 对阵 '+names[m.rival];
+  t.textContent=new Date(m.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+medal(m)[0];
+  b.textContent=outcome(m)+'  '+label(m)+' ›';
+  a.append(t);row.append(a,b);row.onclick=()=>showReport(m);list.append(row);
+ }
+ $('#saved').textContent=canSave?'战绩仅保存在本浏览器，最近 30 局可点开战报。':'浏览器未允许保存，当前战绩仅在本页有效。';
+ $('#records').showModal();list.scrollTop=0;pause();
+}
+function applyTheme(){
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+ if($('#report').open&&viewing)showReport(viewing);
+}
+theme.addEventListener('change',applyTheme);
+let generation=0,file=null;
+function makeImage(markup,box){
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'" stroke="'+white+'" fill="'+ink+'" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">'+markup+'</svg>';
+ const im=new Image();
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replaceAll(white,getComputedStyle(document.documentElement).getPropertyValue('--chalk').trim()).replaceAll(ink,getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()));
+ return im.decode().then(()=>im);
+}
+async function poster(m){
+ const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+ const fg=getComputedStyle(document.documentElement).getPropertyValue('--chalk').trim();
+ const canvas=document.createElement('canvas');
+ canvas.width=1368;canvas.height=1932;
+ const g=canvas.getContext('2d');g.scale(2,2);g.fillStyle=bg;g.fillRect(0,0,684,966);
+ g.fillStyle=g.strokeStyle=fg;g.lineCap='round';g.lineJoin='round';
+ function text(str,x,y,size,weight=600,align='center',angle=0){
+  g.save();g.translate(x,y);g.rotate(angle);g.font=weight+' '+size+'px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillText(str,0,0);g.restore();
+ }
+ function stroke(x,y,x2,y2,w=3,dash=[]){
+  g.beginPath();g.lineWidth=w;g.setLineDash(dash);g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();
+ }
+ const win=m.score>50,draw=m.score===50;
+ const [rank,quote]=medal(m);
+
+ const [logo,cat]=await Promise.all([
+  makeImage($('#logo').innerHTML,$('#logo').getAttribute('viewBox')),
+  makeImage(kitty(m.cat,win?'victory':draw?'talk':'sad',!win&&!draw),'0 -12 222 224')
+ ]);
+ g.drawImage(logo,28,17,207,87);
+ text('普通对战',650,46,27,700,'right');
+ text(outcome(m)+'   '+label(m),650,86,24,500,'right');
+ stroke(31,128,652,128,3,[9,12]);
+ text(rank,342,203,67,800,'center',-.035);
+ g.beginPath();g.setLineDash([]);g.moveTo(196,259);g.quadraticCurveTo(331,239,483,243);g.lineWidth=6;g.stroke();
+ for(const sign of [-1,1]){
+  stroke(342+sign*165,188,342+sign*173,168,5);
+  stroke(342+sign*178,202,342+sign*198,190,5);
+  stroke(342+sign*177,219,342+sign*188,220,4);
+ }
+ g.globalAlpha=.12;g.beginPath();g.ellipse(330,651,148,8,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
+ g.save();g.translate(321,476);g.rotate(win ? .064 : -.04);g.drawImage(cat,-185,-186,370,374);g.restore();
+ text(win?'吴！':draw?'哼！':'唔…',546,382,46,800,'center',.19);
+ text(names[m.cat]+'  对阵  '+names[m.rival],342,699,29);
+ stroke(31,738,652,737,3);
+ const metrics=[[seconds(m),'用时'],[m.effective+'句','有效输出'],[m.blocks+'次','成功打断']];
+ metrics.forEach(([v,k],i)=>{text(v,130+i*212,785,i===0?30:35,700);text(k,130+i*212,835,23,400)});
+ stroke(235,765,237,850,2);stroke(448,765,447,850,2);stroke(31,877,652,877,3,[9,12]);
+ text(quote,342,919,28,650);
+ return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(),'image/png'));
+}
+let posterURL;
+async function showReport(m){
+ const serial=++generation;
+ viewing=m;file=null;
+ const box=$('#report'),img=$('#poster'),link=$('#download'),note=$('#reportNote');
+ img.hidden=link.hidden=true;$('#copy').disabled=true;
+ note.textContent='正在画战报…';
+ if(!box.open)box.showModal();
+ img.alt=[medal(m)[0],outcome(m),label(m),names[m.cat]+'对阵'+names[m.rival],seconds(m),'有效输出'+m.effective+'句','打断'+m.blocks+'次'].join('，');
+ try{
+  const blob=await poster(m);
+  if(serial!==generation||!box.open)return;
+  if(posterURL)URL.revokeObjectURL(posterURL);
+  posterURL=URL.createObjectURL(blob);
+  img.src=link.href=posterURL;
+  link.download='吴一把-'+medal(m)[0]+'-'+m.at+'.png';
+  img.hidden=link.hidden=false;
+  if(typeof File!=='undefined')file=new File([blob],link.download,{type:'image/png'});
+  note.textContent='长按图片也可保存 · '+new Date(m.at).toLocaleString('zh-CN');
+ }catch{if(serial===generation)note.textContent=img.alt}
+ if(serial===generation)$('#copy').disabled=false;
+}
+$('#history').onclick=historyPanel;
+$('#details').onclick=()=>showReport(current);
+$('#copy').onclick=async()=>{
+ const text='《吴一把》 '+$('#poster').alt,url='https://www.ljx1.com/games/wuyiba/';
+ try{
+  if(file&&navigator.canShare?.({files:[file]}))return await navigator.share({files:[file],title:'吴一把',text});
+  if(navigator.share)return await navigator.share({title:'吴一把',text,url});
+  await navigator.clipboard.writeText(text+' '+url);
+  $('#reportNote').textContent='已复制战绩和游戏链接';
+ }catch(e){if(e.name!=='AbortError')prompt('复制战绩',text+' '+url)}
 };
 $('#sound').onclick=()=>{
- enabled=!enabled;
+ enabled=!enabled;preferences();
  $('#sound').setAttribute('aria-pressed',enabled);
  $('#sound span').textContent=enabled?'音效已开':'音效已关';
  if(enabled)sound(0);else{stopVoice(0);stopVoice(1)}
@@ -384,7 +650,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 $('.again').onclick=$('#reset').onclick=reset;
-reset();
+restore();applyTheme();reset();
 </script>
 </body>
 </html>
