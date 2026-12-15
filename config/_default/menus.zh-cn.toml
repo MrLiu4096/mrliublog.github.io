@@ -20,6 +20,11 @@
   weight = 20
 
 [[main]]
+  name = "吴一把"
+  url = "/games/wuyiba/"
+  weight = 25
+
+[[main]]
   name = "友链"
   pageRef = "links"
   weight = 30

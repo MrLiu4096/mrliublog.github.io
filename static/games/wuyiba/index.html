@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b1b26">
+<title>吴一把 · 猫咪吵架大赛 | Mr Liu 的博客</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#fff5df;--gold:#ffbd69;--mint:#85e2d0;--ink:#23212d;color-scheme:dark}
+body{margin:0;color:var(--paper);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+background:radial-gradient(ellipse at 50% 40%,#353141,transparent 74%),#191923;min-height:100svh;display:grid;place-items:center}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;color:inherit;font:inherit;text-decoration:none}
+button{border:0;background:none;padding:0;min-height:42px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+main{width:min(100%,490px);text-align:center;padding:16px clamp(16px,5vw,26px);user-select:none;-webkit-user-select:none}
+nav,.row,.tools,.keys,.stage,.choices{display:flex;align-items:center;justify-content:space-between}
+nav{color:#d9d4df;font-size:14px}
+nav a,nav button{display:flex;align-items:center;gap:5px}
+nav svg,.tools svg{width:19px;height:19px;vertical-align:-4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h1{font-weight:1000;letter-spacing:.06em;margin:5px 0 0;font-size:clamp(38px,7svh,62px);line-height:1.2;transform:rotate(-4deg);text-shadow:3px 4px #ad5c38,5px 7px #17151d}
+h1 span{color:var(--gold)}
+.sub{font-size:12px;font-weight:700;letter-spacing:.3em;margin:13px 0 clamp(12px,3svh,28px);color:#ddd4cb}
+.row{font-size:15px;font-weight:bold;color:var(--gold)}
+.row span:last-child{color:var(--mint)}
+#timer{font:900 27px/1.3 ui-monospace,monospace;color:var(--paper)}
+#timer.low{color:#ff896e}
+.meter{height:16px;border-radius:22px;background:var(--mint);border:3px solid #171721;box-shadow:0 1px 0 #ffffff44;position:relative;margin:6px 0 0}
+#fill{height:100%;width:50%;background:var(--gold);transition:width .14s;border-radius:16px 0 0 16px;position:relative}
+#fill:after{content:"";position:absolute;right:-4px;top:-5px;width:6px;height:16px;background:var(--paper);border:2px solid #1d1c27;transform:skew(-22deg);border-radius:3px}
+h2{font-size:clamp(20px,3svh,27px);margin:clamp(10px,2.7svh,28px) 0 clamp(15px,3.5svh,36px);letter-spacing:.05em}
+.stage{position:relative;margin:0 -3%;background:radial-gradient(#ffffff11 1px,transparent 1.5px) center / 14px 14px}
+.cat{width:49%;position:relative}
+.cat svg{width:100%;display:block;max-height:27svh;overflow:visible}
+.bubble{display:inline-block;color:var(--ink);padding:4px 12px 6px 16px;border-radius:50px;background:var(--gold);font-weight:1000;transform:rotate(-7deg);font-size:clamp(19px,5.4vw,26px);position:relative;box-shadow:1px 4px #14131a}
+.bubble:after{content:"";position:absolute;bottom:-9px;right:27%;border:7px solid transparent;border-top:8px solid var(--gold);transform:rotate(-18deg)}
+#rival .bubble{background:var(--mint);transform:rotate(8deg)}
+#rival .bubble:after{border-top-color:var(--mint);right:60%;transform:rotate(18deg)}
+.bolt{position:absolute;left:45.5%;width:9%;top:45%;filter:drop-shadow(2px 3px 0 #171620)}
+.tail{transform-origin:50px 125px;animation:wag 1.4s ease-in-out alternate infinite}
+.head{transform-origin:96px 122px;animation:nod 1.35s ease-in-out alternate infinite}
+#rival .head,#rival .tail{animation-delay:-1s}
+.cat .open,.cat.speak .shut{display:none}
+.cat.speak .open{display:inline}
+.cat.speak .head{animation:yell .31s ease-out}
+.speak .bubble{animation:pop .32s ease-out}
+@keyframes nod{to{transform:translateY(3px) rotate(2deg)}}
+@keyframes wag{to{transform:rotate(15deg)}}
+@keyframes yell{35%{transform:translate(6px,-6px) rotate(7deg)}}
+@keyframes pop{40%{scale:1.15}}
+#hint{font-size:14px;color:#e4dce2;margin:clamp(6px,1.7svh,16px) 0 16px}
+.keys{gap:10px}
+.keys button,#again{background:var(--paper);border-radius:17px;flex:1;color:var(--ink);font-size:clamp(17px,4.7vw,23px);font-weight:1000;box-shadow:0 5px #b7a893,0 9px #141320;height:clamp(54px,8svh,76px)}
+.keys button:active,.keys button.hit,#again:active{background:var(--gold);transform:translateY(4px);box-shadow:0 2px #b47643}
+.tools{margin:22px auto 0;gap:12px;justify-content:center;font-size:15px;color:#e3dce5}
+.tools button{padding:0 9px}
+.tools button:first-child{color:var(--gold)}
+.tools i{height:14px;width:1px;background:#ffffff44}
+dialog{background:#302d3d;color:var(--paper);border:1px solid #fff3;padding:20px;border-radius:24px;width:min(90%,400px);text-align:center}
+dialog::backdrop{background:#101017d9}
+dialog p{text-align:left;line-height:1.8;font-size:15px}
+.choices{gap:8px}
+.choices button{flex:1;padding:10px 0;border:2px solid transparent;border-radius:14px;background:#201f2c}
+.choices button[aria-pressed=true]{border-color:var(--gold)}
+.choices svg{width:100%}
+.close{margin-top:16px;font-weight:bold;color:var(--gold);width:100%}
+#again{width:100%;background:var(--gold);box-shadow:0 5px #b57040}
+[hidden]{display:none!important}
+@media(max-height:745px){main{padding-block:4px}h1{font-size:35px;margin-top:-8px}.sub{margin:8px 0}h2{margin:10px 0 15px}.tools{margin-top:14px}.cat svg{max-height:24svh}#hint{margin:5px 0 12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://www.ljx1.com/"><svg viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg>回博客</a>
+<button id="sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>音效已开</span></button></nav>
+<h1>吴<span>一</span>把!</h1>
+<div class="sub">猫 咪 吵 架 大 赛</div>
+<div class="row"><span>我方 · <b id="name"></b></span><b id="timer">30s</b><span><b id="other"></b> · 对手</span></div>
+<div class="meter" role="meter" aria-label="我方气势" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+<h2 id="status" aria-live="polite">谁也不服谁</h2>
+<div class="stage" aria-hidden="true">
+<div class="cat" id="player"></div>
+<div class="cat" id="rival"></div>
+<svg class="bolt" viewBox="0 0 42 68"><path d="M32 2 3 37l15-1-7 29 29-39-16 3Z" fill="#ffda72" stroke="#211f2c" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+<div id="hint"></div>
+<div class="keys"><button>老吴！</button><button>内个内个</button><button>哈——！</button></div>
+<button id="again" hidden>再吴一把</button>
+<div class="tools">
+<button id="pick"><svg viewBox="0 0 24 24"><path d="M3 12V3l6 4h6l6-4v9c4 13-22 13-18 0Z M8 13v1m8-1v1m-5 2h2"/></svg> 选猫</button><i></i>
+<button id="reset">重新吵架</button><i></i><button id="help">怎么玩</button>
+</div>
+</main>
+<dialog id="rules">
+<h2>谁的嗓门大？</h2>
+<p>点任意一句开吵。左边是你，30 秒后，橙色气势条超过一半就赢了！</p>
+<p>连续换着喊，最高能攒 5 连击。对方说完马上接话，还有抢话加成。一直喊同一句会越喊越没劲。</p>
+<p>电脑上可以按 1、2、3 喊话。中途换猫会重新开局。</p>
+<button class="close">知道了</button></dialog>
+<dialog id="selectCat"><h2>选一只猫出战</h2><div class="choices"></div><button class="close">返回</button></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const cats=[
+ ['大橘','#ffb960','#e38036'],
+ ['薄荷','#91dfce','#48aa9f'],
+ ['奶糖','#fff0d6','#b49af3']
+];
+function draw(index,flip=false){
+ const [,fur,stripe]=cats[index];
+ return `<svg viewBox="0 0 190 172" aria-hidden="true">
+ <ellipse cx="94" cy="157" rx="78" ry="7" fill="#171620"/>
+ <g transform="${flip?'translate(190 0) scale(-1 1)':''}" fill="${fur}" stroke="#1a1721" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+ <g class="tail"><path d="M64 139Q16 151 20 111T9 87" fill="none" stroke-width="18"/>
+ <path d="M64 139Q16 151 20 111T9 87" fill="none" stroke="${fur}" stroke-width="10"/>
+ <path d="M16 115l8-2M20 129l6-5" stroke="${stripe}"/></g>
+ <path d="M61 95Q29 110 37 144Q42 158 73 153H134Q154 153 144 137L132 98Z"/>
+ <path d="M43 119l11 4m-14 5 11 5" stroke="${stripe}" stroke-width="6"/>
+ <path d="M79 150Q80 122 101 120T127 150" fill="#fff4de" stroke="none"/>
+ <path d="M80 139Q69 155 85 155H96Q102 154 100 143M122 143Q116 156 129 155H138Q150 154 142 140"/>
+ <g class="head">
+ <path d="M39 65 41 19Q42 11 50 16L82 36Q100 31 119 36L149 13Q156 9 157 18L162 62Q189 100 146 118Q117 131 68 121Q12 111 39 65Z"/>
+ <path d="M50 51V28L70 42ZM134 41 149 26 151 51Z" fill="#ff938a" stroke="none"/>
+ <path d="M85 39l3 8m11-9v14m12-13-1 8" stroke="${stripe}" stroke-width="6"/>
+ <path d="M59 113Q63 91 93 89Q106 69 119 88Q145 88 150 113Q113 132 59 113" fill="#fff5e3" stroke="none"/>
+ <path d="M52 90h11m83 0h9" stroke="#f58b7c" stroke-width="7"/>
+ <path d="M22 81l21 5m-22 13 21-4m121-9 16-6m-15 15 16 4" stroke-width="3"/>
+ ${index===1?'<circle cx="79" cy="75" r="12" fill="#fff"/><circle cx="132" cy="75" r="12" fill="#fff"/><path d="M83 74v3m53-3v3" stroke-width="8"/>':'<path d="M67 67l21 11-19 4m72-15-18 11 16 4" fill="none" stroke-width="5"/>'}
+ <path d="M101 85h9l-4 4Z" stroke-width="2"/>
+ <path class="shut" d="M91 94q8 9 15-3 7 11 15 2" fill="none" stroke-width="3"/>
+ <g class="open"><path d="M89 94Q104 88 123 94Q121 115 107 114T89 94" fill="#602c42" stroke-width="3"/>
+ <path d="M95 94h9l-5 7Z" fill="white" stroke="none"/><path d="M98 108q9-9 18 0-9 9-18 0" fill="#ff9196" stroke="none"/></g>
+ </g></g></svg>`;
+}
+
+const player=$('#player'),rival=$('#rival'),buttons=[...document.querySelectorAll('.keys button')];
+const timer=$('#timer'),hint=$('#hint'),title=$('#status');
+let chosen=0,enabled=true,ctx,phase,score,end,next,last,lastKey,combo,maxCombo,count,reply,paused,interval;
+function tone(start,finish,delay,length,volume=.065){
+ if(!enabled||!ctx)return;
+ const at=ctx.currentTime+delay, o=ctx.createOscillator(),g=ctx.createGain();
+ o.type='triangle';
+ o.frequency.setValueAtTime(start,at);
+ o.frequency.exponentialRampToValueAtTime(start*1.34,at+length*.24);
+ o.frequency.exponentialRampToValueAtTime(finish,at+length);
+ g.gain.setValueAtTime(.0001,at);
+ g.gain.exponentialRampToValueAtTime(volume,at+.014);
+ g.gain.exponentialRampToValueAtTime(.0001,at+length);
+ o.connect(g).connect(ctx.destination);
+ o.start(at);o.stop(at+length+.01);
+}
+function unlock(){
+ if(!enabled)return;
+ try{
+  ctx??=new (window.AudioContext||window.webkitAudioContext)();
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+ }catch{}
+}
+function speak(cat,key){
+ cat.querySelector('.bubble').textContent=buttons[key].textContent;
+ clearTimeout(cat.timeout);
+ cat.classList.remove('speak');
+ void cat.offsetWidth;
+ cat.classList.add('speak');
+ cat.timeout=setTimeout(()=>cat.classList.remove('speak'),320);
+ const p=cat===player?460:330;
+ if(key===0){tone(p,p*1.15,0,.13);tone(p*1.2,p*.58,.09,.28)}
+ if(key===1)for(let i=0;i<4;i++)tone(p*(i%2?1:1.2),p*.85,i*.075,.11);
+ if(key===2)tone(p*1.55,p*.45,0,.39);
+}
+function meter(delta){
+ score=Math.min(100,Math.max(0,score+delta));
+ $('#fill').style.width=score+'%';
+ $('.meter').setAttribute('aria-valuenow',score);
+ title.textContent=score>72?'对面快没词了':score>55?'我方气势正旺':score<28?'快，抢话反击！':score<45?'对面有点凶':'谁也不服谁';
+}
+function reset(){
+ clearInterval(interval);
+ phase='ready';paused=null;score=50;count=combo=maxCombo=0;lastKey=-1;last=reply=-Infinity;
+ const other=(chosen+1)%cats.length;
+ $('#name').textContent=cats[chosen][0];$('#other').textContent=cats[other][0];
+ player.innerHTML='<div class="bubble">老吴！！</div>'+draw(chosen);
+ rival.innerHTML='<div class="bubble">哈——！</div>'+draw(other,true);
+ meter(0);timer.textContent='30s';timer.classList.remove('low');
+ hint.textContent='点任意一句，开始吵架';
+ $('.keys').hidden=false;$('#again').hidden=true;
+}
+function finish(){
+ clearInterval(interval);phase='over';
+ const win=score>50,drawn=score===50;
+ title.textContent=drawn?'平局，谁也不服谁':win?'你赢了！全巷都听见了':'没吵过它，再来！';
+ $('#player .bubble').textContent=drawn?'哼！':win?'服了吧！':'喵呜…';
+ $('#rival .bubble').textContent=drawn?'哼！':win?'溜了…':'就这？';
+ hint.textContent='气势 '+score+' : '+(100-score)+'　喊了 '+count+' 句　最高 '+maxCombo+' 连击';
+ $('.keys').hidden=true;$('#again').hidden=false;
+ (win?[440,554,659,880]:[490,370,246]).forEach((f,i)=>tone(f,f,.11*i,.21));
+}
+function tick(now=performance.now()){
+ if(phase!=='playing'||paused!==null)return;
+ const sec=Math.max(0,Math.ceil((end-now)/1000));
+ timer.textContent=sec+'s';timer.classList.toggle('low',sec<=5);
+ if(!sec){finish();return}
+ if(now>=next){
+  speak(rival,Math.floor(Math.random()*3));
+  meter(-(5+Math.floor(Math.random()*3)));
+  reply=now;next=now+520+Math.random()*350+(sec>10?110:0);
+  hint.textContent='就是现在，快抢话！';
+ }else if(now-reply>380&&now-last>480)hint.textContent='换着喊，攒连击！';
+}
+function play(key){
+ if(phase==='over'||paused!==null||$('dialog[open]'))return;
+ const now=performance.now();
+ if(phase==='ready'){
+  phase='playing';end=now+30000;next=now+560;
+  interval=setInterval(tick,40);
+ }
+ tick(now);
+ if(phase!=='playing'||now-last<155)return;
+ unlock();
+ const repeat=lastKey===key&&now-last<1200;
+ combo=repeat||now-last>1100?1:Math.min(5,combo+1);
+ maxCombo=Math.max(maxCombo,combo);
+ const bonus=now-reply<=380;
+ if(bonus)reply=-Infinity;
+ const gain=(repeat?1:combo>=4?5:4)+(bonus?2:0);
+ meter(gain);count++;last=now;lastKey=key;
+ hint.textContent=(bonus?'抢话成功！ ':'')+(repeat?'试试换一句':combo>1?combo+' 连击':'气势')+' +'+gain;
+ speak(player,key);
+ buttons[key].classList.add('hit');setTimeout(()=>buttons[key].classList.remove('hit'),100);
+}
+function syncPause(){
+ if(phase!=='playing')return;
+ const now=performance.now();
+ if(document.hidden||$('dialog[open]'))paused??=now;
+ else if(paused!==null){
+  const shift=now-paused;end+=shift;next+=shift;reply+=shift;last+=shift;paused=null;
+ }
+}
+document.addEventListener('visibilitychange',syncPause);
+document.querySelectorAll('dialog').forEach(d=>{
+ d.onclose=syncPause;
+ d.querySelector('.close').onclick=()=>d.close();
+});
+$('#help').onclick=()=>{$('#rules').showModal();syncPause()};
+$('#pick').onclick=()=>{
+ const box=$('.choices');box.replaceChildren();
+ cats.forEach(([name],index)=>{
+  const b=document.createElement('button');
+  b.innerHTML=draw(index)+name;
+  b.setAttribute('aria-pressed',index===chosen);
+  b.onclick=()=>{chosen=index;$('#selectCat').close();reset()};
+  box.append(b);
+ });
+ $('#selectCat').showModal();syncPause();
+};
+$('#sound').onclick=()=>{
+ enabled=!enabled;
+ $('#sound').setAttribute('aria-pressed',enabled);
+ $('#sound span').textContent=enabled?'音效已开':'音效已关';
+ $('#waves').setAttribute('d',enabled?'M16 8q4 4 0 8m3-11q7 7 0 14':'M17 9l5 6m0-6-5 6');
+ if(enabled){unlock();tone(550,880,0,.2)}
+};
+buttons.forEach((b,i)=>b.onclick=()=>play(i));
+document.addEventListener('keydown',e=>{
+ if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[123]$/.test(e.key))play(Number(e.key)-1);
+});
+$('#reset').onclick=reset;
+$('#again').onclick=reset;
+reset();
+</script>
+</body>
+</html>
