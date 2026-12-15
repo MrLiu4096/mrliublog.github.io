@@ -1,0 +1,18 @@
+{{ define "main" }}
+  <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
+  <section class="arcade" aria-label="游戏列表">
+    {{ range .Params.games }}
+      <a href="{{ .url | relURL }}" class="arcade-item">
+        <img class="nozoom" src="{{ .cover | relURL }}" alt="" width="548" height="363">
+        <div>
+          <span class="arcade-meta">{{ .category }} · {{ .duration }}</span>
+          <h2>{{ .title }}</h2>
+          <p>{{ .intro }}</p>
+          <span class="arcade-play">开始游戏
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 14"><path fill="currentColor" d="M1 1v12L11 7Z"/></svg>
+          </span>
+        </div>
+      </a>
+    {{ end }}
+  </section>
+{{ end }}

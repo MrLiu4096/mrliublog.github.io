@@ -14,3 +14,25 @@
 }
 .cat-game:hover .cat-start,.cat-game:focus-visible .cat-start {background:#fff}
 @media(max-width:359px){.prose a.cat-game{padding:10px}.cat-game .cat-start{padding:8px}}
+
+.arcade {display:grid;gap:1.5rem;margin:2rem 0}
+.arcade-item {
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;
+  border-radius:1.5rem;padding:clamp(1.5rem,4vw,3.5rem);background:#393634;color:#fffdf8;
+  border:1px solid #ffffff40;box-shadow:0 8px 28px #241b121c;
+}
+.arcade-item img {width:100%;height:auto;max-width:26rem;justify-self:center}
+.arcade-meta {font-size:.95rem;color:#ffe4ad;font-weight:600}
+.arcade-item h2 {margin:.5rem 0;font-size:clamp(2rem,4vw,3rem);line-height:1.3;font-weight:800}
+.arcade-item p {line-height:1.8;color:#eeeae6;max-width:24em}
+.arcade-play {
+  display:inline-flex;gap:.75rem;align-items:center;justify-content:center;
+  margin-top:1.4rem;padding:.75rem 1.6rem;border-radius:2rem;
+  color:#30261d;background:#ffe4ad;font-weight:700
+}
+.arcade-item:hover .arcade-play,.arcade-item:focus-visible .arcade-play {background:#fff}
+@media(max-width:720px){
+  .arcade-item {grid-template-columns:1fr;gap:1rem}
+  .arcade-item img {max-width:18rem}
+  .arcade-play {width:100%}
+}
