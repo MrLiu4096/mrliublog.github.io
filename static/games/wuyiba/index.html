@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf9f6">
+<meta name="theme-color" content="#343432">
 <title>吴一把 · Mr Liu 的博客</title>
 <style>
 *{box-sizing:border-box}
-:root{--chalk:#fffdf8;--bg:#393634;color-scheme:light}
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:#faf9f6;color:#282624;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:var(--bg);color:var(--chalk);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 main{width:min(548px,95vw,54svh);container-type:inline-size;padding:8px 0;user-select:none;-webkit-user-select:none}
 button,a{cursor:pointer;touch-action:manipulation;color:inherit;font:inherit;border:0;padding:0;background:none;-webkit-tap-highlight-color:transparent;text-decoration:none}
 button:focus-visible,a:focus-visible{outline:3px solid #de965b;outline-offset:2px}
@@ -106,11 +105,10 @@ body:has(dialog[open]) #scene *{animation-play-state:paused}
  .choices svg{max-height:32svh}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-:root{color-scheme:light;--bg:#fcfaf1;--chalk:#24231f;--muted:#615e54;--shade:#eeece2;--rule:#cecbc1;--edge:#d8d5c9}
-@media(prefers-color-scheme:dark){
- :root{color-scheme:dark;--bg:#343432;--chalk:#fffcf3;--muted:#d7d5cd;--shade:#41413f;--rule:#656562;--edge:#595955}
+:root{color-scheme:dark;--bg:#343432;--chalk:#fffcf3;--muted:#d7d5cd;--shade:#41413f;--rule:#656562;--edge:#595955}
+@media(prefers-color-scheme:light){
+ :root.settled,#report{color-scheme:light;--bg:#fcfaf1;--chalk:#24231f;--muted:#615e54;--shade:#eeece2;--rule:#cecbc1;--edge:#d8d5c9}
 }
-body{background:var(--bg);color:var(--chalk)}
 main{padding:4px 0}
 nav{margin:0 4% 1.6cqw;gap:clamp(7px,2.1cqw,14px)}
 nav .brand{margin-right:auto;text-align:left;line-height:1}
@@ -252,32 +250,48 @@ const path=(d,w=4,c=white,fill='none')=>`<path d="${d}" stroke="${c}" stroke-wid
 const dot=(x,y,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${white}" stroke="none"/>`;
 const names=['哈基米','英短','三花','无毛猫'];
 function kitty(type,mood,weak=false){
- const tab=type===1,fluff=mood==='hiss'||mood==='victory',flat=weak&&!fluff;
- const back=fluff?'M47 171l-15-14 19 2-17-16 21 4-13-17 17 3':'M47 171Q43 143 75 139';
- const face=type===3&&!flat?'M63 67Q39 36 39 1L103 39Q120 33 144 40L204 6 188 65':flat?'M63 67Q70 49 68 37Q85 43 97 42Q124 38 146 43L181 44 177 65':
- tab?'M63 67L72 16 109 39Q129 34 145 41Q174 28 189 29L190 66':
- 'M63 67L62 11Q85 24 109 43Q124 39 139 42Q161 20 180 5L188 65';
- let eyes=path('M91 86l27 12m29-1 25-12',5.8);
- let mouth=path('M113 114Q137 107 161 113C164 135 142 150 113 114Z',2,white,white)+path('M145 114l5 8 4-8Z',1,ink,ink)+path('M133 136q5-6 15-4',3,ink);
- if(['wide','hiss','sad','lost'].includes(mood)){
-  eyes=[105,159].map(x=>`<ellipse cx="${x}" cy="87" rx="12.3" ry="13.5" stroke-width="3.7"/>`+dot(x+2,87,4.2)).join('');
- }
- if(['smile','win','victory'].includes(mood))eyes=path('M89 90q10-16 23-3m32 2q11-15 23-3',5);
- if(mood==='talk')eyes=path('M92 89l20-1m34-1 19-1',5);
- if(mood==='sad')mouth=path('M117 119q14-11 28 0',4);
- if(['talk','win','lost','smile'].includes(mood))mouth=path('M115 112Q151 103 146 115Q141 133 115 112Z',2,white,white);
- if(mood==='idle')mouth=path('M114 112q7 10 18 0 11 10 17 0',3);
- if(mood==='victory')mouth+=path('M145 114l5 8 4-8Z',1,ink,ink);
- const stripes=type===3?path('M104 46q20 9 37-1m-33 8q15 7 29-1m-23 8q9 4 17-1',2.6)+(flat?'':path('M54 21l20 34 8-6m80-1 9 7 20-33',3)):tab?path('M108 40l3 13m13-13v22m17-20-2 11M59 103l17-5m-10 15 13-4m101-10 19 5m-21 5 16 4',4.8):type===2?path('M67 29l11 10-11 3ZM165 28l11-14 2 21Z',3,white,white)+path('M62 94q28 2 33-28l-12-20',4):'';
- return `<g class="tail">${path('M50 178Q11 179 13 145Q13 135 20 128Q27 122 20 106',4.2)}${tab?path('M17 160l11-6m-8 15 12-8',3):''}</g>
- ${path(back+'L94 112 165 122Q190 162 174 190Q170 202 155 200L131 199Q92 207 59 200Q46 196 47 171Z',4.6,white,ink)}
- ${path('M131 199q-4-5 1-12m25 13q-5-4-1-11',3.6)}
- ${tab?path('M62 158q7 4 13 0m-10 9q6 4 13 0m-9 9q6 4 13 0',4):''}
- <g class="face"><g transform="rotate(${flat?-7:fluff?3:-2} 128 113)">
- ${path(face+'C214 98 203 137 148 149C116 155 67 146 54 123Q41 94 63 67Z',4.7,white,ink)}
- ${stripes}${eyes}${path('M124 104l8 6 8-7',3.2)}${mouth}
- ${weak?path('M61 56q-15 22-4 25 12 0 4-25Z',3.6,white,ink):''}
- </g></g>`;
+ const down=mood==='lost',droop=down||(weak&&mood==='sad');
+ const tab=type===1,calico=type===2,sphinx=type===3;
+ const happy=['win','victory','smile'].includes(mood);
+ const ears=droop
+  ? 'M54 70 Q40 58 36 40 Q54 37 85 46 Q121 32 158 45 Q185 37 202 41 Q200 55 187 71'
+  : sphinx
+  ? 'M54 70 Q32 38 32 4 Q58 15 95 41 Q119 35 143 41 Q178 14 207 6 Q206 39 187 71'
+  : tab
+  ? 'M54 70 Q50 40 57 22 Q71 25 94 43 Q120 35 147 43 Q168 28 186 23 Q191 37 187 71'
+  : 'M54 70 Q51 36 55 12 Q73 17 99 43 Q120 38 143 43 Q173 15 187 11 Q191 30 187 71';
+ const face=path(ears+' C222 118 181 155 121 155 C59 155 17 120 54 70Z',4.8,white,ink);
+ let markings='';
+ if(tab)markings=path('M106 42l3 11m12-12v20m16-19-3 11M45 101l16 4m-13 8 13 2m121-10 14-4m-13 14 11-2',4.5);
+ if(calico)markings=path(droop?'M48 46l22 4-14 10Z M182 55q-8 16 5 27l-16-6q-9-9-2-20Z':'M63 25l19 17-17 10Z M150 45q18-16 30-21l-1 36q-18 8-29-15Z',3,white,white)+path('M45 105q21 0 21 21',3);
+ if(sphinx)markings=path('M97 45q23 10 46 0m-39 9q16 7 32 0m-25 8q9 4 18 0',2.7)+(droop?'':path('M49 26l17 32 10-6m90 0 9 6 16-32',3.2));
+ const nose=path('M121 103l7 5 8-5',3.7);
+ let eyes=path('M81 80q14 6 27 13m40-1 26-13',5.6);
+ if(['wide','hiss'].includes(mood)){
+  eyes=[95,157].map(x=>`<ellipse cx="${x}" cy="86" rx="13" ry="14" stroke-width="4"/>`+dot(x+3,87,4.7)).join('');
+ }else if(happy)eyes=path('M82 88q12-17 25-1m39 0q12-16 24 0',5.4);
+ else if(droop)eyes=path('M81 89q12 5 25-3m40 0q12 8 24 3',5);
+ else if(mood==='talk')eyes=path('M83 86h21m43 0h20',5);
+ // Leave the cheeks and whiskers clear of the ear patches.
+ const cheeks=path('M72 107l-3 5m11-5-3 6m99-6-3 6m11-6-3 5',2.8);
+ let mouth=path('M104 114Q124 109 151 113Q150 138 132 138Q114 137 104 114Z',2,white,white)+path('M136 114l5 8 4-8Z',1,ink,ink)+path('M121 135q6-5 15-2',3,ink);
+ if(mood==='sad')mouth=path('M115 122q13-12 26 0',4);
+ if(down)mouth=path('M118 118q4-5 10 0t10 0',3.6);
+ if(['talk','win','smile'].includes(mood))mouth=path('M111 114q15-6 32 0-6 24-32 0Z',2,white,white);
+ if(mood==='idle')mouth=path('M111 113q8 11 17-2 8 13 17 2',3.7);
+ const tail=down?'M62 182Q22 188 16 163Q11 150 22 143Q32 140 31 152':'M56 181C15 186 3 153 22 134Q33 124 26 111';
+ const body=down?'M39 174Q45 136 106 133L171 145Q194 175 177 193Q166 202 81 200Q32 203 39 174Z':
+ 'M43 174Q38 145 79 135L158 129Q183 149 178 178Q176 202 159 201L124 200Q106 204 73 202Q46 201 43 174Z';
+ const paws=down?path('M63 188q0-11 19-14 25 0 25 17 0 11-23 11-21 0-21-14Zm70 2q2-15 24-15 21 2 20 15 0 12-22 12-22 0-22-12Z',4.3,white,ink):
+ path('M124 200q-4-6 1-13m29 14q-6-5-2-11',3.8);
+ const tilt=down?6:mood==='victory'?5:droop?-6:-3;
+ return `<g class="tail">${path(tail,4.6)}</g>
+ ${path(body,4.7,white,ink)}
+ ${tab?path('M55 162q9 5 15 1m-13 9q8 4 15 0',4):calico?path('M56 157q19 0 21 15t-18 20',3):''}
+ <g class="face"><g transform="translate(0 ${down?32:weak?8:0}) rotate(${tilt} 121 110)">
+ ${face}${markings}${eyes}${nose}${mouth}${cheeks}
+ ${weak&&!down?path('M54 59q-15 22-4 25 12 0 4-25Z',3.5,white,ink):''}
+ </g></g>${paws}`;
 }
 // Hand-lettered calls. Each group is positioned relative to the speaking cat.
 const glyphs={
@@ -330,13 +344,12 @@ let chosen=0,score,phase,deadline,turn,reply,last,lastKey,paused,timer,counts,bl
 function paint(who,mood,key,action=false){
  const el=who?$('#right'):$('#left'),side=who?-1:1;
  const power=(who?100-score:score)-50;
- const flat=mood==='lost',weak=power<-10;
- const sx=flat ? .68 : 1+Math.min(0,power)*.005;
- const sy=flat ? .34 : sx*(weak ? .86 : 1)*(mood==='hiss'?1.16:1);
- const x=(who?396:151)+side*power*.87;
- const y=flat?284:347-201*sy-(weak?18:0)-49;
+ const lost=mood==='lost',weak=power<-10;
+ const scale=lost ? .79 : 1+Math.min(0,power)*.004+(mood==='victory' ? .06 : 0);
+ const x=(who?396:151)+side*power*.62;
+ const y=lost?176:343-201*scale-43;
  const z=(key===1 ? .82 : 1)*(weak ? .88 : 1);
- el.innerHTML=`<g transform="translate(${x} 343) scale(${sx*side} ${sy})">
+ el.innerHTML=`<g transform="translate(${x} 343) scale(${scale*side} ${scale})">
  <g opacity=".36">${path('M-79 4Q-5 8 87 3m-149 6 29 1m51-2 42 1',2)}</g>
  <g transform="translate(-113 -202)" class="${action?'yell':''}">${kitty(who?opponent:chosen,mood,weak)}${phase==='ready'?'<ellipse class="paw" cx="143" cy="144" rx="14" ry="18"/>':''}</g></g>
  <g transform="translate(${x} ${y}) rotate(${-side*8}) scale(${z})">${call(key,who)}</g>`;
@@ -358,7 +371,7 @@ function reset(){
  effective=0;current=null;
  $('#myName').textContent=names[chosen];$('#theirName').textContent=names[opponent];
  $('#numbers').hidden=true;$('#pick').textContent='选猫再吴一把';
- $('#freeze').disabled=true;phase='ready';score=50;last=reply=-Infinity;lastKey=-1;counts=[0,0,0];blocks=streak=0;paused=null;
+ $('#freeze').disabled=true;phase='ready';applyTheme();score=50;last=reply=-Infinity;lastKey=-1;counts=[0,0,0];blocks=streak=0;paused=null;
  $('#board').classList.add('waiting');$('#board').classList.remove('over');$('#keys').hidden=false;$('#result').hidden=true;
  $('#clock').textContent='30s';$('#bolt').style.display='';
  keys.forEach(b=>{clearTimeout(b.timer);b.className=''});
@@ -366,7 +379,7 @@ function reset(){
  hint.textContent='点任意一句，开始吵架';
 }
 function finish(now){
- $('#freeze').disabled=true;phase='over';clearInterval(timer);
+ $('#freeze').disabled=true;phase='over';applyTheme();clearInterval(timer);
  $('#board').classList.add('over');$('#keys').hidden=true;$('#result').hidden=false;
  $('#clock').textContent=score+' / '+(100-score);
  const win=score>50,draw=score===50;
@@ -532,20 +545,24 @@ function historyPanel(){
  $('#records').showModal();list.scrollTop=0;pause();
 }
 function applyTheme(){
+ document.documentElement.classList.toggle('settled',phase==='over');
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
  if($('#report').open&&viewing)showReport(viewing);
 }
 theme.addEventListener('change',applyTheme);
 let generation=0,file=null;
+function reportColor(name){
+ return getComputedStyle($('#report')).getPropertyValue(name).trim();
+}
 function makeImage(markup,box){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'" stroke="'+white+'" fill="'+ink+'" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">'+markup+'</svg>';
  const im=new Image();
- im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replaceAll(white,getComputedStyle(document.documentElement).getPropertyValue('--chalk').trim()).replaceAll(ink,getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()));
+ im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replaceAll(white,reportColor('--chalk')).replaceAll(ink,reportColor('--bg')));
  return im.decode().then(()=>im);
 }
 async function poster(m){
- const bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
- const fg=getComputedStyle(document.documentElement).getPropertyValue('--chalk').trim();
+ const bg=reportColor('--bg');
+ const fg=reportColor('--chalk');
  const canvas=document.createElement('canvas');
  canvas.width=1368;canvas.height=1932;
  const g=canvas.getContext('2d');g.scale(2,2);g.fillStyle=bg;g.fillRect(0,0,684,966);
@@ -650,7 +667,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 $('.again').onclick=$('#reset').onclick=reset;
-restore();applyTheme();reset();
+restore();reset();
 </script>
 </body>
 </html>
