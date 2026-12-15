@@ -140,6 +140,9 @@ def notify(urls):
     code, _ = http("https://api.indexnow.org/indexnow",
                    dict(host=HOST, key=keys[0], keyLocation=location, urlList=urls))
     print("IndexNow HTTP", code, "URLs", len(urls))
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            print(f"IndexNow 返回 HTTP {code}。", file=summary)
     if code not in (200, 202):
         raise RuntimeError("IndexNow did not accept the notification")
 
@@ -169,6 +172,9 @@ def run(submit):
         print("Main advanced while checking production. Deferring.")
         return
     print("Changed pages:", updates)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            print(f"Cloudflare Pages 已发布 `{sha[:10]}`。网站地图共 {len(urls)} 页，检测到 {len(updates)} 个网址变动。", file=summary)
     if not submit:
         return
     if updates:
@@ -183,7 +189,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--submit", action="store_true", help="Send updates and save snapshot")
     parser.add_argument("--push", action="store_true",
-                        help="Push the current main branch to origin, then notify IndexNow")
+                        help="Push main to origin. GitHub Actions handles indexing.")
     args = parser.parse_args()
     if args.push:
         git = ["git", "-C", str(ROOT)]
@@ -194,7 +200,6 @@ if __name__ == "__main__":
             raise RuntimeError("Unexpected repository")
         if read("branch", "--show-current") != "main":
             raise RuntimeError("Switch to main before publishing")
-        os.environ["PUSH_BASE"] = read("ls-remote", "origin", "refs/heads/main").split()[0]
-        os.environ["GITHUB_SHA"] = read("rev-parse", "HEAD")
         subprocess.run(git + ["push", "origin", "HEAD:refs/heads/main"], check=True)
-    run(args.push or args.submit)
+    else:
+        run(args.submit)
