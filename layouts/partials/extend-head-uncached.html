@@ -1,0 +1,12 @@
+{{ $key := "" }}
+{{ if .IsHome }}
+  {{ $key = "views_home" }}
+{{ else if eq .Kind "term" }}
+  {{ $key = printf "views_term_%s" .Data.Term }}
+{{ else if eq .Kind "taxonomy" }}
+  {{ $key = printf "views_taxonomy_%s" .Data.Plural }}
+{{ else }}
+  {{ with .File }}{{ $key = printf "views_%s" .Path }}{{ end }}
+{{ end }}
+<meta name="counter-id" content="{{ replace $key "/" "-" }}">
+<script src="/counts.js" defer></script>
