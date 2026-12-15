@@ -4,24 +4,10 @@ export async function onRequest({request,env,waitUntil}) {
   const db = env.VIEWS_DB;
   if (!db) return new Response(null,{status:503});
   if (request.method === "GET") {
-    const key = new Request(url.origin + "/api/views?revision=wp2");
+    const key = new Request(url.origin + "/api/views?revision=wp-complete");
     const cache = caches.default;
     const hit = await cache.match(key);
     if (hit) return hit;
-    // Apply 0002_wordpress once while the migration release is active.
-    if (!await db.prepare("SELECT 1 FROM counts WHERE id='wp_page_26' AND previous>=602").first()) {
-      await db.prepare(`INSERT INTO counts(id,previous) VALUES
-  ('views_posts-aliyun-student-discount-index.md', 1948),
-  ('views_posts-euclid-probe-auto-leveling-index.md', 3422),
-  ('views_posts-quansheng-uv-k5-firmware-flash-index.md', 3896),
-  ('views_posts-sdr-adsb-feeyo-index.md', 3423),
-  ('views_posts-chromebook-audio-driver-on-windows-index.md', 4261),
-  ('wp_page_26', 602),
-  ('views_section_posts', 1388),
-  ('views_taxonomy_categories', 375)
-ON CONFLICT(id) DO UPDATE SET previous=excluded.previous
-WHERE counts.previous < excluded.previous`).run();
-    }
     const {results} = await db.prepare("SELECT id,previous+visits AS n FROM counts").all();
     const res = Response.json(Object.fromEntries(results.map(r=>[r.id,r.n])), {
       headers:{"Cache-Control":"public,max-age=0,s-maxage=30","X-Content-Type-Options":"nosniff"}
