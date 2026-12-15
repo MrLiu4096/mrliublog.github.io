@@ -1,6 +1,8 @@
 {{ $key := "" }}
 {{ if .IsHome }}
   {{ $key = "views_home" }}
+{{ else if and .IsSection (eq .Section "posts") }}
+  {{ $key = "views_section_posts" }}
 {{ else if eq .Kind "term" }}
   {{ $key = printf "views_term_%s" .Data.Term }}
 {{ else if eq .Kind "taxonomy" }}

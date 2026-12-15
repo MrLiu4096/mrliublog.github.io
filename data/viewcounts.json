@@ -1,18 +1,19 @@
 {
   "views_about.md": 10,
-  "views_home": 368,
+  "views_home": 369,
   "views_links-index.md": 20,
-  "views_posts-aliyun-student-discount-index.md": 33,
-  "views_posts-chromebook-audio-driver-on-windows-index.md": 148,
-  "views_posts-euclid-probe-auto-leveling-index.md": 33,
+  "views_posts-aliyun-student-discount-index.md": 1948,
+  "views_posts-chromebook-audio-driver-on-windows-index.md": 4261,
+  "views_posts-euclid-probe-auto-leveling-index.md": 3422,
   "views_posts-my-first-web-index.md": 15,
-  "views_posts-quansheng-uv-k5-firmware-flash-index.md": 60,
-  "views_posts-sdr-adsb-feeyo-index.md": 29,
+  "views_posts-quansheng-uv-k5-firmware-flash-index.md": 3896,
+  "views_posts-sdr-adsb-feeyo-index.md": 3423,
   "views_posts-subconverter-split-horizon-dns-index.md": 5,
   "views_posts-weflow-wcdb-expiry-fix-index.md": 278,
-  "views_taxonomy_categories": 15,
+  "views_taxonomy_categories": 375,
   "views_term_Chromebook": 3,
   "views_term_WeFlow": 2,
   "views_term_介绍": 1,
-  "views_term_教程": 1
+  "views_term_教程": 1,
+  "views_section_posts": 1388
 }
