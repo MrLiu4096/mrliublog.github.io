@@ -1,4 +1,5 @@
 {{ define "main" }}
+<link rel="preload" href="/fonts/liu/kai.f5fa919f3741.woff2" as="font" type="font/woff2" crossorigin>
 {{ with resources.Get "css/liu-home.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
 {{ end }}
@@ -19,7 +20,24 @@
 <div class="lh-banner">
   {{ range $mode := slice "light" "dark" }}
     {{ with resources.Get (printf "img/background-%s.webp" $mode) }}
-      <span class="lh-{{ $mode }}" style="background-image:url('{{ .RelPermalink }}')"></span>
+      {{/* Trim from the bottom first, then anchor the final crop to the bottom
+           of the retained area. Both filters run before the single WebP encode. */}}
+      {{ $photo := . }}
+      {{ $light := eq $mode "light" }}
+      {{ $focus := cond $light 0.47 0.49 }}
+      {{ $sizes := cond $light (slice (slice 900 734) (slice 1080 470) (slice 1080 288)) (slice (slice 960 640) (slice 1440 626) (slice 1920 512)) }}
+      {{ $urls := slice }}
+      {{ range $sizes }}
+        {{ $w := index . 0 }}{{ $h := index . 1 }}
+        {{ $cropH := math.Min $photo.Height (math.Round (div (float (mul $h $photo.Width)) $w)) }}
+        {{ $bottom := int (add $cropH (math.Round (mul (sub $photo.Height $cropH) $focus))) }}
+        {{ $trim := images.Process (printf "crop %dx%d Top" $photo.Width $bottom) }}
+        {{ $fill := images.Process (printf "fill %dx%d Bottom webp q85" $w $h) }}
+        {{ $image := $photo.Filter $trim $fill }}
+        {{ $urls = $urls | append $image.RelPermalink }}
+      {{ end }}
+      <span class="lh-{{ $mode }}" aria-hidden="true"
+        style="--sm-photo:url('{{ index $urls 0 }}');--md-photo:url('{{ index $urls 1 }}');--lg-photo:url('{{ index $urls 2 }}')"></span>
     {{ end }}
   {{ end }}
   <h1>{{ replace site.Title "的博客" " 的博客" }}</h1>

@@ -1,0 +1,22 @@
+{{/* Blowfish includes this partial only in production. Queue the original GA4
+     configuration immediately, but keep the remote script off the load path. */}}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.Config.Services.GoogleAnalytics.ID }}');
+
+  window.addEventListener('load', function () {
+    function loadAnalytics() {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.Config.Services.GoogleAnalytics.ID }}';
+      document.head.appendChild(script);
+    }
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(loadAnalytics, {timeout: 2000});
+    } else {
+      window.setTimeout(loadAnalytics, 0);
+    }
+  }, {once: true});
+</script>

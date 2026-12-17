@@ -36,3 +36,50 @@
   .arcade-item img {max-width:18rem}
   .arcade-play {width:100%}
 }
+
+/* Local web subsets. New characters can fall back to the reader's system fonts. */
+@font-face {
+  font-family: "Liu Inter";
+  src: url("/fonts/liu/inter.1879bf4929d6.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Liu Sans";
+  src: url("/fonts/liu/sans.c45b71cbb98d.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Liu Sans";
+  src: url("/fonts/liu/medium.49eb34affa67.woff2") format("woff2");
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Liu Text";
+  src: url("/fonts/liu/text.f814b31acb47.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Liu Mono";
+  src: url("/fonts/liu/mono.3430a8f90e49.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --liu-system: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --liu-sans: "Liu Inter","Liu Sans",var(--liu-system);
+}
+body {font-family:var(--liu-sans)}
+.main-menu {font-family:"Liu Inter","HarmonyOS Sans SC","HarmonyOS Sans","Liu Sans",var(--liu-system)}
+#main-content article h1, .article-content :is(h2,h3,h4) {font-weight:600;line-height:1.45;text-wrap:balance}
+.article-content {
+  font-family:"Liu Inter","Liu Sans","Liu Text",var(--liu-system);
+  font-size:17px;
+  line-height:1.9;
+}
+.article-content :is(pre,code,kbd,samp) {
+  font-family:"Liu Mono","JetBrains Mono",ui-monospace,Consolas,monospace;
+  font-variant-ligatures:none;
+}
+.article-content pre {font-size:14px;line-height:1.75}

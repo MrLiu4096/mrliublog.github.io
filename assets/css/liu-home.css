@@ -1,3 +1,9 @@
+@font-face {
+  font-family: "Liu Kai";
+  src: url("/fonts/liu/kai.f5fa919f3741.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
 /* Loaded only on the homepage. */
 :root {
   --paper:#f2f6f6; --panel:#fff; --ink:#1c3037; --sub:#54676f; --muted:#647981;
@@ -25,12 +31,15 @@ body>header #mobile-menu-dialog {color:var(--ink)}
   text-shadow:0 2px 14px #08191fd9;
 }
 .lh-banner span,.lh-banner:after {position:absolute;inset:0;z-index:-1;background-size:cover}
+.lh-banner span {background-image:var(--sm-photo)}
+@media(min-width:600px) {.lh-banner span {background-image:var(--md-photo)}}
+@media(min-width:1200px) {.lh-banner span {background-image:var(--lg-photo)}}
 .lh-banner .lh-light {background-position:center 47%}
 .lh-dark,.dark .lh-light {display:none}
 .dark .lh-dark {display:block;background-position:center 49%}
 .lh-banner:after {content:"";background:linear-gradient(#0819229c, #0a222b3b 50%, #03182073)}
-.lh-banner h1 {font:700 clamp(42px,4vw,68px)/1.22 Georgia,"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.045em}
-.lh-banner p {font-size:16px;letter-spacing:.24em;display:flex;align-items:center;justify-content:center;gap:16px}
+.lh-banner h1 {font:500 clamp(48px,4.6vw,76px)/1.25 "Liu Kai","Kaiti SC",KaiTi,serif;letter-spacing:.045em}
+.lh-banner p {font:500 20px/1.5 "Liu Kai","Kaiti SC",KaiTi,serif;letter-spacing:.17em;display:flex;align-items:center;justify-content:center;gap:16px}
 .lh-banner p:before,.lh-banner p:after {content:"";width:36px;height:1px;background:#ffffff95}
 .lh-grid {
   margin-top:-48px;position:relative;display:grid;align-items:start;gap:var(--gap);
@@ -72,12 +81,12 @@ body>header #mobile-menu-dialog {color:var(--ink)}
 .lh-mobile {display:none}
 .lh-post {display:grid;grid-template-columns:minmax(0,1fr) 32%;align-items:center;gap:22px;position:relative;transition:box-shadow .3s}
 .lh-post:hover {box-shadow:0 7px 24px #203e4912}
-.lh-post h2 {font-size:clamp(20px,1.55vw,23px);line-height:1.42;letter-spacing:-.01em;margin:11px 0 8px;text-wrap:pretty;overflow-wrap:anywhere}
+.lh-post h2 {font-weight:600;font-size:clamp(20px,1.55vw,23px);line-height:1.42;letter-spacing:-.01em;margin:11px 0 8px;text-wrap:balance;overflow-wrap:anywhere}
 .lh-post h2 a:after {content:"";position:absolute;inset:0;border-radius:18px;z-index:1}
 .lh-info {gap:12px;font-size:13px;color:var(--muted)}
 .lh-info a {position:relative;z-index:2;padding:3px 9px}
 .lh-content p,.lh-popular li a {display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-.lh-content p {color:var(--sub);font-size:14px;line-height:1.8;overflow-wrap:anywhere}
+.lh-content p {color:var(--sub);font-size:15px;line-height:1.8;overflow-wrap:anywhere}
 .lh-meta {margin-top:18px;font-size:13px;color:var(--muted);gap:17px}
 .lh-meta>span {gap:5px}
 .lh-meta>span:last-child {flex-direction:row-reverse}
@@ -123,7 +132,7 @@ body>header #mobile-menu-dialog {color:var(--ink)}
 @media(max-width:800px) {
   .lh-grid {display:flex;flex-direction:column;align-items:stretch;max-width:670px;margin-top:-28px}
   .lh-banner {height:260px;gap:12px}
-  .lh-banner p {font-size:14px;gap:10px}
+  .lh-banner p {font-size:16px;gap:10px}
   .lh-feed {order:-2}
   .lh-right {order:-1;align-self:stretch}
   .lh-cats {display:none}
@@ -139,7 +148,7 @@ body>header #mobile-menu-dialog {color:var(--ink)}
   .lh-post {display:flex;flex-direction:column-reverse;align-items:stretch;gap:14px}
   .lh-cover {min-height:0;aspect-ratio:2.12}
   .lh-post h2 {font-size:19px;margin:9px 0 6px}
-  .lh-banner h1 {font-size:36px}
+  .lh-banner h1 {font-size:clamp(34px,10vw,45px)}
   .lh-meta {margin-top:12px}
   .lh-mobile {gap:3px;padding:7px;flex-wrap:wrap}
   .lh-mobile a {padding:6px 3px;font-size:12px}
