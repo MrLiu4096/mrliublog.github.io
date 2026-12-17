@@ -83,3 +83,53 @@ body {font-family:var(--liu-sans)}
   font-variant-ligatures:none;
 }
 .article-content pre {font-size:14px;line-height:1.75}
+
+/* Shared Blowfish header. Only the top of the homepage sits over a photo. */
+.liu-header {
+  --mark-height:28px;
+  --mark:url("/mr-liu.svg?v=3#ink");
+  --nav-ink:#182e39;
+  --glass:rgba(248,252,254,.94);
+  --edge:#1a4f6219;
+  color:var(--nav-ink);
+}
+.dark .liu-header {
+  --nav-ink:#f4f8fa;
+  --glass:rgba(16,32,43,.95);
+  --edge:#ffffff16;
+}
+.liu-header #menu-blur {
+  position:absolute;inset:0;pointer-events:none;
+  background:var(--glass);
+  box-shadow:0 1px 0 var(--edge),0 3px 14px #0623330c;
+  -webkit-backdrop-filter:blur(20px);
+  backdrop-filter:blur(20px);
+}
+.liu-nav {width:min(1200px,calc(100% - 48px))}
+.liu-nav>.main-menu {height:56px;padding:0}
+.dark .liu-header {--mark:url("/mr-liu.svg?v=3")}
+.liu-header :is(#appearance-switcher,#appearance-switcher-mobile,#search-button,#search-button-mobile,#search-shortcut-hint,.bf-icon-color-hover) {color:inherit}
+.liu-header #mobile-menu-dialog {color:var(--nav-ink)}
+.liu-header #search-button {background:#879fa419;border-color:#879fa444}
+.liu-nav nav a:hover {text-decoration:underline;text-underline-offset:6px}
+.liu-nav :focus-visible {outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:600px) {
+  .liu-nav {width:calc(100% - 36px)}
+  .liu-header {--mark-height:26px}
+}
+@media(max-width:767px) {
+  .liu-nav .mobile-header-row {gap:0;margin-inline-end:-10px}
+  .liu-nav .mobile-header-row>:is(button,label) {width:40px;height:44px;border-radius:12px}
+  .liu-nav .mobile-header-row>:is(button,label):active {background:#879fa430}
+}
+/* Keep the accessible title and a stable click target. */
+@media screen and (forced-colors:none) {
+  .liu-nav>.main-menu>a {
+    display:block;width:56px;height:44px;text-indent:100%;text-overflow:clip;
+    background:var(--mark) left center/auto var(--mark-height) no-repeat;
+  }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .liu-header #menu-blur {background:#f8fcfe;backdrop-filter:none}
+  .dark .liu-header #menu-blur {background:#10202b}
+}

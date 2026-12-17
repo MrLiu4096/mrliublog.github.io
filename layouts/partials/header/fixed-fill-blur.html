@@ -1,0 +1,8 @@
+{{/* Keep Blowfish's normal content offset on inner pages and its native menu controls. */}}
+{{ if not .IsHome }}<div class="min-h-[148px]" aria-hidden="true"></div>{{ end }}
+<div class="liu-header{{ if .IsHome }} liu-home-header{{ end }} fixed top-0 inset-x-0 z-100">
+  <div id="menu-blur" aria-hidden="true"></div>
+  <div class="liu-nav relative m-auto leading-7">
+    {{ partial "header/basic.html" . }}
+  </div>
+</div>

@@ -1,13 +1,22 @@
 ---
 ---
 
-<a class="cat-game" href="/games/wuyiba/" aria-label="玩吴一把，30 秒猫咪吵架小游戏">
-<svg viewBox="0 0 100 59" width="86" height="51" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M5 28 6 10 17 17Q23 15 28 17L39 7 41 27C53 55 -7 56 5 28ZM15 27l6 3m13-4-6 4m-8 5q6 11 10-1Z"/>
-<path d="M62 29 64 11 76 19Q81 18 86 20L96 15 95 33C102 58 46 53 62 29ZM74 19l1 5m5-5v7m5-6-1 4M74 39q5-6 10 0M61 34l5 1m24 1 5-1"/>
-<circle cx="71" cy="31" r="3"/><circle cx="86" cy="32" r="3"/>
-<path stroke="#ffcf76" stroke-width="3.5" d="M54 18l-6 11 7-1-5 11"/>
+<a class="cat-game wuyi" href="/games/wuyiba/" aria-label="开玩吴一把，30 秒猫咪吵架"><svg viewBox="0 0 100 68" aria-hidden="true" stroke="#392727" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-8 57 33)">
+ <path fill="#f69f3e" d="m8 34 1-21q0-3 4-1l11 9q6-2 12 0l11-8q3-2 3 2l1 21q6 9 0 17c-7 11-35 12-44 0q-6-8 1-19z"/>
+ <path fill="#fff2d8" stroke="none" d="M10 53q9-15 18-9 11-7 22 9c-10 9-30 10-40 0Z"/>
+ <path stroke="#b85a24" stroke-width="3" d="m25 23 1 5m4-6v7m5-6-1 5"/>
+ <path d="m15 35 9 4-7 2m26-6-8 4 6 2" fill="none"/>
+ <path d="M25 45q5 2 10-1-4 16-10 1" fill="#ef6a52"/>
+ <path d="M12 45 3 44m10 5-8 1" stroke-width="1.7"/>
+</g>
+<g transform="rotate(7 74 35)">
+ <path fill="#fff5de" d="M52 36l2-20q1-2 4 0l10 7q7-2 12 0l10-7q3-2 3 2l1 20c9 20-12 24-20 24-14 0-33-6-22-26z"/>
+ <path stroke="none" fill="#54515c" d="M53 37l2-19q0-2 2-1l11 8 7-1q-7 13-22 13m28-13 10-7 2 21q-11-4-12-14Z"/>
+ <g fill="#392727" stroke-width="1.2"><ellipse cx="64" cy="41" rx="2" ry="3"/><ellipse cx="82" cy="41" rx="2" ry="3"/></g>
+ <path d="M68 52q4-9 9 0m11-6 9-2m-10 6 9 1" fill="none" stroke-width="1.8"/>
+ <path d="M58 46h4m21 0h4" stroke="#f3a18c" stroke-width="3"/>
+</g>
+<path fill="#ffdf67" stroke-width="1.8" d="M50 3 39 18l9-1-5 12L61 11h-9l6-8z"/>
 </svg>
-<span>吴一把<small>30 秒猫咪吵架</small></span>
-<span class="cat-start">开玩 <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 1v12L11 7Z"/></svg></span>
-</a>
+<span><b>吴一把</b><small>30 秒猫咪吵架</small></span><em>开玩 <svg viewBox="0 0 10 12" fill="currentColor" aria-hidden="true"><path d="M0 1Q0 0 1 0L10 6 1 12Q0 12 0 11Z"/></svg></em></a>

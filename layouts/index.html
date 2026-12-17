@@ -18,6 +18,7 @@
 {{ end }}
 
 <div class="lh-banner">
+  <div class="lh-scenery">
   {{ range $mode := slice "light" "dark" }}
     {{ with resources.Get (printf "img/background-%s.webp" $mode) }}
       {{/* Trim from the bottom first, then anchor the final crop to the bottom
@@ -36,16 +37,48 @@
         {{ $image := $photo.Filter $trim $fill }}
         {{ $urls = $urls | append $image.RelPermalink }}
       {{ end }}
-      <span class="lh-{{ $mode }}" aria-hidden="true"
+      <span class="lh-{{ $mode }}" data-full="{{ $photo.RelPermalink }}" data-caption="{{ cond $light "飞檐" "夜窗" }}" aria-hidden="true"
         style="--sm-photo:url('{{ index $urls 0 }}');--md-photo:url('{{ index $urls 1 }}');--lg-photo:url('{{ index $urls 2 }}')"></span>
     {{ end }}
   {{ end }}
+  </div>
   <h1>{{ replace site.Title "的博客" " 的博客" }}</h1>
-  <p>{{ site.Params.author.headline }}</p>
+  <p><span>{{ site.Params.author.headline }}</span></p>
+  <div class="lh-photo-controls" hidden>
+    <button type="button" class="lh-open" aria-label="查看当前横幅原图">{{ template "liu-icon" "camera" }}<span></span></button>
+    <button type="button" class="lh-change" title="切换照片" aria-label="切换照片">{{ template "liu-icon" "swap" }}</button>
+  </div>
+  <svg class="lh-waves" aria-hidden="true" viewBox="0 0 1440 74" preserveAspectRatio="none">
+    <path opacity=".27" d="M0 2 Q230 62 586 29 T1220 26 Q1340 34 1440 12V74H0Z"/>
+    <path opacity=".48" d="M0 34 Q300 -2 667 41 T1440 17V74H0Z"/>
+    <path d="M0 24 C220 65 374 51 648 38 S1070 78 1440 29V74H0Z"/>
+  </svg>
 </div>
+<dialog class="lh-viewer" aria-label="横幅照片">
+  <form method="dialog"><button aria-label="关闭照片">{{ template "liu-icon" "close" }}</button></form>
+  <img alt="" class="nozoom">
+  <div><span></span><button type="button" class="lh-change">{{ template "liu-icon" "swap" }}换一张</button></div>
+</dialog>
 <div class="lh-grid">
   <aside class="lh-left" aria-label="作者和分类">
     <section class="lh-box lh-profile">
+      <svg class="lh-hills" viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="lh-sky" x2="0" y2="1"><stop stop-color="#b0d8dc"/><stop offset=".72" stop-color="#fff1d9"/><stop offset="1" stop-color="#f4ca9c"/></linearGradient>
+          <linearGradient id="lh-mist" x2="0" y2="1"><stop stop-color="#8cbbc2"/><stop offset="1" stop-color="#d4e5dc"/></linearGradient>
+          <linearGradient id="lh-near" x2="0" y2="1"><stop stop-color="#2f747b"/><stop offset="1" stop-color="#073c51"/></linearGradient>
+        </defs>
+        <path fill="url(#lh-sky)" d="M0 0h320v130H0z"/>
+        <circle cx="236" cy="43" r="19" fill="#f48e62"/>
+        <path fill="#fff9e5" opacity=".7" d="M161 46h91l-14 2h-68zm48 7h89l-47 2h-22zM16 35h86l-43 2z"/>
+        <path fill="url(#lh-mist)" d="M0 70 32 40 46 48 64 57 81 52 94 64 107 59 124 63 167 47 179 55 187 51 195 52 221 67 240 59 248 62 263 56 302 67 320 56V130H0Z"/>
+        <path fill="#6ba2a8" d="M0 39 16 51 25 52 50 70 76 74 93 69 112 75 152 82 172 74 178 75 205 64 227 70 251 67 271 50 289 46 306 32 320 30V130H0Z"/>
+        <path fill="#42838d" d="M0 45 29 68 61 81 84 76 116 88 142 82 153 88 204 89 235 80 247 82 270 73 290 58 320 55V130H0Z"/>
+        <path fill="#afcfd0" d="M0 99 47 87 101 95 148 90 184 93 252 85 271 88 320 75V130H0Z"/>
+        <path fill="url(#lh-near)" d="M0 58 19 78 35 80 55 93 96 100 124 109 188 126 244 106 260 99 276 96 305 78 320 72V130H0Z"/>
+        <path fill="#164956" d="M0 86 41 104 91 115 132 130H0ZM215 130 271 112 305 97 320 97V130Z"/>
+        <g fill="none" stroke="#28535a" stroke-width="1.6" stroke-linecap="round"><path d="M75 26q7-1 10 4 2-6 9-7M98 37q5-1 8 3 1-4 7-6M69 40q4 0 6 3 2-4 5-4"/></g>
+      </svg>
       <a href="/about/">
         {{ with resources.Get site.Params.author.image }}
           <img class="nozoom" src="{{ .RelPermalink }}" width="84" height="84" alt="">
@@ -66,7 +99,7 @@
     <section class="lh-box lh-cats">
       <h2><a href="/categories/">{{ template "liu-icon" "grid" }}文章分类</a></h2>
       {{ range site.Taxonomies.categories.ByCount }}
-      <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<small>{{ .Count }}</small></a>
+      <a href="{{ .Page.RelPermalink }}" data-topic="{{ .Page.Title }}"><i></i>{{ .Page.Title }}<small>{{ .Count }}</small></a>
       {{ end }}
     </section>
     <section class="lh-box lh-tags">
@@ -76,15 +109,28 @@
       {{ end }}</div>
     </section>
   </aside>
-  <section class="lh-feed" aria-label="最新文章">
+  <section class="lh-feed" aria-label="文章列表">
+    <div class="lh-tools lh-box" hidden>
+      <div aria-label="文章排序" role="group">
+        <button type="button" data-sort="recent" aria-pressed="true">{{ template "liu-icon" "clock" }}最新</button>
+        <button type="button" data-sort="popular" aria-pressed="false">{{ template "liu-icon" "flame" }}热门</button>
+        <button type="button" data-sort="random" aria-pressed="false">{{ template "liu-icon" "shuffle" }}随机</button>
+      </div>
+      <div aria-label="文章排版" role="group">
+        <button type="button" data-layout="rows" aria-label="列表视图" title="列表视图" aria-pressed="true">{{ template "liu-icon" "list" }}</button>
+        <button type="button" data-layout="cards" aria-label="网格视图" title="网格视图" aria-pressed="false">{{ template "liu-icon" "grid" }}</button>
+      </div>
+    </div>
+    <span class="sr-only" role="status" id="lh-order"></span>
     <nav class="lh-mobile" aria-label="快速分类">
       {{ range site.Taxonomies.categories.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}
     </nav>
-    {{ range $i, $post := first (site.Params.homepage.showRecentItems | default 10) $posts }}
+    <div class="lh-posts">
+    {{ range $i, $post := $posts }}
     <article class="lh-box lh-post">
       <div class="lh-content">
         <div class="lh-info">
-          {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+          {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}" data-topic="{{ .Title }}"><i></i>{{ .Title }}</a>{{ end }}
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
         </div>
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
@@ -94,6 +140,7 @@
           <span>{{ template "liu-icon" "clock" }}{{ .ReadingTime }} 分钟</span>
           {{ partial "meta/views.html" . }}
         </div>
+        <div class="lh-post-tags">{{ range first 3 (.GetTerms "tags") }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
       </div>
       <div class="lh-cover">
         {{ with .Resources.GetMatch "*feature*" }}
@@ -111,31 +158,11 @@
       </div>
     </article>
     {{ end }}
+    </div>
     <a class="lh-more" href="/posts/">全部文章 {{ template "liu-icon" "arrow" }}</a>
   </section>
   <aside class="lh-right" aria-label="站点和热门文章">
-    <section class="lh-box lh-stats">
-      <h2>{{ template "liu-icon" "chart" }}站点统计</h2>
-      <dl>
-        <div><dt>文章总字数</dt><dd>{{ lang.FormatNumberCustom 0 $words }}</dd></div>
-        <div><dt>文章阅读量</dt><dd id="lh-views">{{ lang.FormatNumberCustom 0 $views }}</dd></div>
-        {{ range first 1 $posts }}<div><dt>最近发布</dt><dd>{{ .Date.Format "2006-01-02" }}</dd></div>{{ end }}
-      </dl>
-    </section>
-    <div class="prose lh-play">{{ .Content }}</div>
-    <section class="lh-box lh-visitor" hidden {{ if hugo.IsServer }}data-preview="true"{{ end }}>
-      <h2>{{ template "liu-icon" "visitor" }}你好，欢迎来访</h2>
-      <dl>
-        <div><dt>操作系统</dt><dd id="lh-os"></dd></div>
-        <div><dt>浏览器</dt><dd id="lh-browser"></dd></div>
-        <div><dt>出口 IP</dt><dd><bdi id="lh-ip">正在识别</bdi>
-          <button type="button" hidden aria-controls="lh-ip" aria-expanded="false">显示</button>
-        </dd></div>
-        <div><dt>出口地区</dt><dd id="lh-region">正在识别</dd></div>
-        <div hidden><dt>接入网络</dt><dd id="lh-network"></dd></div>
-      </dl>
-      <p>仅向你展示，使用代理时可能显示代理出口。</p>
-    </section>
+    {{ partial "liu-corner.html" (dict "page" . "posts" $posts "words" $words "views" $views) }}
     <section class="lh-box lh-popular">
       <h2>{{ template "liu-icon" "flame" }}热门文章</h2>
       <ol>{{ range sort $ranking "count" "desc" }}
@@ -149,6 +176,13 @@
 {{ define "liu-icon" }}
 <svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
   {{ if eq . "grid" }}<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+  {{ else if eq . "camera" }}<path d="M3 6h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/>
+  {{ else if eq . "close" }}<path d="m5 5 14 14M19 5 5 19"/>
+  {{ else if eq . "swap" }}<path d="M3 10a9 9 0 0 1 16-4l2 3m0-6v6h-6m6 5a9 9 0 0 1-16 4l-2-3m0 6v-6h6"/>
+  {{ else if eq . "shuffle" }}<path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/>
+  {{ else if eq . "list" }}<path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3"/>
+  {{ else if eq . "page" }}<path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6M9 17h4"/>
+  {{ else if eq . "eye" }}<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>
   {{ else if eq . "visitor" }}<rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4m-4 0h8M8 10q4 5 8 0"/>
   {{ else if eq . "clock" }}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
   {{ else if eq . "chart" }}<path d="M4 4v16h16M9 16v-5m5 5V5m5 11V8"/>

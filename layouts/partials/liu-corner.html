@@ -1,0 +1,110 @@
+<div class="lh-corner">
+  <section class="card greet lh-visitor" hidden {{ if hugo.IsServer }}data-preview="true"{{ end }}>
+    <div class="room">
+      <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 123" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+       <linearGradient id="sky" x2="0" y2="1"><stop stop-color="var(--zenith)"/><stop offset="1" stop-color="var(--horizon)"/></linearGradient>
+       <linearGradient id="beam" x1="0" x2="0" y2="1"><stop stop-color="#ffd289" stop-opacity=".49"/><stop offset="1" stop-color="#ffb555" stop-opacity=".06"/></linearGradient>
+       <linearGradient id="sill"><stop stop-color="#132238"/><stop offset=".48" stop-color="#493436"/><stop offset=".72" stop-color="#86523b"/><stop offset="1" stop-color="#1f2133"/></linearGradient>
+       <radialGradient id="bulb"><stop stop-color="#ffe38a" stop-opacity=".64"/><stop offset="1" stop-color="#ffbc6b" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h320v123H0z"/>
+      <g class="nightonly" fill="#ffe9ba">
+       <path d="M167 14a14 14 0 1 0 17 19 16 16 0 0 1-17-19"/>
+       <path d="M112 25l1 4 4 1-4 1-1 4-1-4-4-1 4-1zM206 12l.9 3 3 .9-3 .9-.9 3-.9-3-3-.9 3-.9z"/>
+       <path stroke="#fff1cf" stroke-width="1.5" stroke-linecap="round" d="M81 13h.1m43 0h.1m12 30h.1m11-21h.1m44 23h.1m38-23h.1m52-12h.1m24 9h.1M17 52h.1m73-4h.1m18 10h.1"/>
+       <path d="M188 17l18-9-17 10Z" fill="white" opacity=".7"/>
+      </g>
+      <g class="dayonly">
+       <circle cx="169" cy="26" r="15" fill="#ffedaf"/>
+       <path d="M84 41h62l-13-3q-5-9-16-4l-5 3q-8-2-14 2zM176 31h50l-15-2q-7-7-16-1z" fill="#fffae0" opacity=".85"/>
+       <path d="M111 21q6 0 8 4 2-4 8-5m4-6q4 0 6 2 1-3 6-3" stroke="#497183" stroke-width="1.5" fill="none"/>
+      </g>
+      <path fill="var(--hill)" d="M0 69 35 60 51 64 91 52 113 60 127 56 148 60 175 45 207 59 242 46 253 50 277 38 320 60V111H0Z"/>
+      <path fill="var(--city)" d="M0 83 24 70 46 74 75 65 123 76 164 62 189 70 229 55 257 60 277 56 320 65V112H0Z"/>
+      <g fill="var(--roof)">
+      <path d="M0 87h10V73h9v8h7V70h13v7h6V66h9v14h8v-6h10v12h13v-9h6v6h13V70h13v11h6v-8h8v10h18v-7h14v8h10V70h11V60h9v20h7v-7h16v-9h8v18h13V71h7V58h7v19h26V64h12v13h12V56h16v18h11v35H0Z"/>
+      <path d="m43 69 14 0-6-4h-2zM188 60l2-13 1 13z"/>
+      </g>
+      <g stroke="#ffda8e" stroke-width="2" opacity=".85" stroke-dasharray="2 4 3 9 2 8 1 4">
+      <path d="M10 84h103m43-4h78m47-5h37M3 90h133m50-1h52m34-2h42M20 96h70m188-3h45M29 75h8m10-4h6m133-6h5m115-4h8"/>
+      </g>
+      <path fill="#101e30" d="M0 102h320v21H0z"/><path d="M0 104h320v10H0z" fill="url(#sill)"/>
+      <path fill="#0c1d30" d="M76 94h73l6 9H69z"/><path d="M78 94h69l4 5H74z" fill="#557382"/><path d="M71 102h83" stroke="#ffa279"/>
+      <g stroke="#0e1d30" stroke-width="3" stroke-linejoin="round">
+      <path d="M78 61H145L140 99H83Z" fill="#20394f"/>
+      <path d="M87 98l-4-32h56l-4 32z" fill="#14283e" stroke="none"/>
+      </g>
+      <path d="m89 73 3 2-3 2m6 0h5M90 82h15m4 0h8M95 87h24M95 92h12" stroke="#71d7c4" stroke-width="1.8"/><path d="M119 82h9M109 92h6" stroke="#ffbd78" stroke-width="1.8"/>
+      <ellipse cx="198" cy="104" rx="62" ry="3" fill="#ffbf66" opacity=".36"/>
+      <path d="m219 48-77 56h108l-15-53z" fill="url(#beam)"/>
+      <circle cx="227" cy="53" r="34" fill="url(#bulb)"/>
+      <path d="M233 40 273 57 254 101" stroke="#101e2f" stroke-width="5" fill="none" stroke-linejoin="round"/>
+      <path d="M236 39 274 56 257 98" stroke="#e4a66c" stroke-width="1.5" fill="none"/>
+      <circle cx="273" cy="57" r="4" fill="#f4c77d" stroke="#1e2a37" stroke-width="2"/>
+      <path d="M242 104h28l-5-5h-18Z" fill="#132337"/>
+      <g transform="rotate(25 230 44)">
+       <path d="M225 39v-7h10v8M212 52l9-15h18l9 15Z" fill="#25445a"/><path d="M212 52h36" stroke="#ffe39b" stroke-width="3" stroke-linecap="round"/>
+       <ellipse cx="230" cy="54" rx="7" ry="3" fill="#fff1bd"/>
+      </g>
+      <g transform="translate(156 0)">
+       <path d="M6 101q-3-11 9-18 13-9 31-2 17 3 15 20z" fill="#dd813f"/>
+       <path d="M25 80q4 1 6 7l2-9m6 1 1 7 5-5" fill="#96502e"/>
+       <path d="M55 93q12 9-11 10H23" fill="none" stroke="#ffb65c" stroke-width="6" stroke-linecap="round"/>
+       <path d="M35 96q-7-10-18-5L8 101h25Z" fill="#ffe1ac"/>
+       <path d="M0 97q0-5 3-8l1-10 8 6 10-1 7-7 1 12q4 9-2 12-15 6-25-1z" fill="#ffb562"/>
+       <path d="M2 96q6-4 12 0 7-5 15-1 2 8-13 8-13 0-14-7" fill="#ffe4b5"/>
+       <path d="m11 85 2 5 2-5m2 0 2 5 2-6" fill="#a4512a"/>
+       <path d="M6 94q2 2 5 0m7 0q2 2 5 0m-10 3h3" stroke="#4a2a26" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </g>
+      <path d="M53 91q-12-3-8 4 1 3 8 3" stroke="#e4b27e" stroke-width="2.6" fill="none"/>
+      <path d="M50 88h16l-2 14H53z" fill="#ffdcc1"/><path d="M56 84c5-6-6-6-1-12m6 13c4-4-3-6 1-10" fill="none" stroke="#fff" stroke-opacity=".55" stroke-linecap="round"/>
+      <path d="M300 101q-3-15-16-20 14-3 17 12-4-21 9-27 4 13-6 25 6-13 16-10-9 4-15 18z" fill="#45867d"/><path d="M291 92h22l-3 13h-16z" fill="#aa6350"/>
+      </svg>
+      <time></time>
+      <button class="period" type="button" aria-label="切换问候时段" title="切换问候时段">
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3l-2 3m0-5v5h5M4 15a8 8 0 0 0 14 3l2-3m0 5v-5h-5"/></svg>
+      </button>
+    </div>
+    <div class="body">
+      <div class="words"><h2></h2><p></p></div>
+      <details>
+        <summary>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M12 18v3m-4 0h8"/></svg>
+          <span class="device"><span id="lh-browser"></span> · <span id="lh-os"></span></span>
+          <span class="toggle"><span>连接详情</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+        </summary>
+        <div class="info">
+          <div><span>网络出口</span><b id="lh-region">正在识别</b></div>
+          <div class="ip">
+            <span>出口 IP</span><bdi id="lh-ip">正在识别</bdi>
+            <button type="button" hidden aria-controls="lh-ip" aria-label="显示 IP" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+          </div>
+          <div hidden><span>接入网络</span><b id="lh-network"></b></div>
+          <small>使用代理时，出口地区可能与你的实际位置不同。</small>
+        </div>
+      </details>
+    </div>
+  </section>
+  {{ .page.Content }}
+  <section class="card stats lh-stats">
+    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg><a href="/posts/">写到今天</a></h2>
+    <div class="line">
+      <b>{{ lang.FormatNumberCustom 0 .words }}</b>字
+      <svg viewBox="0 0 98 54" fill="none" aria-hidden="true">
+      <path d="M2 44C22 26 14 53 30 41S44 50 55 37" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2 4"/>
+      <path d="M51 41Q75 14 94 4C82 3 68 8 60 17L58 24L56 22Q52 26 51 41" fill="currentColor" opacity=".19"/>
+      <path d="M49 44Q68 18 92 5Q73 6 61 17L59 25L56 22Q52 29 52 39Q64 38 71 31L66 31L76 26Q85 17 92 5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p><strong>{{ len .posts }}</strong> 篇文章，<span>被翻阅了 <strong id="lh-views">{{ lang.FormatNumberCustom 0 .views }}</strong> 次。</span></p>
+    <footer>
+      {{ range first 1 .posts }}<span>最近发文　<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "1 月 2 日" }}</time></span>{{ end }}
+      <a href="/tags/">{{ len site.Taxonomies.tags }} 个标签 ↗</a>
+    </footer>
+  </section>
+</div>
+<dialog id="playRoom" aria-label="吴一把">
+  <button type="button">‹　返回博客<span>吴一把　×</span></button>
+  <iframe title="吴一把 · 九猫版"></iframe>
+</dialog>
