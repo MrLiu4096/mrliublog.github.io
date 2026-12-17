@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#343432">
-<title>吴一把 · 30 秒猫咪对战小游戏 | Mr Liu 的博客</title>
+<title>吴一把 · 九猫版</title>
 <link rel="canonical" href="https://www.ljx1.com/games/wuyiba/">
 <meta name="description" content="「老吴！」「内个内个……」「哈——！」两只猫加起来只会三句话，偏偏谁都要说最后一句。来《吴一把》吵上 30 秒，看看谁是今天的吴王。">
 <meta name="robots" content="max-image-preview:large">
@@ -164,6 +164,8 @@ h2:after{transform:skew(-32deg) translateY(-.07em)}
 footer{margin-top:2.7cqw}
 #pick{display:block;color:var(--chalk);background:var(--shade);width:91%;margin:1.7cqw auto 0;border-radius:6cqw;font-weight:600}
 #pick:active{background:var(--rule)}
+/* Keep the controls in place when a round starts. */
+#board:not(.waiting):not(.over) + #pick{visibility:hidden}
 dialog{border:1px solid var(--edge);box-shadow:0 20px 80px #0003}
 dialog button{border-color:var(--rule)}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -231,6 +233,70 @@ nav .brand{color:inherit;display:block}
 @keyframes groom{0%,61%,90%,100%{transform:none}69%,82%{transform:translate(1px,5px) rotate(10deg)}75%{transform:translateY(10px) rotate(15deg)}}
 @keyframes lick{0%,62%,89%,100%{opacity:0;transform:translateY(26px)}69%,82%{opacity:1;transform:translateY(0)}75%{opacity:1;transform:translateY(6px)}}
 @media(max-height:375px) and (orientation:landscape){main{width:min(94vw,122svh,98%)}}
+/* Keep the pause target clear of the three rapid-tap controls. */
+.row{height:auto;align-items:center}
+#freeze{display:flex;align-items:center;justify-content:center;gap:.36em;padding:0 .72em;min-height:clamp(37px,10.5cqw,48px);border-radius:40px;background:var(--shade);line-height:1}
+#freeze svg{width:1.12em;height:1.12em}
+#freeze:disabled{opacity:1}
+#freeze:disabled svg{opacity:.45}
+#freeze:enabled:hover,#freeze:active{background:var(--chalk);color:var(--bg)}
+.over #freeze{background:none;padding:0}
+.over #freeze svg{display:none}
+footer{gap:0}
+footer button{flex:none;width:44%}
+footer:before{content:"";order:1;width:1px;height:1em;background:var(--rule)}
+#reset{order:2}
+#select{width:min(94vw,470px);padding:16px;overscroll-behavior:contain}
+#select h3{font-size:21px;margin-bottom:14px}
+#select .choices{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#select .choices button{position:relative;padding:6px 2px 7px;border:1px solid transparent;font-size:14px;font-weight:600;line-height:1.3}
+#select .choices svg{height:clamp(54px,15.5svh,130px);margin:0 auto 2px}
+#select .choices button[aria-pressed=true]{background:var(--shade);color:var(--chalk);border-color:var(--chalk);box-shadow:inset 0 0 0 1px var(--chalk)}
+#select .choices button[aria-pressed=true] svg{background:none}
+#select .choices button[aria-pressed=true]:after{content:"✓";position:absolute;top:auto;bottom:7px;right:6px;border-radius:50%;width:17px;line-height:17px;font-size:12px;color:var(--bg);background:var(--chalk)}
+#select .choices button:hover{border-color:var(--chalk)}
+#select .close{margin:10px 0 0;min-height:38px;width:100%}
+@media(min-width:600px){
+ #select{width:min(94vw,600px)}
+ #select .choices svg{height:min(17svh,142px)}
+}
+@media(min-width:720px) and (min-aspect-ratio:6/5), (orientation:landscape) and (max-height:560px) and (min-width:470px){
+ #freeze{min-height:clamp(28px,4.6cqw,48px)}
+}
+@media(max-height:700px){
+ #select{padding:10px}
+ #select .choices{gap:6px}
+ #select h3{font-size:18px;margin:0 0 8px}
+ #select .close{margin-top:6px;min-height:32px}
+ #select .choices button{font-size:13px;padding:4px 1px}
+ #select .choices svg{height:min(15svh,100px)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #select{width:min(96vw,670px)}
+ #select .choices button{display:flex;align-items:center;justify-content:center;padding:2px;gap:3px}
+ #select .choices svg{height:min(18svh,94px);width:50%;margin:0}
+ #select .choices button[aria-pressed=true]:after{top:3px;bottom:auto;right:3px}
+}
+#clock{min-width:2em}
+#freeze:disabled{cursor:default}
+@media(max-height:600px) and (orientation:portrait){
+ #select .choices svg{height:14svh}
+}
+@media(max-height:350px) and (orientation:landscape){
+ main{width:min(94vw,115svh,98%)}
+}
+@media(max-width:355px), (max-height:550px) and (orientation:landscape) and (max-width:620px){
+ #select .choices button[aria-pressed=true]:after{width:13px;line-height:13px;font-size:10px;right:3px;bottom:6px}
+}
+#board.waiting .glance{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+#board.waiting #right .glance{animation-delay:-2s}
+@keyframes blink{0%,47%,51%,100%{transform:scaleY(1)}49%{transform:scaleY(.08)}}
+@media(max-height:350px) and (orientation:landscape){
+ #select .choices svg{height:16svh}
+}
+@media(max-width:355px){
+ #select .choices button[aria-pressed=true]:after{right:3px}
+}
 </style></head>
 <body>
 <main>
@@ -242,10 +308,10 @@ nav .brand{color:inherit;display:block}
 <path d="M10 17l2 18 32-2 1-19-35 3M10 44l38-2M5 55l48-3M27 43Q25 62 6 68M27 53l22 13M60 42l46-2M126 10l2 50q-1 6-9 3m-4-35 22-6m-21 23 20-10M145 53V17l35-3-2 25-33 2m17-24v22M145 40q-4 29 9 26l26-2q5-1 6-10M190 16l5-10m1 18 12-6m-10 15 8 1"/>
 </g><path d="M5 82Q91 68 185 73" stroke-width="4"/>
 </svg><small>没事别吵，有事吴一把。</small></a>
-<button id="history">战绩</button><button id="how" aria-label="玩法与按键">玩法</button><a href="/games/">小游戏 ›</a>
+<button id="history">战绩</button><button id="how" aria-label="玩法与按键">玩法</button><a href="https://www.ljx1.com/games/">小游戏 ›</a>
 </nav>
 <section id="board">
-<div class="row"><span>我方 <b id="myName"></b></span><span id="clock">30s</span><span><b id="theirName"></b> 对手</span></div>
+<div class="row"><span>我方 <b id="myName"></b></span><button id="freeze" aria-keyshortcuts="Space" aria-label="暂停" title="暂停（空格）"><span id="clock">30s</span><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button><span><b id="theirName"></b> 对手</span></div>
 <div class="meter" role="meter" aria-label="我方气势" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div id="fill"></div></div>
 <h2 id="title" aria-live="polite">谁也不服谁</h2>
 <svg id="scene" viewBox="0 0 548 363" aria-hidden="true">
@@ -256,9 +322,9 @@ nav .brand{color:inherit;display:block}
 <div id="numbers" hidden><span><b id="timeTaken"></b>用时</span><span><b id="useful"></b>有效输出</span><span><b id="interrupts"></b>成功打断</span></div>
 <div class="keys" id="keys"><button aria-keyshortcuts="1 Q"><kbd>1 · Q</kbd>老吴！</button><button aria-keyshortcuts="2 W"><kbd>2 · W</kbd>内个内个</button><button aria-keyshortcuts="3 E"><kbd>3 · E</kbd>哈——！</button></div>
 <div class="keys" id="result" hidden><button class="again">再吴一把</button><button id="details">战报 · 分享</button></div>
-<footer><button id="sound" aria-pressed="true"><span>音效已开</span></button><button id="freeze" aria-keyshortcuts="Space">暂停</button><button id="reset">重新吵架</button></footer>
+<footer><button id="sound" aria-pressed="true"><span>音效已开</span></button><button id="reset">重新吵架</button></footer>
 </section>
-<button id="pick">选猫再吴一把</button>
+<button id="pick">换只猫</button>
 </main>
 <dialog id="guide" aria-labelledby="rules"><h3 id="rules">怎么玩</h3>
 <p>点任意一句开吵。换着喊能涨气势，对手开口时按「哈——！」就能打断。气势拉满先赢，30 秒到时气势高的猫赢。涨气势才算一句有效输出。</p>
@@ -266,7 +332,7 @@ nav .brand{color:inherit;display:block}
 <p><kbd>空格</kbd> 暂停或继续</p>
 <button class="close">知道了</button></dialog>
 <dialog id="break" aria-label="已暂停"><h3>休息一下</h3><button class="close">继续吵架</button></dialog>
-<dialog id="select"><h3>选猫再吴一把</h3><div class="choices"></div><button class="close">返回</button></dialog>
+<dialog id="select" aria-labelledby="chooseTitle"><h3 id="chooseTitle">选一只猫开吵</h3><div class="choices"></div><button class="close">返回</button></dialog>
 <dialog id="records" aria-label="我的战绩"><h3>我的战绩</h3><div id="totals"></div><p id="statsLine"></p><div id="recent"></div><p id="saved"></p><button class="close">返回</button></dialog>
 <dialog id="report" aria-label="对局战报">
 <img id="poster" alt="战报" hidden>
@@ -278,36 +344,87 @@ const $=s=>document.querySelector(s);
 const ink='var(--bg)',white='var(--chalk)';
 const path=(d,w=4,c=white,fill='none')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="${fill}"/>`;
 const dot=(x,y,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${white}" stroke="none"/>`;
-const names=['哈基米','英短','三花','无毛猫'];
+const names=['哈基米','英短','三花','无毛猫','奶牛猫','大橘',,,,'缅因','玄猫','狸花'];
+// Keep stored cat IDs stable across roster changes.
+const roster=names.flatMap((name,i)=>[i]);
+const catName=id=>names[id]||'旧版猫';
 function kitty(type,mood,weak=false){
  const down=mood==='lost',droop=down||(weak&&mood==='sad');
  const tab=type===1,calico=type===2,sphinx=type===3;
+ const cow=type===4,orange=type===5,maine=type===9,black=type===10,tiger=type===11;
  const happy=['win','victory','smile'].includes(mood);
- const ears=droop
+ const ears=calico
+  ? (droop
+    ? 'M54 70Q40 58 36 40Q54 37 85 46Q120.5 32 156 46Q187 37 205 40Q201 58 187 70'
+    : 'M54 70Q50 36 54 12Q72 17 98 43Q120.5 38 143 43Q169 17 187 12Q191 36 187 70')
+  : droop
   ? 'M54 70 Q40 58 36 40 Q54 37 85 46 Q121 32 158 45 Q185 37 202 41 Q200 55 187 71'
+  : maine
+  ? 'M54 70Q39 45 44 8L52 23L54 9Q68 33 87 40L106 37L100 29L123 37L136 27L135 37L151 41Q176 29 185 10L186 23L195 6Q200 43 187 70'
+  : cow
+  ? 'M54 70Q44 35 48 15Q49 8 56 11Q78 19 100 42Q125 36 149 42Q168 21 188 13Q194 11 194 19Q196 48 187 70'
+  : orange
+  ? 'M54 70Q47 41 56 20Q72 23 95 42Q119 36 146 42Q173 20 185 20Q194 41 187 70'
   : sphinx
   ? 'M54 70 Q32 38 32 4 Q58 15 95 41 Q119 35 143 41 Q178 14 207 6 Q206 39 187 71'
   : tab
   ? 'M54 70 Q50 40 57 22 Q71 25 94 43 Q120 35 147 43 Q168 28 186 23 Q191 37 187 71'
   : 'M54 70 Q51 36 55 12 Q73 17 99 43 Q120 38 143 43 Q173 15 187 11 Q191 30 187 71';
- const face=path(ears+' C222 118 181 155 121 155 C59 155 17 120 54 70Z',4.8,white,ink);
+ const outline=maine?'Q199 77 208 99L197 93L209 123L195 119L191 142L181 136Q170 155 144 158L148 165L121 160L103 167L103 159Q71 154 58 137L47 142L44 120L31 124L43 94L32 99Q41 79 54 70Z'
+  :cow?'C229 131 174 157 122 157C65 157 14 128 54 70Z'
+  :orange?'C241 124 179 158 121 158C55 158 2 124 54 70Z'
+  :'C222 118 181 155 121 155 C59 155 17 120 54 70Z';
+ const face=path(ears+outline,4.8,white,ink);
  let markings='';
  if(tab)markings=path('M106 42l3 11m12-12v20m16-19-3 11M45 101l16 4m-13 8 13 2m121-10 14-4m-13 14 11-2',4.5);
- if(calico)markings=path(droop?'M48 46l22 4-14 10Z M182 55q-8 16 5 27l-16-6q-9-9-2-20Z':'M63 25l19 17-17 10Z M150 45q18-16 30-21l-1 36q-18 8-29-15Z',3,white,white)+path('M45 105q21 0 21 21',3);
+ if(calico){
+  const inner=path(droop?'M48 46Q62 46 73 51L56 60Z':'M63 25Q76 32 86 44Q75 54 64 55Z',2.6,white,white);
+  markings=inner+`<g transform="translate(241 0) scale(-1 1)">${inner}</g>`+path('M45 105q21 0 21 21',3);
+ }
  if(sphinx)markings=path('M97 45q23 10 46 0m-39 9q16 7 32 0m-25 8q9 4 18 0',2.7)+(droop?'':path('M49 26l17 32 10-6m90 0 9 6 16-32',3.2));
- const nose=path('M119 103l7 5 7-5',3.7);
- let eyes=path('M81 80q14 6 27 13m40-1 26-13',5.6);
- if(['wide','hiss'].includes(mood)){
-  eyes=[95,157].map(x=>`<ellipse cx="${x}" cy="86" rx="13" ry="14" stroke-width="4"/>`+dot(x+3,87,4.7)).join('');
- }else if(happy)eyes=path('M82 88q12-17 25-1m39 0q12-16 24 0',5.4);
- else if(droop)eyes=path('M81 89q12 5 25-3m40 0q12 8 24 3',5);
- else if(mood==='talk')eyes=path('M83 86h21m43 0h20',5);
+ const solid=d=>path(d,2,white,white);
+ if(cow){
+  const patches=droop
+   ? 'M54 70Q40 58 36 40Q54 37 85 46L100 43Q98 56 80 60Q61 63 54 70ZM145 43L158 45Q185 37 202 41Q200 55 187 71Q178 56 164 57Q149 58 145 43Z'
+   : 'M54 70Q44 35 48 15Q49 8 56 11Q78 19 100 42Q101 56 84 60Q62 65 59 80Q56 90 45 92Q48 80 54 70ZM144 41L149 42Q168 21 188 13Q194 11 194 19Q196 48 187 70Q180 57 164 57Q148 57 144 41Z';
+  const inner=droop?'M47 46L68 49L56 57ZM191 46L170 49L182 57Z':'M60 49L57 23Q72 31 83 45Q69 42 60 49ZM163 45Q175 33 186 27L183 49Q174 43 163 45Z';
+  markings=solid(patches)+path(inner,2,ink,ink)+solid('M162 114C154 108 152 120 163 123C173 115 167 109 162 114Z');
+ }
+ if(orange)markings=solid('M93 43Q97 55 110 60L102 42ZM117 40Q117 54 122 65Q127 54 127 40ZM140 42L133 60Q145 55 150 43Z')
+  +path('M42 89q10 2 17 8M39 105q9 1 16 5M199 89q-10 2-16 8M202 105q-8 1-14 5',4.5)
+  +(droop?'':path('M62 50l1-16 13 9m90 0 13-9 1 16',3.4));
+ if(maine)markings=path('M86 69l19 5m42 0 20-6M63 101l-27-4m28 14-26 7m145-17 23-4m-22 14 25 6',3.6)
+  +(droop?'':path('M54 36l8 24 11-9M166 51l10 9 8-24',4));
+ if(black)markings=solid('M128 48A11 11 0 1 0 136 64Q118 65 128 48Z')+path('M70 103l-22-6m18 14-25 2m145-10 17-6m-15 14 19 2',3);
+ if(tiger)markings=solid('M84 48L103 55L105 43L114 65L95 59ZM113 42L122 64L131 42ZM138 43L134 65L154 57L160 47L143 55ZM48 88L70 97L46 96ZM47 104L66 115L49 112ZM194 87L182 97L197 95ZM198 102L187 114L195 112Z')
+  +path('M77 124l-10 4m114-5 8 4',3.2);
+ const nose=cow?solid('M120 103Q126 101 132 103Q130 108 126 108Q122 108 120 103Z'):path('M119 103l7 5 7-5',3.7);
+ // Keep the same gaze when the speaking cat is mirrored.
+ function eye(right){
+  const x=right?157:95;
+  if(cow&&['idle','wide','hiss'].includes(mood)){
+   const cx=right?161:90,cy=mood==='idle'?88:85;
+   const r=mood==='idle'?13.5:15;
+   return `<g class="glance"><circle cx="${cx}" cy="${cy}" r="${r}" fill="${ink}" stroke="${white}" stroke-width="4"/>`
+    +dot(cx-3.3,cy-3.6,4.2)+dot(cx+4,cy+4,2.3)
+    +'</g>';
+  }
+  if(mood==='wide'||mood==='hiss'){
+   return `<ellipse cx="${x}" cy="86" rx="13" ry="14" fill="${ink}" stroke="${white}" stroke-width="4"/>`+dot(x+3,87,4.7);
+  }
+  if(happy)return path(right?'M146 87q12-16 24 0':'M82 88q12-17 25-1',5.4);
+  if(droop)return path(right?'M146 86q12 8 24 3':'M81 89q12 5 25-3',5);
+  if(mood==='talk')return path(right?'M147 86h20':'M83 86h21',5);
+  return path(right?'M148 92l26-13':'M81 80q14 6 27 13',5.6);
+ }
  // Leave the cheeks and whiskers clear of the ear patches.
- const cheeks=path('M72 107l-3 5m11-5-3 6m99-6-3 6m11-6-3 5',2.8);
+ const cheeks=cow?path('M67 110l-20-4m21 13-19 5m129-14 19-4m-20 13 18 5',3.3):
+  path('M72 107l-3 5m11-5-3 6m99-6-3 6m11-6-3 5',2.8);
  // Keep the mouth anchored below the nose even when the head tilts.
  let mouth;
  if(down)mouth=path('M116 118q5-5 10 0t10 0',3.6);
  else if(mood==='sad')mouth=path('M113 122q13-12 26 0',4);
+ else if(mood==='idle'&&cow)mouth=path('M112 114Q119 122 126 112Q133 122 140 114',3.8)+path('M119 118Q120 136 130 128Q133 125 132 118',3.5);
  else if(mood==='idle')mouth=path('M111 114q7 8 15-2 8 10 15 2',3.7);
  else if(['talk','win','smile'].includes(mood))mouth=path('M112 114Q126 109 140 114C140 131 114 131 112 114Z',2,white,white);
  else mouth=path('M105 114Q125 109 147 113C148 127 140 137 128 137C117 137 108 127 105 114Z',2,white,white)
@@ -317,12 +434,31 @@ function kitty(type,mood,weak=false){
  'M43 174Q38 145 79 135L158 129Q183 149 178 178Q176 202 159 201L124 200Q106 204 73 202Q46 201 43 174Z';
  const paws=down?path('M63 188q0-11 19-14 25 0 25 17 0 11-23 11-21 0-21-14Zm70 2q2-15 24-15 21 2 20 15 0 12-22 12-22 0-22-12Z',4.3,white,ink):
  path('M124 200q-4-6 1-13m29 14q-6-5-2-11',3.8);
- const tilt=down?6:mood==='victory'?2:droop?-6:-2;
- return `<g class="tail">${path(tail,4.6)}</g>
+ const expression=eye(false)+eye(true)+nose+mouth+cheeks;
+ let coat='',plume='';
+ if(tiger)coat=path('M50 161l19 6m-20 5 15 6m12-22 7 12',5);
+ if(cow){
+  coat=solid('M56 145Q84 143 79 162Q76 173 63 174Q49 175 46 183Q39 160 56 145Z')+dot(94,171,4.5);
+  if(!down)plume=path('M50 183C5 182 11 146 24 133Q38 116 20 108',5);
+ }
+ if(orange)coat=path('M47 158q17 3 23 12m-23 1q12 3 17 10',4.6);
+ if(maine){
+  plume=path('M61 184Q9 194 7 144L13 149Q4 120 23 101L21 111Q39 105 32 131L37 128Q22 161 59 155Z',4,white,ink);
+  coat=path('M83 147L94 173L102 168L119 184L131 173L139 178L161 149',4,white,ink);
+ }
+ if(!down){
+  if(tiger)plume=path('M53 182C9 183 6 150 22 128C37 107 30 93 17 97Q7 101 13 111',4.9);
+  if(orange)plume=path('M54 185C12 191 3 161 14 143C27 123 43 143 25 154Q20 168 51 170',4.4,white,ink);
+
+ }
+ if(black)coat=path('M73 149Q116 177 168 149',5)+path('M125 165a11 11 0 1 0 .1 0Z',3,white,white)+path('M125 186v-8m-2-1h4',3,ink);
+ const tilt=calico&&!droop?0:down?6:mood==='idle'&&cow?-7:mood==='victory'?2:droop?-6:-2;
+ return `<g class="tail">${plume||path(tail,4.6)}</g>
  ${path(body,4.7,white,ink)}
  ${tab?path('M55 162q9 5 15 1m-13 9q8 4 15 0',4):calico?path('M56 157q19 0 21 15t-18 20',3):''}
+ ${coat}
  <g class="face"><g transform="translate(0 ${down?32:weak?8:0}) rotate(${tilt} 121 110)">
- ${face}${markings}${eyes}${nose}${mouth}${cheeks}
+ ${face}${markings}${expression}
  ${weak&&!down?path('M54 59q-15 22-4 25 12 0 4-25Z',3.5,white,ink):''}
  </g></g>${paws}`;
 }
@@ -373,7 +509,7 @@ function sound(key,who=0){
   v.play().catch(()=>{if(!who)hint.textContent='请用手机浏览器打开，开启声音'});
  }
 }
-let chosen=0,score,phase,deadline,turn,reply,last,lastKey,paused,timer,counts,blocks,streak;
+let chosen=4,score,phase,deadline,turn,reply,last,lastKey,paused,timer,counts,blocks,streak;
 function paint(who,mood,key,action=false){
  const el=who?$('#right'):$('#left'),side=who?-1:1;
  const power=(who?100-score:score)-50;
@@ -400,12 +536,13 @@ function normal(){
 }
 function reset(){
  clearInterval(timer);stopVoice(0);stopVoice(1);
- opponent=(chosen+1+Math.floor(Math.random()*(names.length-1)))%names.length;
+ opponent=roster[(roster.indexOf(chosen)+1+Math.floor(Math.random()*(roster.length-1)))%roster.length];
  effective=0;current=null;
  $('#myName').textContent=names[chosen];$('#theirName').textContent=names[opponent];
- $('#numbers').hidden=true;$('#pick').textContent='选猫再吴一把';
+ $('#numbers').hidden=true;$('#pick').textContent='换只猫';
  $('#freeze').disabled=true;phase='ready';applyTheme();score=50;last=reply=-Infinity;lastKey=-1;counts=[0,0,0];blocks=streak=0;paused=null;
  $('#board').classList.add('waiting');$('#board').classList.remove('over');$('#keys').hidden=false;$('#result').hidden=true;
+ $('#freeze').setAttribute('aria-label','暂停');$('#freeze').title='暂停（空格）';
  $('#clock').textContent='30s';$('#bolt').style.display='';
  keys.forEach(b=>{clearTimeout(b.timer);b.className=''});
  normal();meter();paint(0,'idle',-1);paint(1,'wide',-1);
@@ -414,6 +551,7 @@ function reset(){
 function finish(now){
  $('#freeze').disabled=true;phase='over';applyTheme();clearInterval(timer);
  $('#board').classList.add('over');$('#keys').hidden=true;$('#result').hidden=false;
+ $('#freeze').removeAttribute('aria-label');$('#freeze').removeAttribute('title');
  $('#clock').textContent=score+' / '+(100-score);
  const win=score>50,draw=score===50;
  current={at:Date.now(),score,cat:chosen,rival:opponent,effective,blocks,shouts:counts.slice(),
@@ -425,7 +563,7 @@ function finish(now){
  paint(1,draw?'talk':win?'lost':'victory',draw?1:win?3:0);
  $('#timeTaken').textContent=seconds(current);
  $('#useful').textContent=effective+'句';$('#interrupts').textContent=blocks+'次';
- $('#numbers').hidden=false;$('#pick').textContent='换只猫吵';
+ $('#numbers').hidden=false;$('#pick').textContent='选猫再吴一把';
 }
 function shift(n,now){
  score=Math.min(100,Math.max(0,score+n));meter();
@@ -501,14 +639,15 @@ document.querySelectorAll('dialog').forEach(d=>{
 });
 $('#pick').onclick=()=>{
  const box=$('.choices');box.replaceChildren();
- names.forEach((name,i)=>{
+ roster.forEach((i,pos)=>{
+  const name=names[i];
   const b=document.createElement('button');
-  b.innerHTML='<svg viewBox="0 -5 220 230" aria-hidden="true">'+kitty(i,['angry','wide','win','idle'][i])+'</svg>'+name;
+  b.innerHTML='<svg viewBox="0 -5 220 230" aria-hidden="true">'+kitty(i,['angry','wide','win','idle','idle','win','hiss','wide','smile'][pos])+'</svg>'+name;
   b.setAttribute('aria-pressed',i===chosen);
   b.onclick=()=>{chosen=i;preferences();$('#select').close();reset()};
   box.append(b);
  });
- $('#select').showModal();box.children[chosen].focus();pause();
+ $('#select').showModal();box.children[roster.indexOf(chosen)].focus();pause();
 };
 const theme=matchMedia('(prefers-color-scheme: dark)');
 const storageKey='wuyiba:matches:v1';
@@ -569,7 +708,7 @@ function historyPanel(){
  const list=$('#recent');list.replaceChildren();
  for(const m of stats.recent){
   const row=document.createElement('button'),a=document.createElement('span'),t=document.createElement('small'),b=document.createElement('b');
-  a.textContent=names[m.cat]+' 对阵 '+names[m.rival];
+  a.textContent=catName(m.cat)+' 对阵 '+catName(m.rival);
   t.textContent=new Date(m.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' · '+medal(m)[0];
   b.textContent=outcome(m)+'  '+label(m)+' ›';
   a.append(t);row.append(a,b);row.onclick=()=>showReport(m);list.append(row);
@@ -627,7 +766,7 @@ async function poster(m){
  g.globalAlpha=.12;g.beginPath();g.ellipse(330,651,148,8,0,0,Math.PI*2);g.fill();g.globalAlpha=1;
  g.save();g.translate(321,476);g.rotate(win ? .064 : -.04);g.drawImage(cat,-185,-186,370,374);g.restore();
  text(win?'吴！':draw?'哼！':'唔…',546,382,46,800,'center',.19);
- text(names[m.cat]+'  对阵  '+names[m.rival],342,699,29);
+ text(catName(m.cat)+'  对阵  '+catName(m.rival),342,699,29);
  stroke(31,738,652,737,3);
  const metrics=[[seconds(m),'用时'],[m.effective+'句','有效输出'],[m.blocks+'次','成功打断']];
  metrics.forEach(([v,k],i)=>{text(v,130+i*212,785,i===0?30:35,700);text(k,130+i*212,835,23,400)});
@@ -643,7 +782,7 @@ async function showReport(m){
  img.hidden=link.hidden=true;$('#copy').disabled=true;
  note.textContent='正在画战报…';
  if(!box.open)box.showModal();
- img.alt=[medal(m)[0],outcome(m),label(m),names[m.cat]+'对阵'+names[m.rival],seconds(m),'有效输出'+m.effective+'句','打断'+m.blocks+'次'].join('，');
+ img.alt=[medal(m)[0],outcome(m),label(m),catName(m.cat)+'对阵'+catName(m.rival),seconds(m),'有效输出'+m.effective+'句','打断'+m.blocks+'次'].join('，');
  try{
   const blob=await poster(m);
   if(serial!==generation||!box.open)return;
