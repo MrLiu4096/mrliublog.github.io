@@ -2,8 +2,8 @@
 title = "Chromebook 刷 Windows 后安装 Coolstar 声卡驱动与避坑指南"
 date = 2024-12-28
 description = "详解 Chromebook 改装 Windows 10/11 后解决无声问题的完整方案，涵盖 Tianocore EDK2 固件调优、Testsigning 签名绕过、UWD 框架部署与音频总线 INF 手动注入。"
-categories = ["Chromebook", "教程"]
-tags = ["Chromebook", "Windows", "驱动", "Coolstar", "硬件改装"]
+categories = ["系统与软件"]
+tags = ["Windows", "驱动", "故障排查"]
 +++
 
 > **摘要**：通过 MrChromebox 等固件将 Chromebook 刷入完整 UEFI 并安装 Windows 后，声卡失效是最普遍的痛点。本文深入剖析 ChromeOS 专有音频总线与 Windows 驱动架构冲突的底层根源，并提供禁用 Secure Boot、开启测试签名、部署 UWD 框架及手动注入 INF 驱动的完整实操与排错指南。

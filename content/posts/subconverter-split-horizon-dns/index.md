@@ -2,8 +2,8 @@
 title = "从 Subconverter 到 Sub-Store：Docker 与 Mihomo 多场景分流、AI 测活及校园网 DNS 实战"
 date = 2026-09-05
 lastmod = 2026-10-08
-tags = ["Docker", "Sub-Store", "Mihomo", "Clash", "校园网", "Homelab"]
-categories = ["技术折腾"]
+tags = ["Sub-Store", "Mihomo", "Docker", "家庭网络"]
+categories = ["网络与路由"]
 series = ["家庭网络与边缘计算"]
 summary = "记录家庭订阅服务从 Subconverter 迁移到 Sub-Store 的过程，梳理运营商与地区分组、OpenAI 端点测活、微信直连、ZeroTier 配置下发和校园网 DNS 边界，并附完整的脱敏部署与客户端配置。"
 showToc = true

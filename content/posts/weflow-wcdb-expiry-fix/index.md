@@ -3,7 +3,8 @@ title = "WeFlow 报错修复教程：-101 到期检查与 -105 状态不一致"
 date = 2026-10-08
 lastmod = 2026-10-11
 description = "记录 WeFlow 6.3.1 的 -101 到期修复与后续 -105 排查，提供 DLL 替换方法和无需 Codex 的状态同步脚本，并说明适用范围、备份与验证步骤。"
-tags = ["WeFlow", "Windows", "故障排查", "DLL"]
+categories = ["系统与软件"]
+tags = ["WeFlow", "Windows", "故障排查"]
 
 [[resources]]
 name = "feature"

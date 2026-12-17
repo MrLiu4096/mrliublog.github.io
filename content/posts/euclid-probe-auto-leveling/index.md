@@ -2,8 +2,8 @@
 title = "Klipper教程——自动调平：Euclid Probe组装与进阶配置指南"
 date = 2023-11-21
 description = "深入解析机械微动接触式探针 Euclid Probe 的硬件组装、电路焊装避坑点及 Klipper 自动化宏深度配置与排错方案。"
-categories = ["3D打印", "教程"]
-tags = ["Euclid Probe", "Klipper", "自动调平", "3D打印机DIY", "机械探针"]
+categories = ["3D打印"]
+tags = ["Klipper", "自动调平"]
 +++
 
 在消费级与 DIY 3D 打印领域，首层平整度（First Layer Squish）直接决定了打印的成败。随着打印尺寸提升至 300mm 以上，铝基热床在热应力下的马鞍形形变和局部翘曲往往达到 0.1~0.3mm 级别。手动四角调平只能校平平面倾角，无法消除微观凹凸。本文将从硬件制作到 Klipper 宏配置，全面拆解高性价比的机械触点探针方案——**Euclid Probe**。

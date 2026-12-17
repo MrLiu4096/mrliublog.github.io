@@ -2,8 +2,8 @@
 title = "SDR软件无线电之ADS-B信号接收与上传至飞常准教程"
 date = 2024-12-17
 description = "全docker方案：使用Readsb-protobuf + 飞常准 Feeyo ADS-B 上传实例"
-categories = ["无线电", "教程"]
-tags = ["ADS-B", "SDR", "飞常准", "Docker"]
+categories = ["无线电"]
+tags = ["ADS-B", "SDR", "Docker"]
 +++
 
 {{< alert "warning" >}}
