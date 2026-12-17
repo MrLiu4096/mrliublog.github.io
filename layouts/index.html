@@ -1,0 +1,143 @@
+{{ define "main" }}
+{{ with resources.Get "css/liu-home.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ end }}
+{{ with resources.Get "js/liu-home.js" | minify | fingerprint }}
+    <script defer src="{{ .RelPermalink }}"></script>
+{{ end }}
+{{ .Store.Set "suppressBackgroundCanvas" true }}
+{{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{ $words := 0 }}{{ $views := 0 }}{{ $ranking := slice }}
+{{ range $posts }}
+  {{ $id := printf "views_%s" (replace .File.Path "/" "-") }}
+  {{ $n := int (index hugo.Data.viewcounts $id | default 0) }}
+  {{ $words = add $words .WordCount }}
+  {{ $views = add $views $n }}
+  {{ $ranking = $ranking | append (dict "page" . "count" $n "id" $id) }}
+{{ end }}
+
+<div class="lh-banner">
+  {{ range $mode := slice "light" "dark" }}
+    {{ with resources.Get (printf "img/background-%s.webp" $mode) }}
+      <span class="lh-{{ $mode }}" style="background-image:url('{{ .RelPermalink }}')"></span>
+    {{ end }}
+  {{ end }}
+  <h1>{{ replace site.Title "的博客" " 的博客" }}</h1>
+  <p>{{ site.Params.author.headline }}</p>
+</div>
+<div class="lh-grid">
+  <aside class="lh-left" aria-label="作者和分类">
+    <section class="lh-box lh-profile">
+      <a href="/about/">
+        {{ with resources.Get site.Params.author.image }}
+          <img class="nozoom" src="{{ .RelPermalink }}" width="84" height="84" alt="">
+        {{ end }}
+        <h2>{{ site.Params.author.name }}</h2>
+      </a>
+      <p>{{ site.Params.description }}</p>
+      <div class="lh-totals">
+        <a href="/posts/"><b>{{ len $posts }}</b>文章</a>
+        <a href="/categories/"><b>{{ len site.Taxonomies.categories }}</b>分类</a>
+        <a href="/tags/"><b>{{ len site.Taxonomies.tags }}</b>标签</a>
+      </div>
+      <div class="lh-social">
+        <a href="https://github.com/MrLiu4096" aria-label="GitHub">{{ partial "icon.html" "github" }}</a>
+        {{ with .OutputFormats.Get "RSS" }}<a href="{{ .RelPermalink }}" aria-label="RSS 订阅">{{ partial "icon.html" "rss" }}</a>{{ end }}
+      </div>
+    </section>
+    <section class="lh-box lh-cats">
+      <h2><a href="/categories/">{{ template "liu-icon" "grid" }}文章分类</a></h2>
+      {{ range site.Taxonomies.categories.ByCount }}
+      <a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}<small>{{ .Count }}</small></a>
+      {{ end }}
+    </section>
+    <section class="lh-box lh-tags">
+      <h2><a href="/tags/">{{ template "liu-icon" "tag" }}标签</a></h2>
+      <div>{{ range site.Taxonomies.tags.ByCount }}
+        <a href="{{ .Page.RelPermalink }}" class="{{ if gt .Count 1 }}lh-frequent{{ end }}">{{ .Page.Title }}</a>
+      {{ end }}</div>
+    </section>
+  </aside>
+  <section class="lh-feed" aria-label="最新文章">
+    <nav class="lh-mobile" aria-label="快速分类">
+      {{ range site.Taxonomies.categories.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}
+    </nav>
+    {{ range $i, $post := first (site.Params.homepage.showRecentItems | default 10) $posts }}
+    <article class="lh-box lh-post">
+      <div class="lh-content">
+        <div class="lh-info">
+          {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+        </div>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ or .Params.summary .Description .Summary | plainify | htmlUnescape }}</p>
+        <div class="lh-meta">
+          <span>{{ template "liu-icon" "text" }}{{ .WordCount }} 字</span>
+          <span>{{ template "liu-icon" "clock" }}{{ .ReadingTime }} 分钟</span>
+          {{ partial "meta/views.html" . }}
+        </div>
+      </div>
+      <div class="lh-cover">
+        {{ with .Resources.GetMatch "*feature*" }}
+          {{ $thumb := .Fit "640x520 webp q85" }}
+          {{ if ge (div (float $thumb.Width) $thumb.Height) 1.95 }}
+            <span class="lh-matte" style="background-image:url('{{ $thumb.RelPermalink }}')"></span>
+          {{ end }}
+          <img class="nozoom" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" src="{{ $thumb.RelPermalink }}" loading="{{ if lt $i 2 }}eager{{ else }}lazy{{ end }}">
+        {{ else }}
+          <svg aria-hidden="true" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m-4 19 60 53h128l60-53M-4 161l60-53h128l60 53M0 90h240" opacity=".45"/>
+            <g stroke-width="3"><path d="m62 81 58 30 58-30m-116 19 58 30 58-30m-116-38 58-30 58 30-58 30Z"/></g>
+          </svg>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+    <a class="lh-more" href="/posts/">全部文章 {{ template "liu-icon" "arrow" }}</a>
+  </section>
+  <aside class="lh-right" aria-label="站点和热门文章">
+    <section class="lh-box lh-stats">
+      <h2>{{ template "liu-icon" "chart" }}站点统计</h2>
+      <dl>
+        <div><dt>文章总字数</dt><dd>{{ lang.FormatNumberCustom 0 $words }}</dd></div>
+        <div><dt>文章阅读量</dt><dd id="lh-views">{{ lang.FormatNumberCustom 0 $views }}</dd></div>
+        {{ range first 1 $posts }}<div><dt>最近发布</dt><dd>{{ .Date.Format "2006-01-02" }}</dd></div>{{ end }}
+      </dl>
+    </section>
+    <div class="prose lh-play">{{ .Content }}</div>
+    <section class="lh-box lh-visitor" hidden {{ if hugo.IsServer }}data-preview="true"{{ end }}>
+      <h2>{{ template "liu-icon" "visitor" }}你好，欢迎来访</h2>
+      <dl>
+        <div><dt>操作系统</dt><dd id="lh-os"></dd></div>
+        <div><dt>浏览器</dt><dd id="lh-browser"></dd></div>
+        <div><dt>出口 IP</dt><dd><bdi id="lh-ip">正在识别</bdi>
+          <button type="button" hidden aria-controls="lh-ip" aria-expanded="false">显示</button>
+        </dd></div>
+        <div><dt>出口地区</dt><dd id="lh-region">正在识别</dd></div>
+        <div hidden><dt>接入网络</dt><dd id="lh-network"></dd></div>
+      </dl>
+      <p>仅向你展示，使用代理时可能显示代理出口。</p>
+    </section>
+    <section class="lh-box lh-popular">
+      <h2>{{ template "liu-icon" "flame" }}热门文章</h2>
+      <ol>{{ range sort $ranking "count" "desc" }}
+        <li><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a><small><span data-count="{{ .id }}">{{ .count }}</span> 次阅读</small></li>
+      {{ end }}</ol>
+    </section>
+  </aside>
+</div>
+{{ end }}
+
+{{ define "liu-icon" }}
+<svg class="lh-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  {{ if eq . "grid" }}<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>
+  {{ else if eq . "visitor" }}<rect x="2" y="3" width="20" height="14" rx="3"/><path d="M12 17v4m-4 0h8M8 10q4 5 8 0"/>
+  {{ else if eq . "clock" }}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+  {{ else if eq . "chart" }}<path d="M4 4v16h16M9 16v-5m5 5V5m5 11V8"/>
+  {{ else if eq . "tag" }}<path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1"/>
+  {{ else if eq . "flame" }}<path d="M12 22c6 0 9-5 8-10-1-3-3-5-3-5s0 4-2 4C15 6 12 3 9 2c2 7-6 7-5 14 1 4 4 6 8 6Z"/><path d="M12 22c-4 0-4-5 0-8 4 3 4 8 0 8Z"/>
+  {{ else if eq . "text" }}<path d="M4 5h16M4 10h13M4 15h16M4 20h10"/>
+  {{ else }}<path d="M4 12h16m-6-6 6 6-6 6"/>
+  {{ end }}
+</svg>
+{{ end }}
