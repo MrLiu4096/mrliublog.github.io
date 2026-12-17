@@ -228,33 +228,3 @@ late:['01:42','这么晚，还在折腾？','我把踩过的坑写在这儿了�
     reduced.addEventListener("change", move);
   }
 })();
-
-// Load the existing game only on demand. The link works without a dialog too.
-(() => {
-  const link = document.querySelector(".lh-corner .wuyi");
-  const dialog = document.getElementById("playRoom");
-  if (!link || !dialog?.showModal) return;
-  const frame = dialog.querySelector("iframe");
-  const close = () => dialog.close();
-  dialog.querySelector("button").addEventListener("click", close);
-  dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
-  dialog.addEventListener("close", () => {
-    frame.removeAttribute("src");
-    link.focus({preventScroll:true});
-  });
-  frame.addEventListener("load", () => {
-    if (!dialog.open) return;
-    const game = frame.contentDocument;
-    if (!game) return;
-    game.querySelectorAll("a.brand, a[href$='/games/']").forEach(anchor => {
-      anchor.addEventListener("click", event => { event.preventDefault(); close(); });
-    });
-  });
-  link.addEventListener("click", event => {
-    if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    frame.src = link.href;
-    dialog.showModal();
-    frame.focus();
-  });
-})();

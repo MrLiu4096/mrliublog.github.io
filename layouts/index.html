@@ -122,9 +122,6 @@
       </div>
     </div>
     <span class="sr-only" role="status" id="lh-order"></span>
-    <nav class="lh-mobile" aria-label="快速分类">
-      {{ range site.Taxonomies.categories.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}
-    </nav>
     <div class="lh-posts">
     {{ range $i, $post := $posts }}
     <article class="lh-box lh-post">
@@ -160,6 +157,9 @@
     {{ end }}
     </div>
     <a class="lh-more" href="/posts/">全部文章 {{ template "liu-icon" "arrow" }}</a>
+    <nav class="lh-mobile" aria-label="快速分类">
+      {{ range site.Taxonomies.categories.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>{{ end }}
+    </nav>
   </section>
   <aside class="lh-right" aria-label="站点和热门文章">
     {{ partial "liu-corner.html" (dict "page" . "posts" $posts "words" $words "views" $views) }}
