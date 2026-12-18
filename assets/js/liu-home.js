@@ -43,7 +43,6 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
   const field = name => card.querySelector("#lh-" + name);
   field("os").textContent = os;
   field("browser").textContent = browser ? browser[1] : "未知";
-  const details = card.querySelector("details");
   const clock = card.querySelector("time");
   const periods = Object.values({
 morning:['08:16','早上好，今天玩点什么？','先看看窗外的光，再想想桌上那台路由器还能怎么玩。','day'],
@@ -75,61 +74,87 @@ late:['01:42','这么晚，还在折腾？','我把踩过的坑写在这儿了�
   setInterval(greet, 15000);
   card.hidden = false;
 
-  async function identify() {
-    // Hugo server has no Pages Functions. Query only the blog's own Cloudflare trace.
-    const preview = card.hasAttribute("data-preview");
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    try {
-      const res = await fetch(preview ? "https://www.ljx1.com/cdn-cgi/trace" : "/api/visitor", {
-        signal: controller.signal, cache: "no-store", credentials: "omit",
-        redirect: "error", referrerPolicy: "no-referrer"
-      });
-      if (!res.ok) throw new Error();
-      if (!preview) return await res.json();
-      const trace = await res.text();
-      return {ip: /^ip=(.+)$/m.exec(trace)?.[1], country: /^loc=(.+)$/m.exec(trace)?.[1]};
-    } finally {
-      clearTimeout(timer);
-    }
+  const preview = card.hasAttribute("data-preview");
+  const info = card.querySelector(".info");
+  const toggle = info.querySelector(".ip button");
+  const recheck = info.querySelector(".recheck");
+  let ip = "";
+
+  function reveal(show) {
+    if (!ip) return;
+    const mask = ip.includes(":") ? ip.split(":").slice(0,2).join(":") + ":••••"
+      : ip.split(".").slice(0,2).join(".") + ".*.*";
+    field("ip").textContent = show ? ip : mask;
+    toggle.setAttribute("aria-label", show ? "隐藏 IP" : "显示 IP");
+    toggle.setAttribute("aria-pressed", String(show));
   }
-  function display({ip, country, network}) {
-    const address = field("ip");
-    address.textContent = "未识别";
-    if (ip && /^[a-f0-9:.]{3,45}$/i.test(ip)) {
-      const toggle = card.querySelector(".ip button");
-      const mask = ip.includes(":") ? ip.split(":").slice(0,2).join(":") + ":••••"
-        : ip.split(".").slice(0,2).join(".") + ".*.*";
-      function reveal(show) {
-        address.textContent = show ? ip : mask;
-        toggle.setAttribute("aria-label", show ? "隐藏 IP" : "显示 IP");
-        toggle.setAttribute("aria-pressed", String(show));
-      }
-      reveal(false);
-      toggle.hidden = false;
-      toggle.onclick = () => reveal(toggle.getAttribute("aria-pressed") !== "true");
-      details.addEventListener("toggle", () => { if (!details.open) reveal(false); });
-      window.addEventListener("pagehide", () => reveal(false));
-      document.addEventListener("visibilitychange", () => { if (document.hidden) reveal(false); });
-    }
-    let region = "未识别";
+  toggle.onclick = () => reveal(toggle.getAttribute("aria-pressed") !== "true");
+  window.addEventListener("pagehide", () => reveal(false));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) reveal(false); });
+
+  async function identify(signal) {
+    // Hugo server has no Pages Functions. Its trace has no ASN or transport RTT.
+    const start = performance.now();
+    const res = await fetch(preview ? "https://www.ljx1.com/cdn-cgi/trace" : "/api/visitor", {
+      signal, cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer"
+    });
+    if (!res.ok) throw new Error();
+    const body = await res.text();
+    const elapsed = performance.now() - start;
+    if (!preview) return {...JSON.parse(body), elapsed};
+    const protocol = /^http=(.+)$/m.exec(body)?.[1].toUpperCase();
+    return {
+      ip: /^ip=(.+)$/m.exec(body)?.[1], country: /^loc=(.+)$/m.exec(body)?.[1],
+      colo: /^colo=(.+)$/m.exec(body)?.[1], protocol, elapsed
+    };
+  }
+  function display(data, pending = false) {
+    const {country, network, asn, colo, protocol, rtt, elapsed} = data;
+    const unknown = pending ? "正在识别" : "未识别";
+    let region = unknown;
     if (/^[A-Z]{2}$/.test(country) && country !== "XX") {
       region = country;
       try { region = new Intl.DisplayNames(["zh-CN"], {type:"region"}).of(country); } catch {}
     }
     field("region").textContent = region;
-    if (network) {
-      field("network").textContent = network;
-      field("network").parentElement.hidden = false;
+    ip = /^[a-f0-9:.]{3,45}$/i.test(data.ip) ? data.ip : "";
+    field("family").textContent = ip ? (ip.includes(":") ? "IPv6" : "IPv4") : "出口 IP";
+    field("ip").textContent = unknown;
+    toggle.hidden = !ip;
+    reveal(false);
+    field("asn").textContent = preview ? "仅正式站可查"
+      : Number.isInteger(asn) && asn > 0 ? "AS" + asn : unknown;
+    field("network").textContent = network || "";
+    field("network").parentElement.hidden = !network;
+    field("edge").textContent = [colo, protocol].filter(Boolean).join(" · ");
+    field("edge").parentElement.hidden = !colo;
+
+    const hasRtt = Number.isFinite(rtt) && rtt > 0;
+    const duration = hasRtt ? rtt : elapsed;
+    field("metric").textContent = preview || (!hasRtt && elapsed != null) ? "请求耗时" : "往返延迟";
+    field("delay").textContent = pending ? "查询中…" : !Number.isFinite(duration) ? "查询失败"
+      : duration < 1 ? "<1 ms" : Math.round(duration) + " ms";
+    field("note").textContent = pending ? "" : !Number.isFinite(duration) ? "暂时无法获取连接信息，请稍后重试。"
+      : (hasRtt ? "延迟为网络出口到 Cloudflare 节点的往返时间。" : "耗时包含本站请求和响应处理时间。")
+        + "使用代理时，显示的是代理出口信息。";
+    info.setAttribute("aria-busy", String(pending));
+    recheck.disabled = pending;
+  }
+  async function query() {
+    const controller = new AbortController();
+    display({}, true);
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const data = await identify(controller.signal);
+      display(data);
+    } catch {
+      display({});
+    } finally {
+      clearTimeout(timer);
     }
   }
-  let queried = false;
-  details.addEventListener("toggle", () => {
-    details.querySelector(".toggle span").textContent = details.open ? "收起" : "连接详情";
-    if (!details.open || queried) return;
-    queried = true;
-    identify().then(display).catch(() => { queried = false; display({}); });
-  });
+  recheck.onclick = query;
+  query();
 })();
 
 // Keep the original Hugo order so "最新" also restores ties and pinned posts.

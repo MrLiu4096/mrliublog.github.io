@@ -6,7 +6,12 @@ export function onRequestGet({request}) {
   return Response.json({
     ip,
     country: cf.country,
-    network: cf.asOrganization || (cf.asn ? "AS" + cf.asn : null)
+    network: cf.asOrganization || null,
+    asn: cf.asn,
+    colo: cf.colo,
+    protocol: cf.httpProtocol,
+    // Use the edge's transport measurement, excluding application processing.
+    rtt: cf.clientQuicRtt ?? cf.clientTcpRtt
   }, {headers: {
     "Cache-Control": "private, no-store",
     "Cloudflare-CDN-Cache-Control": "no-store",
