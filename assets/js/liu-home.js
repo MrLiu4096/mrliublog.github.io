@@ -26,23 +26,9 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
   update();
 })();
 
-// Device labels stay in the browser. Network data is not written to storage.
 (() => {
-  const card = document.querySelector(".lh-visitor");
+  const card = document.querySelector(".lh-corner .greet");
   if (!card) return;
-  const ua = navigator.userAgent;
-  const os = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPadOS"
-    : /iPhone|iPod/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android"
-    : /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "ChromeOS"
-    : /Macintosh/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "未知";
-  const browser = [
-    [/MicroMessenger/, "微信"], [/Edg(e|A|iOS)?\//, "Edge"], [/OPR\//, "Opera"],
-    [/SamsungBrowser/, "Samsung Internet"], [/Firefox|FxiOS/, "Firefox"],
-    [/Chrome|CriOS/, "Chrome"], [/Safari/, "Safari"]
-  ].find(([pattern]) => pattern.test(ua));
-  const field = name => card.querySelector("#lh-" + name);
-  field("os").textContent = os;
-  field("browser").textContent = browser ? browser[1] : "未知";
   const clock = card.querySelector("time");
   const periods = {
     morning: ['早上好，今天玩点什么？','先看看窗外的光，再想想桌上那台路由器还能怎么玩。','day'],
@@ -74,6 +60,26 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden) updateClock(); });
   updateClock();
+  card.hidden = false;
+})();
+
+// Device labels stay in the browser. Network data is not written to storage.
+(() => {
+  const card = document.querySelector(".lh-visitor");
+  if (!card) return;
+  const ua = navigator.userAgent;
+  const os = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPadOS"
+    : /iPhone|iPod/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android"
+    : /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "ChromeOS"
+    : /Macintosh/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "未知";
+  const browser = [
+    [/MicroMessenger/, "微信"], [/Edg(e|A|iOS)?\//, "Edge"], [/OPR\//, "Opera"],
+    [/SamsungBrowser/, "Samsung Internet"], [/Firefox|FxiOS/, "Firefox"],
+    [/Chrome|CriOS/, "Chrome"], [/Safari/, "Safari"]
+  ].find(([pattern]) => pattern.test(ua));
+  const field = name => card.querySelector("#lh-" + name);
+  field("os").textContent = os;
+  field("browser").textContent = browser ? browser[1] : "未知";
   card.hidden = false;
 
   const preview = card.hasAttribute("data-preview");

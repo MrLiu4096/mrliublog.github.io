@@ -159,7 +159,9 @@ body {max-width:none;padding:0;background:var(--paper)}
   .lh-grid {display:flex;flex-direction:column;align-items:stretch;max-width:670px;margin-top:0}
   .lh-banner {height:260px;gap:11px}
   .lh-banner p {font-size:16px;gap:10px}
-  .lh-feed {order:-2}
+  .lh-feed {order:-3}
+  .lh-left {display:contents}
+  .lh-stats,.lh-mobile {order:-2}
   .lh-right {order:-1;align-self:stretch}
   .lh-cats {display:none}
   .lh-mobile {display:flex;gap:6px;flex-wrap:wrap;padding:0 1px}
@@ -300,8 +302,9 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 .lh-corner .day time{color:#113949;text-shadow:none}
 .lh-corner .body{padding:15px 18px 1px}
 .lh-corner h2{font-size:17px;line-height:1.45;font-weight:650}
-.lh-corner .body .words p{margin:7px 0 14px;color:var(--sub);font-size:14px;line-height:1.75;text-wrap:balance;white-space:pre-line}
-.lh-corner .device-row{display:flex;align-items:center;gap:7px;color:var(--sub);font-size:13px;border-top:1px solid var(--edge);min-height:48px}
+.lh-corner .words p{margin:7px 0 14px;color:var(--sub);font-size:14px;line-height:1.75;text-wrap:balance;white-space:pre-line}
+.lh-corner .lh-visitor{padding-inline:18px}
+.lh-corner .device-row{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;border-bottom:1px solid var(--edge);min-height:48px;margin-bottom:6px}
 .lh-corner .ico{width:17px;height:17px;display:inline-block;flex:none;vertical-align:middle;color:var(--accent)}
 .lh-corner .info{padding:0 0 14px}
 .lh-corner .info>div:not([hidden]){display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:13px;line-height:1.6;min-height:32px}
@@ -315,28 +318,26 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 .lh-corner .info .timing button:hover{box-shadow:inset 0 0 0 1px currentColor}
 .lh-corner .info .timing button:disabled{opacity:.6;cursor:wait}
 .lh-corner .info #lh-delay{color:var(--accent);font-weight:600}
-.lh-corner .stats{padding:17px 18px 12px;position:relative}
-.lh-corner .stats h2{display:flex;gap:8px;align-items:center;font-size:16px}
-.lh-corner .stats h2 .ico{width:19px;height:19px}
-.lh-corner .stats .line{display:flex;align-items:baseline;gap:6px;position:relative;line-height:1.4;margin:12px 0 3px;font-size:14px;color:var(--sub)}
-.lh-corner .line b{font-size:32px;font-weight:640;letter-spacing:-.04em;color:var(--ink)}
-.lh-corner .line svg{position:absolute;width:36%;height:50px;right:0;bottom:0;color:var(--accent)}
-.lh-corner .stats p{font-size:14px;color:var(--sub);text-wrap:balance}
-.lh-corner .stats strong{color:var(--ink);font-weight:620}
-.lh-corner .stats footer{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);margin-top:14px;padding-top:11px;font-size:12px;color:var(--quiet)}
-.lh-corner .stats footer span+span{color:var(--accent)}
+@media(min-width:801px){.lh-left{container-type:inline-size}}
+.lh-left .lh-stats{padding:17px 18px 12px;position:relative;--edge:var(--line);--quiet:var(--muted)}
+.lh-left .lh-stats h2{margin:0;gap:8px;font-size:16px;font-weight:650}
+.lh-left .lh-stats h2 .ico{width:19px;height:19px;flex:none;color:var(--accent)}
+.lh-left .lh-stats .line{display:flex;align-items:baseline;gap:6px;position:relative;line-height:1.4;margin:12px 0 3px;font-size:14px;color:var(--sub)}
+.lh-left .lh-stats .line b{font-size:32px;font-weight:640;letter-spacing:-.04em;color:var(--ink)}
+.lh-left .lh-stats .line svg{position:absolute;width:36%;height:50px;right:0;bottom:0;color:var(--accent)}
+.lh-left .lh-stats p{font-size:14px;color:var(--sub);text-wrap:balance}
+.lh-left .lh-stats strong{color:var(--ink);font-weight:620}
+.lh-left .lh-stats footer{display:flex;flex-wrap:wrap;gap:4px;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);margin-top:14px;padding-top:11px;font-size:12px;color:var(--quiet)}
 
 .lh-right,.lh-corner{min-width:0}
 .lh-corner{display:grid;gap:16px;container-type:inline-size;--base:var(--panel);--edge:var(--line);--quiet:var(--muted);--tint:var(--wash);align-content:start}
 .lh-corner .card{margin:0}
 .lh-corner button{cursor:pointer}
-.lh-corner .body h2{font-size:17px;font-weight:650}
-.lh-corner .stats h2{font-size:16px;font-weight:650}
-.lh-corner .stats footer a{color:var(--accent)}
-.lh-corner .stats footer a:hover,.lh-corner .stats h2 a:hover{text-decoration:underline}
+.lh-left .lh-stats footer a{color:var(--accent)}
+.lh-left .lh-stats footer a:hover,.lh-left .lh-stats h2 a:hover{text-decoration:underline}
 .lh-corner .info button{width:36px;height:34px}
 .lh-corner .info small{line-height:1.6}
-.lh-corner .body .device{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lh-corner .device{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lh-corner .card{box-shadow:0 2px 12px #12353a06}
 .lh-corner :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lh-corner .wuyi{isolation:isolate;display:flex;align-items:center;gap:9px;position:relative;overflow:hidden;min-height:90px;border-radius:18px;padding:12px 13px 12px 9px;background:linear-gradient(120deg,#57372d,#372827 80%);color:#fff2d8;border:1px solid #905f408c;box-shadow:0 3px 14px #2c211512}
@@ -351,12 +352,11 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 .wuyi:hover>svg{transform:rotate(-5deg) scale(1.08)}
 .wuyi:hover em{background:#ffedb7}
 @container (max-width:258px){
-.lh-corner .body,.lh-corner .stats{padding-inline:13px}
-.lh-corner .stats p,.lh-corner .body .words p{font-size:13px}
+.lh-corner .body,.lh-corner .lh-visitor,.lh-left .lh-stats{padding-inline:13px}
+.lh-left .lh-stats p,.lh-corner .words p{font-size:13px}
 .lh-corner .device-row{font-size:12px;gap:4px}
-.lh-corner .line b{font-size:26px}
-.lh-corner .stats footer{font-size:12px}
-.lh-corner .stats .line svg{width:30%}
+.lh-left .lh-stats .line b{font-size:26px}
+.lh-left .lh-stats .line svg{width:30%}
 .lh-corner .wuyi{gap:6px;padding:9px 10px 9px 6px;min-height:80px}
 .wuyi>svg{width:23%}.wuyi em{padding:7px 10px;gap:4px}
 }
@@ -365,7 +365,7 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 }
 @media(max-width:800px){
 .lh-corner{gap:12px}
-.lh-corner .greet:not([hidden]){display:grid;grid-template-columns:min(36%,170px) minmax(0,1fr);grid-template-rows:auto auto}
+.lh-corner .greet:not([hidden]){display:grid;grid-template-columns:min(36%,170px) minmax(0,1fr);grid-template-rows:auto}
 .lh-corner .room{min-height:117px;position:relative;overflow:hidden}
 .lh-corner .room>svg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .lh-corner .room time{top:10px;left:10px;font-size:16px;font-weight:650}
@@ -373,18 +373,18 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 .lh-corner .words{align-self:center;padding:14px 12px}
 .lh-corner .words h2{font-size:16px}
 .lh-corner .words p{font-size:13px;line-height:1.65;margin-top:5px;white-space:normal;color:var(--sub);text-wrap:pretty}
-.greet .connection{grid-column:1/-1;padding-inline:14px}
+.lh-corner .lh-visitor{padding-inline:14px}
 .lh-corner .device-row{min-height:41px}
 .lh-corner .wuyi{min-height:71px;padding:8px 18px 8px 12px;gap:13px}
 .wuyi>svg{width:70px}.wuyi small{margin-top:1px}
 .wuyi em{padding:8px 15px}
-.lh-corner .stats{padding:12px 15px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px}
-.lh-corner .stats .line{margin:0;justify-content:flex-end;gap:4px}
-.lh-corner .stats .line b{font-size:20px}
-.lh-corner .line svg{display:none}
-.lh-corner .stats p{grid-column:1/-1;font-size:13px}
-.lh-corner .stats footer{grid-column:1/-1;padding-top:7px;margin-top:3px}
-.lh-corner .stats h2{font-size:15px}
+.lh-left .lh-stats{padding:12px 15px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px}
+.lh-left .lh-stats .line{margin:0;justify-content:flex-end;gap:4px}
+.lh-left .lh-stats .line b{font-size:20px}
+.lh-left .lh-stats .line svg{display:none}
+.lh-left .lh-stats p{grid-column:1/-1;font-size:13px}
+.lh-left .lh-stats footer{grid-column:1/-1;padding-top:7px;margin-top:3px}
+.lh-left .lh-stats h2{font-size:15px}
 }
 @media(max-width:355px){
 .lh-corner .greet{grid-template-columns:32% minmax(0,1fr)}
@@ -402,19 +402,18 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 .lh-corner .dayonly circle,.lh-corner .nightonly path:first-child{transform:translate(-5px,14px)}
 }
 @container(max-width:232px){
-.lh-corner .stats p {font-size:12px;white-space:normal;text-wrap:pretty;letter-spacing:-.02em}
-.lh-corner .stats p strong:first-child{margin-right:-2px}
-.lh-corner .stats footer{font-size:11px}
-.lh-corner .body h2 {font-size:16px}
-.lh-corner .stats .line svg{max-width:48px}
+.lh-left .lh-stats p {font-size:12px;text-wrap:pretty;letter-spacing:-.02em}
+.lh-left .lh-stats footer{font-size:11px}
+.lh-corner .words h2 {font-size:16px}
+.lh-left .lh-stats .line svg{max-width:48px}
 }
 
 .lh-corner [hidden]{display:none!important}
 .lh-corner .info :is(b,bdi){min-width:0;overflow-wrap:anywhere;text-align:right}
 .lh-corner .info :is(span,button){flex:none}
 .lh-corner .ip button[aria-pressed=false] .slash{display:none}
-.lh-corner .stats p span{display:inline-block}
-.lh-corner .greet .info .ip button:focus-visible{outline-offset:1px}
+.lh-left .lh-stats p span{display:inline-block}
+.lh-corner .lh-visitor .info .ip button:focus-visible{outline-offset:1px}
 .lh-corner .room time{pointer-events:none}
 @container (max-width:258px) {
   .lh-corner .room time {font-size:17px}

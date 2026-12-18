@@ -1,5 +1,5 @@
 <div class="lh-corner">
-  <section class="card greet lh-visitor" hidden {{ if hugo.IsServer }}data-preview="true"{{ end }}>
+  <section class="card greet" hidden>
     <div class="room">
       <svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 123" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
@@ -65,45 +65,29 @@
     </div>
     <div class="body">
       <div class="words"><h2></h2><p></p></div>
-      <div class="connection">
-        <div class="device-row">
-          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M12 18v3m-4 0h8"/></svg>
-          <span class="device"><span id="lh-browser"></span> · <span id="lh-os"></span></span>
-        </div>
-        <div class="info" aria-busy="false">
-          <div><span>出口地区</span><b id="lh-region">正在识别</b></div>
-          <div class="ip">
-            <span id="lh-family">出口 IP</span><bdi id="lh-ip">正在识别</bdi>
-            <button type="button" hidden aria-controls="lh-ip" aria-label="显示 IP" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
-          </div>
-          <div><span>ASN</span><b id="lh-asn">正在识别</b></div>
-          <div hidden><span>所属网络</span><b id="lh-network"></b></div>
-          <div hidden><span>接入节点</span><b id="lh-edge"></b></div>
-          <div class="timing">
-            <span id="lh-metric">往返延迟</span>
-            <b id="lh-delay" role="status">查询中…</b>
-            <button type="button" class="recheck" disabled>重测</button>
-          </div>
-          <small id="lh-note"></small>
-        </div>
-      </div>
     </div>
   </section>
-  {{ .page.Content }}
-  <section class="card stats lh-stats">
-    <h2><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></svg><a href="/posts/">写到今天</a></h2>
-    <div class="line">
-      <b>{{ lang.FormatNumberCustom 0 .words }}</b>字
-      <svg viewBox="0 0 98 54" fill="none" aria-hidden="true">
-      <path d="M2 44C22 26 14 53 30 41S44 50 55 37" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2 4"/>
-      <path d="M51 41Q75 14 94 4C82 3 68 8 60 17L58 24L56 22Q52 26 51 41" fill="currentColor" opacity=".19"/>
-      <path d="M49 44Q68 18 92 5Q73 6 61 17L59 25L56 22Q52 29 52 39Q64 38 71 31L66 31L76 26Q85 17 92 5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-      </svg>
+  {{ .Content }}
+  <section class="card lh-visitor" aria-label="访客网络信息" hidden {{ if hugo.IsServer }}data-preview="true"{{ end }}>
+    <div class="device-row">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M12 18v3m-4 0h8"/></svg>
+      <span class="device"><span id="lh-browser"></span> · <span id="lh-os"></span></span>
     </div>
-    <p><strong>{{ len .posts }}</strong> 篇文章，<span>被翻阅了 <strong id="lh-views">{{ lang.FormatNumberCustom 0 .views }}</strong> 次。</span></p>
-    <footer>
-      {{ range first 1 .posts }}<span>最近发文　<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "1 月 2 日" }}</time></span>{{ end }}
-      <a href="/tags/">{{ len site.Taxonomies.tags }} 个标签 ↗</a>
-    </footer>
+    <div class="info" aria-busy="false">
+      <div><span>出口地区</span><b id="lh-region">正在识别</b></div>
+      <div class="ip">
+        <span id="lh-family">出口 IP</span><bdi id="lh-ip">正在识别</bdi>
+        <button type="button" hidden aria-controls="lh-ip" aria-label="显示 IP" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+      </div>
+      <div><span>ASN</span><b id="lh-asn">正在识别</b></div>
+      <div hidden><span>所属网络</span><b id="lh-network"></b></div>
+      <div hidden><span>接入节点</span><b id="lh-edge"></b></div>
+      <div class="timing">
+        <span id="lh-metric">往返延迟</span>
+        <b id="lh-delay" role="status">查询中…</b>
+        <button type="button" class="recheck" disabled>重测</button>
+      </div>
+      <small id="lh-note"></small>
+    </div>
   </section>
 </div>
