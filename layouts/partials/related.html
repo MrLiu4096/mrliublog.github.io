@@ -1,0 +1,15 @@
+{{/* Keep the footer useful when a category has only one post. */}}
+{{ if and .IsPage (eq .Section "posts") }}
+  {{ $related := slice }}
+  {{ range .GetTerms "categories" }}
+    {{ $related = union $related (where .Pages "RelPermalink" "ne" $.RelPermalink) }}
+  {{ end }}
+  {{ with first 3 $related }}
+    <nav class="max-w-prose mt-8 mb-10" aria-label="同类文章">
+      <h2 class="text-xl font-bold mb-3">同类文章</h2>
+      {{ range . }}
+        <a href="{{ .RelPermalink }}" class="block py-2 underline underline-offset-4">{{ .Title }}</a>
+      {{ end }}
+    </nav>
+  {{ end }}
+{{ end }}

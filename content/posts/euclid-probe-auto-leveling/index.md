@@ -1,4 +1,5 @@
 +++
+lastmod = 2026-12-18
 title = "Klipper教程——自动调平：Euclid Probe组装与进阶配置指南"
 date = 2023-11-21
 description = "深入解析机械微动接触式探针 Euclid Probe 的硬件组装、电路焊装避坑点及 Klipper 自动化宏深度配置与排错方案。"
@@ -57,7 +58,7 @@ tags = ["Klipper", "自动调平"]
 2. **沉头平整度处理**：锁紧 M2 螺钉时，螺钉头部必须完全没入磁铁沉孔内，螺钉露出平面会导致磁接触面间隙增大，造成阻抗变化和微小角度倾斜。
 3. **焊接微动开关**：将微动引脚插入 PCB，焊接时烙铁温度建议控制在 $320^\circ\text{C}$，单脚焊接时间不超过 2 秒，防止微动内部簧片受热退火失效。
 
-![](euclid_probe_pcb.webp)
+![Euclid Probe 探针电路板和微动开关的安装位置](euclid_probe_pcb.webp)
 
 ## Klipper配置
 

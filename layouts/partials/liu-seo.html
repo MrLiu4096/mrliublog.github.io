@@ -1,0 +1,80 @@
+{{/* Use the same description, article image and URL for search and sharing. */}}
+{{ $post := and .IsPage (eq .Section "posts") }}
+{{ $name := .Params.seoTitle | default .Title | plainify }}
+{{ $title := printf "%s · %s" $name site.Title }}
+{{ if .IsHome }}{{ $title = $name }}{{ end }}
+{{ $desc := or .Description .RawSummary }}
+{{ if and (eq .Kind "term") (not $desc) }}
+  {{ $examples := slice }}
+  {{ range first 2 .Pages.ByDate.Reverse }}{{ $examples = $examples | append (printf "《%s》" .Title) }}{{ end }}
+  {{ $desc = printf "「%s」相关文章：%s。" .Title (delimit $examples "、") }}
+{{ end }}
+{{ $desc = or $desc site.Params.description | plainify | htmlUnescape }}
+{{ if eq .Kind "404" }}
+  <title>页面未找到 · {{ site.Title }}</title>
+  <meta name="robots" content="noindex">
+{{ else }}
+  {{ if and (eq .Kind "taxonomy") (eq (len .Pages) 0) }}<meta name="robots" content="noindex">{{ end }}
+  <title>{{ $title }}</title>
+  <meta name="title" content="{{ $title }}">
+  <meta name="description" content="{{ $desc }}">
+  {{ $image := "" }}
+  {{ if $post }}
+    {{ with .Params.featureimage }}{{ $image = $.Resources.Get . }}{{ end }}
+    {{ range slice "*feature*" "*cover*" "*thumbnail*" }}
+      {{ if not $image }}{{ $image = ($.Resources.ByType "image").GetMatch . }}{{ end }}
+    {{ end }}
+    {{ if not $image }}{{ $image = index (.Resources.ByType "image") 0 }}{{ end }}
+  {{ end }}
+  {{ $share := or $image (resources.Get "img/liu-share.jpg") }}
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="{{ cond $post "article" "website" }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:title" content="{{ $name }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta name="twitter:title" content="{{ $name }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:card" content="{{ if $share }}summary_large_image{{ else }}summary{{ end }}">
+  {{ with $share }}
+    <meta property="og:image" content="{{ .Permalink }}">
+    <meta name="twitter:image" content="{{ .Permalink }}">
+    {{ if ne .MediaType.SubType "svg" }}
+      <meta property="og:image:width" content="{{ .Width }}">
+      <meta property="og:image:height" content="{{ .Height }}">
+    {{ end }}
+  {{ end }}
+  {{ $type := "WebPage" }}
+  {{ if .IsHome }}{{ $type = "WebSite" }}
+  {{ else if $post }}{{ $type = "BlogPosting" }}
+  {{ else if eq .RelPermalink "/about/" }}{{ $type = "AboutPage" }}
+  {{ else if .IsBranch }}{{ $type = "CollectionPage" }}{{ end }}
+  {{ $author := dict "@type" "Person" "name" site.Params.author.name "url" (absURL "about/") }}
+  {{ with resources.Get site.Params.author.image }}{{ $author = merge $author (dict "image" .Permalink) }}{{ end }}
+  {{ $node := dict "@context" "https://schema.org" "@type" $type "url" .Permalink "name" .Title "description" $desc "inLanguage" "zh-CN" }}
+  {{ if .IsHome }}
+    {{ $node = merge $node (dict "@id" .Permalink "name" site.Title "publisher" $author) }}
+  {{ else if $post }}
+    {{ $published := .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}
+    {{ $modified := .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}
+    <meta property="article:published_time" content="{{ $published }}">
+    <meta property="article:modified_time" content="{{ $modified }}">
+    {{ range .Params.tags }}<meta property="article:tag" content="{{ . }}">{{ end }}
+    {{ $node = merge $node (dict "headline" .Title "mainEntityOfPage" .Permalink "author" $author "datePublished" $published "dateModified" $modified "wordCount" .WordCount) }}
+    {{ with .Params.categories }}{{ $node = merge $node (dict "articleSection" (index . 0)) }}{{ end }}
+    {{ with .Params.tags }}{{ $node = merge $node (dict "keywords" .) }}{{ end }}
+    {{ with $image }}{{ $node = merge $node (dict "image" .Permalink) }}{{ end }}
+  {{ end }}
+  {{ $graph := slice $node }}
+  {{ if and (not .IsHome) site.Params.enableStructuredBreadcrumbs }}
+    {{ $crumbs := slice }}
+    {{ range .Ancestors.Reverse }}
+      {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" (cond .IsHome site.Title .Title) "item" .Permalink) }}
+    {{ end }}
+    {{ if $crumbs }}
+      {{ $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" .Title "item" .Permalink) }}
+      {{ $graph = $graph | append (dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $crumbs) }}
+    {{ end }}
+  {{ end }}
+  <script type="application/ld+json">{{ $graph | jsonify | safeJS }}</script>
+{{ end }}

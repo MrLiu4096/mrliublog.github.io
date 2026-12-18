@@ -1,4 +1,6 @@
 ---
+seoTitle: Mr Liu 的博客｜家庭网络、无线电与数码折腾
+description: 记录家庭网络、系统排障、无线电和 3D 打印实践。从领势 MX4301 刷 OpenWrt 到泉盛 UV-K5 刷固件，分享实机操作和解决问题的过程。
 ---
 
 <a class="cat-game wuyi" href="/games/wuyiba/" aria-label="开玩吴一把，30 秒猫咪吵架"><svg viewBox="0 0 100 68" aria-hidden="true" stroke="#392727" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">

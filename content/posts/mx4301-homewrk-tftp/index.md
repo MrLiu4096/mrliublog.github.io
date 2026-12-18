@@ -1,7 +1,7 @@
 +++
 title = "领势 MX4301 HomeWRK 免 U 盘刷 OpenWrt 教程"
 date = 2026-12-16
-lastmod = 2026-12-17
+lastmod = 2026-12-18
 draft = false
 slug = "linksys-mx4301-openwrt-tftp"
 description = "给 Linksys MX4301 HomeWRK 接上 PH2.0 串口，在 U-Boot 里通过 TFTP 从电脑加载 OpenWrt 临时系统，确认机型和分区后再刷入闪存。"
@@ -291,3 +291,5 @@ df -h /overlay
 每隔 30 秒查一次，连续三次遇到同一个问题才变色。网络恢复后，绿灯先常亮五秒，再慢慢呼吸。
 
 晚上十一点到早上七点，灯和探测一起休息。
+
+如果你也在家里用 OpenClash，可以接着看[用 Sub-Store 生成配置、用 Mihomo 做分流]({{< relref "/posts/subconverter-split-horizon-dns" >}})。里面也写了怎样区分订阅下载失败、节点不通和 DNS 问题。

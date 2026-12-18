@@ -1,11 +1,14 @@
 +++
 title = "从 Subconverter 到 Sub-Store：Docker 与 Mihomo 多场景分流、AI 测活及校园网 DNS 实战"
 date = 2026-09-05
-lastmod = 2026-10-08
+lastmod = 2026-12-18
+description = "在 NAS 上用 Docker 部署 Sub-Store，向 Mihomo 或 OpenClash 下发分流配置，排查订阅、连通性和校园网 DNS 问题。"
+seoTitle = "Sub-Store 与 Mihomo 分流｜Docker 部署与 DNS 排障"
 tags = ["Sub-Store", "Mihomo", "Docker", "家庭网络"]
 categories = ["网络与路由"]
 series = ["家庭网络与边缘计算"]
 summary = "记录家庭订阅服务从 Subconverter 迁移到 Sub-Store 的过程，梳理运营商与地区分组、OpenAI 端点测活、微信直连、ZeroTier 配置下发和校园网 DNS 边界，并附完整的脱敏部署与客户端配置。"
+showHero = false
 showToc = true
 tocOpen = true
 +++
@@ -19,6 +22,8 @@ tocOpen = true
 > 文中的 NAS 地址、学校域名、订阅名称和后端路径均为示例，使用前请替换为自己的值。家庭分流与微信直连已经过实际测试；校园网配置需要结合所在网络的认证方式、DNS 和路由进行验证。
 
 ## 1. 架构：配置在 NAS 生成，流量在客户端处理
+
+![NAS 上的 Sub-Store 生成配置，客户端更新订阅后由 Mihomo 执行分流](feature-sub-store.webp)
 
 整体链路如下：
 

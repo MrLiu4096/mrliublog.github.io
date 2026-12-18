@@ -1,5 +1,6 @@
 ---
 title: "友链"
+description: Mr Liu 的友情链接，收录朋友们的个人博客和技术分享。
 toc: false
 showDate: false
 showHeadingAnchors: false

@@ -1,5 +1,8 @@
 +++
+lastmod = 2026-12-18
 title = "泉盛UV-K5刷固件教程"
+featureImage = "uv-k5-cover.webp"
+seoTitle = "泉盛 UV-K5 刷固件教程｜写频线连接、网页刷机与本地升级"
 date = 2023-11-25
 description = "本文详细介绍了新一代入门神机泉盛UV-K5手台的刷机教程，包含固件推荐、所需配件，以及Web端自定义固件和本地软件刷机的完整步骤与功能参数详解。"
 categories = ["无线电"]
@@ -10,7 +13,7 @@ tags = ["对讲机", "刷机"]
 
 ## 固件推荐
 
-## 固件推荐
+<span id="固件推荐-1" style="scroll-margin-top:90px" aria-hidden="true"></span>
 
 * **固件合集：** [Quansheng UV-K5 Firmware (GitHub)](https://github.com/amnemonic/Quansheng_UV-K5_Firmware)（包含各大热门开源固件合集）
 * **官方固件：** [泉盛官网固件与升级包](http://www.qsfj.com/support/downloads/3002)（建议验机时刷入官方固件，避免因第三方固件导致射频指标偏移）
@@ -21,7 +24,7 @@ tags = ["对讲机", "刷机"]
 ## 刷机所需配件
 
 1. K头写频线，10多块一条，尽量买 CH340 的，Win10可以免驱
-![](K-Type-Programming-Cable.png)
+![连接泉盛 UV-K5 与电脑的 USB 转 K 头写频线](k-type-cable.webp)
 2. 设备本体（UV-K5 或 K6 均可）
 3. 电脑一台
 
@@ -31,10 +34,10 @@ tags = ["对讲机", "刷机"]
 
 #### 第一阶段：设备连接与准备
 1. **物理连接**：使用 K头写频线将电脑与手台连接。连接好后，写频线亮起绿灯，电脑“设备管理器”中出现对应的串口。
-![](serial-ports-in-device-manager.png)
+![Windows 设备管理器中写频线对应的 COM 端口](serial-ports-in-device-manager.png)
 2. **进入刷机模式**：按住手台的 **PTT** 按键不放，同时开机。此时写频线的指示灯应该开始闪烁。
 3. **打开刷机网页**：访问 Web 刷机网站（优先使用英文版），若弹出窗口申请页面，请允许，根据需求勾选以下定制模块。
-![](chrome-use-serial-port.png)
+![Chrome 弹窗中选择写频线串口](chrome-use-serial-port.png)
 
 #### 第二阶段：固件模块配置（可选项目）
 
@@ -83,7 +86,7 @@ tags = ["对讲机", "刷机"]
 1. 刷机软件名为“泉盛模拟手台升级工具”，可以无脑安装，没啥注意事项。
 2. 用写频线连接手台和电脑，长按 **PTT** 键进入刷机模式，此时屏幕没有显示，LED灯应亮起。
 3. 打开泉盛模拟手台升级工具，选择串口，点击连接，选择固件（`.bin` 格式）。此时升级按钮应该为可选状态，点击即开始刷写，刷写完成后自动重启。
-![](quansheng-radio-upgrade-tool.png)
+![泉盛固件升级工具的串口与固件选择界面](quansheng-radio-upgrade-tool.png)
 
 ## 相关资料
 
