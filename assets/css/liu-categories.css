@@ -13,21 +13,23 @@ body>header>div:first-child {min-height:56px}
 .lc,#site-footer {width:min(1180px,92%);margin-inline:auto}
 .lc {color:var(--lc-ink);font-size:16px;line-height:1.55;overflow-wrap:anywhere;padding:33px 0 20px}
 .lc [data-category] {--lc-c:var(--lc-a);--lc-tint:color-mix(in srgb,var(--lc-c) 10%,transparent)}
-.lc [data-category="网络与路由"] {--lc-c:#306fc5}
-.lc [data-category="系统与软件"] {--lc-c:#8956ba}
-.lc [data-category="服务器与建站"] {--lc-c:#077961}
-.lc [data-category="无线电"] {--lc-c:#ad520e}
-.lc [data-category="3D打印"] {--lc-c:#bc3452}
+.lc [data-category="网络与路由"] {--lc-c:#255fa9}
+.lc [data-category="系统与软件"] {--lc-c:#7645a6}
+.lc [data-category="服务器与建站"] {--lc-c:#066953}
+.lc [data-category="无线电"] {--lc-c:#99470a}
+.lc [data-category="3D打印"] {--lc-c:#a62c47}
 .dark .lc [data-category="网络与路由"] {--lc-c:#88bcff}
 .dark .lc [data-category="系统与软件"] {--lc-c:#c5a2fc}
 .dark .lc [data-category="服务器与建站"] {--lc-c:#6ed6bc}
 .dark .lc [data-category="无线电"] {--lc-c:#ffb877}
 .dark .lc [data-category="3D打印"] {--lc-c:#ff95a6}
 .lc svg {flex:none;color:var(--lc-c,var(--lc-a))}
-.lc svg:not(.lc-art) {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lc svg:not(.lc-art,.lc-books) {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lc .lc-art {width:46px;height:46px}
 .lc small,.lc time,.lc-meta {font-size:14px;color:var(--lc-sub)}
 .lc-top,.lc-label,.lc-label small,.lc-side h2,.lc-year,.lc-tags,.lc-tags a,.lc-back,.lc-nav a {display:flex;align-items:center}
+.lc-heading {display:flex;align-items:center;gap:18px}
+.lc-books,.lc-nav .lc-art,.lc-short {display:none}
 .lc-top {gap:18px;margin-bottom:22px}
 .lc-top h1 {font-size:32px;line-height:1.5;font-weight:700;letter-spacing:1px}
 .lc-top span {font-size:15px;color:var(--lc-sub);margin-top:6px}
@@ -88,22 +90,34 @@ body>header>div:first-child {min-height:56px}
 @media(max-width:1000px){
   .lc-grid,.lc-grid:not(.lc-detail) {grid-template-columns:100%;gap:16px}
   .lc-grid aside {grid-template-columns:1.5fr 1fr;align-items:start}
-  .lc-nav {display:flex;flex-wrap:wrap;gap:6px;padding:8px}
-  .lc-nav a {font-size:14px;gap:6px;padding:8px}
-  .lc-nav small {display:none}
+  .lc-nav {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(50px,18%),1fr));gap:2px;padding:5px}
+  .lc-nav a {flex-direction:column;justify-content:center;gap:3px;padding:7px 0;font-size:13px;line-height:1.4}
+  .lc-nav a:before,.lc-full,.lc-nav small {display:none}
+  .lc-short {display:block}
+  .lc-nav .lc-art {display:block;width:28px;height:28px;stroke-width:3}
+  .lc-nav a[aria-current] {box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lc-c) 24%,transparent)}
 }
 @media(max-width:700px){
-  .lc {padding:22px 0 14px}
+  .lc {padding:16px 0 14px}
   .lc-top {gap:12px;margin-bottom:16px}
   .lc-top h1 {font-size:25px}
   .lc-top span {font-size:13px;margin-top:4px}
-  .lc .lc-art {width:33px;height:33px}
+  .lc-overview {position:relative;isolation:isolate;overflow:hidden;justify-content:space-between;gap:0;
+    padding:13px 5% 13px 6%;border-radius:18px;margin-bottom:14px;border:1px solid var(--lc-line);
+    background:linear-gradient(105deg,var(--lc-panel),var(--lc-wash))}
+  .lc-overview:before {content:"";position:absolute;inset:0;z-index:-1;opacity:.19;
+    background:radial-gradient(var(--lc-a) .85px,transparent 1px) right center / 13px 13px;
+    mask-image:linear-gradient(90deg,transparent 36%,black)}
+  .lc-heading {display:block}
+  .lc-heading span {display:block;margin-top:2px}
+  .lc-books {display:block;width:clamp(98px,29vw,122px);margin:-9px 0}
+  .lc-top .lc-art,.lc-label .lc-art {width:33px;height:33px}
   .lc-group {display:block}
   .lc-stack {gap:14px}
   .lc-label {padding:14px 16px 9px;gap:12px;border-radius:16px 16px 0 0;background:linear-gradient(165deg,var(--lc-tint),transparent 72%)}
   .lc-label>span {display:flex;align-items:center;gap:10px;flex:1}
-  .lc-label small {margin:0;flex:1;font-size:13px}
-  .lc-label small svg {margin-left:auto}
+  .lc-label small {margin:0 0 0 auto;padding:4px 8px 4px 11px;gap:5px;white-space:nowrap;font-size:13px;border-radius:20px;background:var(--lc-tint)}
+  .lc-label small svg {height:16px;width:16px}
   .lc-list {margin:0 16px 6px}
   .lc-list a {font-size:15px;padding:10px 0;gap:12px;line-height:1.55}
   .lc-list a>span {text-wrap:pretty}
@@ -111,13 +125,15 @@ body>header>div:first-child {min-height:56px}
   .lc-grid aside {grid-template-columns:100%}
   .lc-tags a {min-height:36px}
   .lc-year {padding-block:10px}
-  .lc-back {margin-bottom:14px}
-  .lc-nav {justify-content:space-around}
-  .lc-nav a {padding:8px 6px;font-size:13px}
+  .lc-back {margin:-6px 0 6px;min-height:38px}
+  .lc-detail .lc-top {gap:9px;margin:0}
+  .lc-detail .lc-top h1 {font-size:22px}
+  .lc-detail .lc-top span {margin:0 0 0 auto}
+  .lc-nav a {font-size:clamp(12px,3.45vw,14px)}
   .lc-post {padding:18px}
   .lc-post h2 {font-size:18px}
   .lc-post p {font-size:15px}
   .lc-meta,.lc-meta time {font-size:13px}
 }
 
-.lc-intro {font-size:15px;line-height:1.8;color:var(--lc-sub);margin:-5px 0 3px}
+.lc-intro {text-wrap:balance;font-size:15px;line-height:1.8;color:var(--lc-sub);margin:-5px 0 3px}

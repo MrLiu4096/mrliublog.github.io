@@ -1,0 +1,63 @@
+{{ define "main" }}
+  {{ .Store.Set "suppressBackgroundCanvas" true }}
+  {{ with resources.Get "css/liu-about.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  <article class="la">
+    <header class="la-hero">
+      <div class="la-intro">
+        <div class="la-id">
+          {{ with resources.Get "img/avatar.webp" }}<img src="{{ .RelPermalink }}" width="50" height="50" alt="">{{ end }}
+          <h1>{{ .Title }}</h1>
+        </div>
+        <p class="la-hi">{{ .Params.greeting }}</p>
+        <p class="la-lead">{{ .Params.intro }}</p>
+      </div>
+      {{ partial "liu-desk.html" . }}
+    </header>
+    <nav class="la-topics" aria-label="按分类浏览文章">
+      {{ range .Params.interests }}
+        {{ $topic := site.GetPage (printf "/categories/%s" .category) }}
+        {{ if not $topic }}{{ errorf "Missing About category %q" .category }}{{ end }}
+        <a href="{{ $topic.RelPermalink }}" data-interest="{{ .icon }}">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            {{ if eq .icon "radio" }}<path d="M7 3a13 13 0 0 0 0 18M11 7a7 7 0 0 0 0 10M25 3a13 13 0 0 1 0 18M21 7a7 7 0 0 1 0 10M10 29l6-15 6 15m-10-5h8"/><circle cx="16" cy="12" r="2"/>
+            {{ else if eq .icon "nas" }}<rect x="3" y="4" width="26" height="10" rx="3"/><rect x="3" y="18" width="26" height="10" rx="3"/><path d="M8 9h.4M8 23h.4M18 9h6m-6 14h6"/>
+            {{ else if eq .icon "cube" }}<path d="M16 2 29 9v14L16 30 3 23V9ZM3 9l13 7 13-7M16 16v14M10 6l13 7v7l6-3M9 12l13-7"/>
+            {{ else if eq .icon "terminal" }}<rect x="2" y="4" width="28" height="24" rx="4"/><path d="M2 10h28M7 7h.2m3.5 0h.2M8 15l4 4-4 4m9 0h6"/>
+            {{ else if eq .icon "router" }}<rect x="2" y="18" width="28" height="10" rx="3"/><path d="M5 18V7m22 11V7M10 7q6-6 12 0m-9 4q3-3 6 0m-3 3h.1M7 23h5m8 0h.3m4 0h.3"/>{{ end }}
+          </svg>
+          <strong>{{ $topic.Title }}</strong><span>{{ .note }}</span>
+        </a>
+      {{ end }}
+    </nav>
+    <div class="la-columns">
+      {{ $parts := split .Content "<!-- game -->" }}
+      <div class="la-copy" id="automation">{{ index $parts 0 | safeHTML }}</div>
+      <a class="la-game" href="{{ (site.GetPage "/games/wuyiba").RelPermalink }}">
+        <div class="la-game-heading"><strong>吴一把</strong><span>30 秒一局</span></div>
+        <p>两只猫，三句话，谁也不服谁。</p>
+        <img src="/games/covers/wuyiba.svg" alt="" width="548" height="363">
+        <span class="la-play">来吴一把 <span aria-hidden="true">→</span></span>
+      </a>
+      {{ with index $parts 1 }}<div class="la-copy">{{ . | safeHTML }}</div>{{ end }}
+      <section class="la-history la-notes">
+        <h2>小站的来路</h2>
+        <ol>
+          {{ range .Params.milestones }}
+            <li><strong>{{ .title }}</strong><p>{{ .text }}</p></li>
+          {{ end }}
+        </ol>
+        <a href="/posts/">翻翻文章归档 <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+    <figure id="photo" class="la-photo">
+      {{ with resources.Get "img/background-dark.webp" }}
+        {{ $night := .Resize "1680x webp q86" }}
+        {{ $sm := .Resize "820x webp q84" }}
+        <img src="{{ $night.RelPermalink }}" srcset="{{ $sm.RelPermalink }} 820w, {{ $night.RelPermalink }} 1680w" sizes="(max-width: 760px) 100vw, 1080px" width="{{ $night.Width }}" height="{{ $night.Height }}" alt="夜色下，圆拱里的一扇窗透出暖光" loading="lazy">
+      {{ end }}
+      <figcaption><p>{{ site.Params.author.headline }}</p>谢谢你来坐坐。下次见。</figcaption>
+    </figure>
+  </article>
+{{ end }}

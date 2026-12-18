@@ -15,8 +15,28 @@
 {{ $posts := $archive.Pages.ByDate.Reverse }}
 <div class="lc">
   {{ if eq .Kind "taxonomy" }}
-    <header class="lc-top">
-      <h1>文章分类</h1><span>{{ len $topics }} 个分类 · {{ len $posts }} 篇文章</span>
+    <header class="lc-top lc-overview">
+      <div class="lc-heading">
+        <h1>文章分类</h1><span>{{ len $topics }} 个分类 · {{ len $posts }} 篇文章</span>
+      </div>
+      <svg class="lc-books" aria-hidden="true" viewBox="0 0 126 82" fill="none" stroke="#263e47" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="63" cy="74" rx="59" ry="4" fill="var(--lc-a)" opacity=".18" stroke="none"/>
+        <path d="M88 59C122 69 106 45 118 44" stroke-width="10"/>
+        <path d="M88 59C122 69 106 45 118 44" stroke="#ffb855" stroke-width="6"/>
+        <path d="M108 55l5 2m-10 1 1 6"/>
+        <path d="M51 28 50 8q0-4 4-2l14 9q7-2 15 0l13-9q4-2 4 2l-1 20q10 21-23 22T51 28Z" fill="#ffbc62"/>
+        <path d="m55 14 1 8 6-4m33-4-1 8-6-4" fill="#e67c50" stroke="none"/>
+        <path d="M68 16l1 5m6-6v8m7-7-1 5" stroke="#c77335" stroke-width="3"/>
+        <path d="M61 41q0-10 14-10t14 10" fill="#fff0cd" stroke="none"/>
+        <path d="M62 31q3-4 6 0m14 0q3-4 6 0m-15 4 2 1 2-1m-25 0-8-2m8 6-7 1m53-5 8-2m-8 6 7 1"/>
+        <path d="M22 58h82q-4 8 0 15H22a7.5 7.5 0 0 1 0-15" fill="#65c6b8"/>
+        <path d="M41 61h61v9H41q-6-4 0-9" fill="#fff0cd" stroke="none"/>
+        <path d="M30 58q4-8 0-15h62a7.5 7.5 0 0 1 0 15Z" fill="#72a5cd"/>
+        <path d="M32 46h44q5 4 0 9H32Z" fill="#fff0cd" stroke="none"/>
+        <path d="M46 48h8v14l-4-3-4 3Z" fill="#ed805e" stroke-width="1.4"/>
+        <path d="M55 44c0-8 13-8 13 0s-13 8-13 0m27 0c0-8 13-8 13 0s-13 8-13 0" fill="#ffedc9"/>
+        <path d="M20 20v11m-5-5h10m84-13v6m-3-3h6" stroke="#e6a343"/>
+      </svg>
     </header>
     <div class="lc-grid">
       <div class="lc-stack">
@@ -72,9 +92,12 @@
     <a class="lc-back" href="{{ .Parent.RelPermalink }}">{{ template "lc-arrow" }} 全部分类</a>
     <div class="lc-grid lc-detail">
       <nav aria-label="切换分类" class="lc-panel lc-nav">
+        {{ $short := dict "网络与路由" "网络" "系统与软件" "系统" "服务器与建站" "建站" "3D打印" "3D 打印" }}
         {{ range $topics }}
-          <a data-category="{{ .topic.Title }}" href="{{ .topic.RelPermalink }}" {{ if eq .topic.RelPermalink $.RelPermalink }}aria-current="page"{{ end }}>
-            {{ .topic.Title }}<small>{{ len .pages }}</small>
+          <a data-category="{{ .topic.Title }}" aria-label="{{ .topic.Title }}，{{ len .pages }} 篇文章" href="{{ .topic.RelPermalink }}" {{ if eq .topic.RelPermalink $.RelPermalink }}aria-current="page"{{ end }}>
+            {{ template "lc-art" .topic.Title }}
+            <span class="lc-short">{{ index $short .topic.Title | default .topic.Title }}</span>
+            <span class="lc-full">{{ .topic.Title }}</span><small>{{ len .pages }}</small>
           </a>
         {{ end }}
       </nav>
