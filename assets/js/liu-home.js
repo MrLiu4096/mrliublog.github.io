@@ -44,21 +44,20 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
   field("os").textContent = os;
   field("browser").textContent = browser ? browser[1] : "未知";
   const clock = card.querySelector("time");
-  const periods = Object.values({
-morning:['08:16','早上好，今天玩点什么？','先看看窗外的光，再想想桌上那台路由器还能怎么玩。','day'],
-day:['15:20','下午好，坐会儿吧。','窗外的风景，留在相机里。\n桌上的折腾，记在博客里。','day'],
-evening:['18:40','傍晚好，开灯啦。','天色刚好，适合出去拍两张。\n回来再接着折腾。','evening'],
-night:['22:10','晚上好，来逛逛？','从路由器到无线电，这张桌子上总有东西等着拆。','night'],
-late:['01:42','这么晚，还在折腾？','我把踩过的坑写在这儿了。\n能帮你早点收工，就值了。','night']});
-  let manual = -1;
+  const periods = {
+    morning: ['早上好，今天玩点什么？','先看看窗外的光，再想想桌上那台路由器还能怎么玩。','day'],
+    day: ['下午好，坐会儿吧。','窗外的风景，留在相机里。\n桌上的折腾，记在博客里。','day'],
+    evening: ['傍晚好，开灯啦。','天色刚好，适合出去拍两张。\n回来再接着折腾。','evening'],
+    night: ['晚上好，来逛逛？','从路由器到无线电，这张桌子上总有东西等着拆。','night'],
+    late: ['这么晚，还在折腾？','我把踩过的坑写在这儿了。\n能帮你早点收工，就值了。','night']
+  };
   function greet() {
     const now = new Date();
     const hour = now.getHours();
-    const period = hour < 5 || hour >= 23 ? 4 : hour < 12 ? 0 : hour < 17 ? 1 : hour < 20 ? 2 : 3;
-    const [sample, title, message, scene] = periods[manual < 0 ? period : manual];
-    const stamp = now.toTimeString().slice(0,5);
-    clock.textContent = manual < 0 ? stamp : sample;
-    clock.title = manual < 0 ? "当地时间" : "时段预览";
+    const period = hour < 5 || hour >= 23 ? "late" : hour < 12 ? "morning"
+      : hour < 17 ? "day" : hour < 20 ? "evening" : "night";
+    const [title, message, scene] = periods[period];
+    clock.textContent = now.toTimeString().slice(0,5);
     if (!card.classList.contains(scene) || card.querySelector("h2").textContent !== title) {
       card.classList.remove("day","evening","night");
       card.classList.add(scene);
@@ -66,12 +65,15 @@ late:['01:42','这么晚，还在折腾？','我把踩过的坑写在这儿了�
       card.querySelector(".words p").textContent = message;
     }
   }
-  card.querySelector(".period").onclick = () => {
-    manual = manual === periods.length - 1 ? -1 : manual + 1;
+  // Align updates to the local minute and catch up after a background tab resumes.
+  let clockTimer;
+  function updateClock() {
+    clearTimeout(clockTimer);
     greet();
-  };
-  greet();
-  setInterval(greet, 15000);
+    clockTimer = setTimeout(updateClock, 60000 - Date.now() % 60000);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) updateClock(); });
+  updateClock();
   card.hidden = false;
 
   const preview = card.hasAttribute("data-preview");

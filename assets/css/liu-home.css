@@ -330,9 +330,6 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 .lh-corner{display:grid;gap:16px;container-type:inline-size;--base:var(--panel);--edge:var(--line);--quiet:var(--muted);--tint:var(--wash);align-content:start}
 .lh-corner .card{margin:0}
 .lh-corner button{cursor:pointer}
-.lh-corner .room>button{display:flex;align-items:center;justify-content:center;position:absolute;inset:4px 5px auto auto;width:32px;height:32px;color:white;background:#0b22336e;border:1px solid #fff3;border-radius:50%}
-.lh-corner .room>button:hover{background:#19383cbb}
-.lh-corner .room>button svg{width:16px;height:16px}
 .lh-corner .body h2{font-size:17px;font-weight:650}
 .lh-corner .stats h2{font-size:16px;font-weight:650}
 .lh-corner .stats footer a{color:var(--accent)}
@@ -372,7 +369,6 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 .lh-corner .room{min-height:117px;position:relative;overflow:hidden}
 .lh-corner .room>svg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 .lh-corner .room time{top:10px;left:10px;font-size:16px;font-weight:650}
-.lh-corner .room button{top:6px;right:6px;width:28px;height:28px}
 .lh-corner .body{display:contents}
 .lh-corner .words{align-self:center;padding:14px 12px}
 .lh-corner .words h2{font-size:16px}
@@ -393,7 +389,6 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 @media(max-width:355px){
 .lh-corner .greet{grid-template-columns:32% minmax(0,1fr)}
 .lh-corner .room time{font-size:14px;left:7px}
-.lh-corner .room button{width:24px;height:24px}
 .lh-corner .words h2{font-size:15px}
 .lh-corner .words{padding:11px}
 }
@@ -402,7 +397,6 @@ body:has(.lh-viewer[open]) {overflow:hidden}
 .lh-corner .dayonly path:last-child,.lh-corner .nightonly path:not(:first-child){display:none}
 .lh-corner .dayonly circle,.lh-corner .nightonly path:first-child{transform:translateY(8px)}
 .lh-corner .room{border-bottom-right-radius:14px}
-.lh-corner .room>button{background:#0b223388}
 }
 @media(max-width:360px){
 .lh-corner .dayonly circle,.lh-corner .nightonly path:first-child{transform:translate(-5px,14px)}
