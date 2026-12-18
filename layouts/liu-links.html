@@ -1,0 +1,78 @@
+{{ define "main" }}
+  {{ .Store.Set "suppressBackgroundCanvas" true }}
+  {{ with resources.Get "css/liu-links.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  <article class="lf">
+    <header>
+      <div><h1>{{ .Title }}</h1><p>顺着海风，去朋友的小站坐坐。</p></div>
+      <svg class="lf-coast" viewBox="0 0 1080 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="lf-sky" x2="0" y2="1">
+            <stop stop-color="var(--sky)"/><stop offset=".76" stop-color="var(--horizon)"/>
+          </linearGradient>
+          <linearGradient id="lf-sea" x2="0" y2="1">
+            <stop stop-color="var(--water)"/><stop offset="1" stop-color="var(--deep)"/>
+          </linearGradient>
+          <linearGradient id="lf-fog">
+            <stop stop-color="var(--haze)"/><stop offset=".30" stop-color="var(--haze)" stop-opacity=".95"/>
+            <stop offset=".52" stop-color="var(--haze)" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lf-light"><stop stop-color="#ffe5a3" stop-opacity="0"/><stop offset="1" stop-color="#ffedbe" stop-opacity=".8"/></linearGradient>
+          <g id="lf-pine"><path fill="var(--pine)" d="M0 0-10 19h4l-9 14h6l-9 16h36L9 33h6L6 19h4Z"/><path stroke="var(--pine)" stroke-width="5" d="M0 45v12"/></g>
+        </defs>
+        <path fill="url(#lf-sky)" d="M0 0h1080v300H0z"/>
+        <g class="lf-day" fill="#fff7d3">
+          <circle cx="658" cy="122" r="62" opacity=".26"/><circle cx="658" cy="122" r="46"/>
+        </g>
+        <g class="lf-night" fill="#fff2c4">
+          <path transform="translate(-42 -29)" d="M657 54a38 38 0 1 0 38 53 41 41 0 0 1-38-53"/>
+          <path d="M570 46h4m118 103h2m-157-39h3m183-48h2m85 18h3m80-38h2m63 24h3m55-30h2m26 76h2m-643-60h3" stroke="#fff0b7" stroke-width="3" stroke-linecap="round"/>
+          <path d="m764 104 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm232-18 2 5 5 2-5 2-2 5-2-5-5-2 5-2zM487 39l1 5 6 2-6 1-1 6-2-6-5-1 5-2z"/>
+        </g>
+        <g fill="var(--cloud)">
+          <path d="M395 98h164q-6-12-31-10c-11-27-48-28-60-10q-32-3-38 13-22-2-35 7M940 118h140V68q-40-5-48 22-40-8-48 18-29-2-44 10"/>
+          <path d="M584 148h111q-10-7-29-6-14-19-33-5-19-4-27 7zM807 53h-79q9-6 18-5 5-11 20-8 7-15 26-9 10 3 12 13 23 0 30 9z" opacity=".7"/>
+        </g>
+        <g fill="none" stroke="var(--birds)" stroke-width="3" stroke-linecap="round">
+          <path d="M728 132q9-2 15 5 3-11 16-13m-40-35q7-2 11 4 2-7 11-10M774 96q5-1 9 4 3-7 10-8"/>
+        </g>
+        <path fill="var(--far)" d="M0 147h355l46 33 63-22 26 4 43-21 68 42 32 8 76 21 66-34 22 3 44-32 51 31 38-19 74 24 76-47v100H0Z"/>
+        <path fill="var(--hill)" d="M0 171h368l76 20 24-8 47 15 40 1 60 19H0zm706 46 62-19 46 1 80-29 49 15 61-9 76-38v86Z"/>
+        <path fill="url(#lf-sea)" d="M0 214h1080v86H0z"/>
+        <g stroke-linecap="round" fill="none">
+          <path stroke="var(--shine)" stroke-width="4" d="M632 219h49m-34 7h19m-31 9h39m-15 8h26m-45 5h16m-30 10h49m-12 8h34m-57 6h16m-35 9h50m-15 12h32"/>
+          <path stroke="var(--foam)" stroke-width="3" d="M328 245h44m100-17h41m-86 42h61m-5 10h23m-52 12h27m60-19h38m-6-6h19m-99-19h24m83-25h23m114 6h43m-59 8h21m15 25h37m-54 11h38m-25 21h43"/>
+        </g>
+        <g transform="translate(542 197)">
+          <path stroke="#364f5d" stroke-width="3" d="M2-21v75"/>
+          <path fill="#fff7dc" d="M-3-16v62h-29z"/><path fill="#ef8151" d="m7 0 22 46H7z"/>
+          <path fill="#264655" d="M-36 50h72L23 61h-48z"/><path stroke="var(--foam)" stroke-width="3" d="M-43 62h79"/>
+        </g>
+        <path fill="var(--rock)" d="m723 300 30-17 24-7 8-27 28-11 15-22 72-12 41 12 72-38 67 2v120Z"/>
+        <path fill="var(--cliff)" d="m783 292 17-37 22-4 25-24 61 1-51 22-26 35-16-9zm88 8 36-44 40-19-27 37-1 26z"/>
+        <path fill="var(--grass)" d="m774 256 24-22 27-25 49-8 75 4 131-36v56l-124 10-78-6-48 8-29 13z"/>
+        <g transform="translate(880 0)">
+          <path class="lf-night" fill="url(#lf-light)" d="M-368 46 0 88v14l-368 92Z"/>
+          <path fill="var(--wall)" d="M-19 116h38l12 98h-62z"/>
+          <path fill="var(--red)" d="M-22 139h44l3 23h-50zm-5 44h54l2 19h-58z"/>
+          <path fill="#0b2947" opacity=".18" d="M6 116h13l12 98H12z"/>
+          <path fill="#203d4b" d="M-5 209v-13a5 5 0 0 1 10 0v13zM-3 126h6v9h-6zm0 42h6v9h-6z"/>
+          <path fill="#284654" d="M-30 110h60l-7 9h-46zM-19 81h38v30h-38z"/>
+          <path fill="#ffda7d" d="M-15 85h30v19h-30z"/>
+          <path fill="#fff7c0" d="M-5 85H5v19H-5z"/>
+          <path fill="none" stroke="#233d48" stroke-width="3" d="M-28 111v-11h56v11M0 65V49M-7 83v22M7 83v22"/>
+          <path fill="var(--red)" d="M-25 82 0 62l25 20Z"/><circle cy="56" r="4" fill="#294352"/>
+        </g>
+        <use href="#lf-pine" transform="translate(1035 131) scale(1.4)"/><use href="#lf-pine" transform="translate(1068 100) scale(1.9)"/>
+        <path fill="var(--wall)" d="M937 178h65v44h-65z"/><path fill="var(--red)" d="M921 184l18-25h55l20 25z"/>
+        <path fill="var(--gable)" d="m977 184 15-20 15 20v38h-30z"/>
+        <path fill="#ffe09c" stroke="#244452" stroke-width="3" d="M945 193h10v13h-10zm16 0h10v13h-10zm26-6h9v9h-9z"/>
+        <path fill="var(--pine)" d="M835 300q90-52 128-54t117-39v93z"/>
+        <use href="#lf-pine" transform="translate(1021 181) scale(1.2)"/><use href="#lf-pine" transform="translate(1054 152) scale(1.7)"/>
+        <path fill="url(#lf-fog)" d="M0 0h1080v300H0z"/>
+      </svg>
+    </header>
+    {{ .Content }}
+  </article>
+{{ end }}
