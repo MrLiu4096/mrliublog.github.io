@@ -49,12 +49,20 @@
         {{ end }}
       {{ end }}
       <span class="lh-{{ $mode }}" aria-hidden="true" data-id="{{ $id }}" data-full="{{ $full }}"
-        data-accent="{{ $entry.accent }}" {{ if eq $i 0 }}data-current{{ end }}
+        data-accent="{{ $entry.accent }}" {{ if eq $i 0 }}data-default{{ end }}
         data-sm="{{ index $urls 0 }}" data-md="{{ index $urls 1 }}" data-lg="{{ index $urls 2 }}"
         style="--sm-photo:url('{{ index $urls 0 }}');--md-photo:url('{{ index $urls 1 }}');--lg-photo:url('{{ index $urls 2 }}')"></span>
     {{ end }}
   {{ end }}
   </div>
+  {{/* Select a single photo before the browser can request a default banner. */}}
+  {{ with resources.Get "js/liu-scenery.js" | minify }}
+    <script>{{ .Content | safeJS }}</script>
+  {{ end }}
+  <noscript><style>
+    :root:not(.dark) .lh-scenery .lh-light[data-default],
+    .dark .lh-scenery .lh-dark[data-default] {display:block}
+  </style></noscript>
   <h1>{{ replace site.Title "的博客" " 的博客" }}</h1>
   <p><span>{{ site.Params.author.headline }}</span></p>
   <div class="lh-photo-controls" hidden>

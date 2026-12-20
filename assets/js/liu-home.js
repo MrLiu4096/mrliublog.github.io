@@ -213,68 +213,7 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
 
 (() => {
   const scene = document.querySelector(".lh-scenery");
-  const controls = document.querySelector(".lh-photo-controls");
-  const viewer = document.querySelector(".lh-viewer");
-  if (!scene || !controls || !viewer) return;
-  const root = document.documentElement;
-  const mode = () => root.classList.contains("dark") ? "dark" : "light";
-  const groups = {};
-  function updateViewer() {
-    if (!viewer.open) return;
-    const group = groups[mode()];
-    viewer.querySelector("img").src = group.photos[group.index].dataset.full;
-  }
-  function show(name, index) {
-    const group = groups[name];
-    const photo = group.photos[index];
-    group.photos[group.index].removeAttribute("data-current");
-    photo.setAttribute("data-current", "");
-    group.index = index;
-    const value = photo.dataset.accent;
-    if (value) root.style.setProperty("--photo-" + name, value);
-    else root.style.removeProperty("--photo-" + name);
-    updateViewer();
-  }
-  for (const name of ["light", "dark"]) {
-    const photos = [...scene.querySelectorAll(".lh-" + name)];
-    if (!photos.length) return;
-    let saved;
-    try { saved = localStorage.getItem("liu:photo:" + name); } catch {}
-    const chosen = Math.max(0, photos.findIndex(p => p.dataset.id === saved));
-    groups[name] = {photos, index:0, target:chosen};
-    show(name, chosen);
-  }
-  // Decode before swapping, and ignore older requests on fast repeated clicks.
-  async function next() {
-    const name = mode();
-    const group = groups[name];
-    const index = group.target = (group.target + 1) % group.photos.length;
-    const photo = group.photos[index];
-    const size = matchMedia("(min-width:1200px)").matches ? "lg" :
-      matchMedia("(min-width:600px)").matches ? "md" : "sm";
-    const preview = new Image();
-    preview.src = photo.dataset[size];
-    try { await preview.decode(); } catch {
-      if (group.target === index) controls.setAttribute("title", "照片加载失败，请再换一张");
-      return;
-    }
-    if (group.target !== index) return;
-    controls.removeAttribute("title");
-    show(name, index);
-    try { localStorage.setItem("liu:photo:" + name, photo.dataset.id); } catch {}
-  }
-  for (const button of document.querySelectorAll(".lh-change")) {
-    button.addEventListener("click", next);
-  }
-  new MutationObserver(updateViewer).observe(root, {attributes:true, attributeFilter:["class"]});
-  controls.querySelector(".lh-open").addEventListener("click", () => {
-    viewer.showModal();
-    updateViewer();
-  });
-  viewer.addEventListener("click", event => {
-    if (event.target === viewer) viewer.close();
-  });
-  controls.hidden = false;
+  if (!scene) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function move() {
     scene.style.transform = reduced.matches ? "" : "translateY(" + Math.max(0, scrollY) * .14 + "px)";
