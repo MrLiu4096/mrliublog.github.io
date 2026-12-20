@@ -1,0 +1,62 @@
+{
+  "light": [
+    {
+      "id": "d1",
+      "accent": "#40647B"
+    },
+    {
+      "id": "d2",
+      "accent": "#395F8C"
+    },
+    {
+      "id": "d3",
+      "accent": "#5C5B80"
+    },
+    {
+      "id": "d4",
+      "accent": "#894637"
+    },
+    {
+      "id": "d5",
+      "accent": "#506735"
+    },
+    {
+      "id": "d6",
+      "accent": "#206766"
+    },
+    {
+      "id": "d0",
+      "accent": "#9D462B"
+    }
+  ],
+  "dark": [
+    {
+      "id": "n1",
+      "accent": "#95CCE7"
+    },
+    {
+      "id": "n2",
+      "accent": "#E6B772"
+    },
+    {
+      "id": "n3",
+      "accent": "#B6C8EB"
+    },
+    {
+      "id": "n4",
+      "accent": "#D8AEC3"
+    },
+    {
+      "id": "n5",
+      "accent": "#F19D73"
+    },
+    {
+      "id": "n6",
+      "accent": "#C7AFDD"
+    },
+    {
+      "id": "n0",
+      "accent": "#E9C58F"
+    }
+  ]
+}

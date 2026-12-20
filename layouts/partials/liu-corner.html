@@ -68,26 +68,30 @@
     </div>
   </section>
   {{ .Content }}
-  <section class="card lh-visitor" aria-label="访客网络信息" hidden {{ if hugo.IsServer }}data-preview="true"{{ end }}>
-    <div class="device-row">
-      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M12 18v3m-4 0h8"/></svg>
-      <span class="device"><span id="lh-browser"></span> · <span id="lh-os"></span></span>
+  <section class="card lh-visitor" aria-label="当前设备与网络" hidden {{ if hugo.IsServer }}data-preview="true"{{ end }}>
+    <div class="devices">
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M12 18v3m-4 0h8"/></svg>
+        <span>操作系统</span><b id="lh-os"></b>
+      </div>
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M2.5 12h19"/></svg>
+        <span>浏览器</span><b id="lh-browser"></b>
+      </div>
     </div>
     <div class="info" aria-busy="false">
-      <div><span>出口地区</span><b id="lh-region">正在识别</b></div>
       <div class="ip">
-        <span id="lh-family">出口 IP</span><bdi id="lh-ip">正在识别</bdi>
+        <span>IP</span><bdi id="lh-ip">正在识别</bdi>
         <button type="button" hidden aria-controls="lh-ip" aria-label="显示 IP" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="M2 12Q12-4 22 12 12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
       </div>
+      <div><span>地区</span><b id="lh-region">正在识别</b></div>
       <div><span>ASN</span><b id="lh-asn">正在识别</b></div>
       <div hidden><span>所属网络</span><b id="lh-network"></b></div>
-      <div hidden><span>接入节点</span><b id="lh-edge"></b></div>
       <div class="timing">
         <span id="lh-metric">往返延迟</span>
         <b id="lh-delay" role="status">查询中…</b>
         <button type="button" class="recheck" disabled>重测</button>
       </div>
-      <small id="lh-note"></small>
     </div>
   </section>
 </div>

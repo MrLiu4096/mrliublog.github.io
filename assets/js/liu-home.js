@@ -69,17 +69,26 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
   if (!card) return;
   const ua = navigator.userAgent;
   const os = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? "iPadOS"
-    : /iPhone|iPod/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android"
+    : /iPhone|iPod/.test(ua) ? "iOS" : /HarmonyOS/.test(ua) ? "HarmonyOS" : /Android/.test(ua) ? "Android"
     : /Windows/.test(ua) ? "Windows" : /CrOS/.test(ua) ? "ChromeOS"
     : /Macintosh/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : "未知";
-  const browser = [
-    [/MicroMessenger/, "微信"], [/Edg(e|A|iOS)?\//, "Edge"], [/OPR\//, "Opera"],
-    [/SamsungBrowser/, "Samsung Internet"], [/Firefox|FxiOS/, "Firefox"],
-    [/Chrome|CriOS/, "Chrome"], [/Safari/, "Safari"]
-  ].find(([pattern]) => pattern.test(ua));
+  const browsers = [
+    [/MicroMessenger\/(\d+)/, "微信"], [/MQQBrowser\/(\d+)/, "QQ 浏览器"],
+    [/Edg(?:e|A|iOS)?\/(\d+)/, "Edge"], [/(?:OPR|OPiOS)\/(\d+)/, "Opera"],
+    [/SamsungBrowser\/(\d+)/, "Samsung Internet"], [/(?:Firefox|FxiOS)\/(\d+)/, "Firefox"],
+    [/(?:Chrome|CriOS)\/(\d+)/, "Chrome"], [/Version\/(\d+).*Safari\//, "Safari"]
+  ];
   const field = name => card.querySelector("#lh-" + name);
   field("os").textContent = os;
-  field("browser").textContent = browser ? browser[1] : "未知";
+  let browser = /Safari\//.test(ua) ? "Safari" : "未知";
+  for (const [pattern, name] of browsers) {
+    const match = pattern.exec(ua);
+    if (match) {
+      browser = name + " " + match[1];
+      break;
+    }
+  }
+  field("browser").textContent = browser;
   card.hidden = false;
 
   const preview = card.hasAttribute("data-preview");
@@ -110,14 +119,13 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
     const body = await res.text();
     const elapsed = performance.now() - start;
     if (!preview) return {...JSON.parse(body), elapsed};
-    const protocol = /^http=(.+)$/m.exec(body)?.[1].toUpperCase();
     return {
       ip: /^ip=(.+)$/m.exec(body)?.[1], country: /^loc=(.+)$/m.exec(body)?.[1],
-      colo: /^colo=(.+)$/m.exec(body)?.[1], protocol, elapsed
+      elapsed
     };
   }
   function display(data, pending = false) {
-    const {country, network, asn, colo, protocol, rtt, elapsed} = data;
+    const {country, network, asn, rtt, elapsed} = data;
     const unknown = pending ? "正在识别" : "未识别";
     let region = unknown;
     if (/^[A-Z]{2}$/.test(country) && country !== "XX") {
@@ -126,7 +134,6 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
     }
     field("region").textContent = region;
     ip = /^[a-f0-9:.]{3,45}$/i.test(data.ip) ? data.ip : "";
-    field("family").textContent = ip ? (ip.includes(":") ? "IPv6" : "IPv4") : "出口 IP";
     field("ip").textContent = unknown;
     toggle.hidden = !ip;
     reveal(false);
@@ -134,17 +141,12 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
       : Number.isInteger(asn) && asn > 0 ? "AS" + asn : unknown;
     field("network").textContent = network || "";
     field("network").parentElement.hidden = !network;
-    field("edge").textContent = [colo, protocol].filter(Boolean).join(" · ");
-    field("edge").parentElement.hidden = !colo;
 
     const hasRtt = Number.isFinite(rtt) && rtt > 0;
     const duration = hasRtt ? rtt : elapsed;
     field("metric").textContent = preview || (!hasRtt && elapsed != null) ? "请求耗时" : "往返延迟";
     field("delay").textContent = pending ? "查询中…" : !Number.isFinite(duration) ? "查询失败"
       : duration < 1 ? "<1 ms" : Math.round(duration) + " ms";
-    field("note").textContent = pending ? "" : !Number.isFinite(duration) ? "暂时无法获取连接信息，请稍后重试。"
-      : (hasRtt ? "延迟为网络出口到 Cloudflare 节点的往返时间。" : "耗时包含本站请求和响应处理时间。")
-        + "使用代理时，显示的是代理出口信息。";
     info.setAttribute("aria-busy", String(pending));
     recheck.disabled = pending;
   }
@@ -213,39 +215,65 @@ if (!CSS.supports("(animation-timeline:view()) and (animation-range:exit-crossin
   const scene = document.querySelector(".lh-scenery");
   const controls = document.querySelector(".lh-photo-controls");
   const viewer = document.querySelector(".lh-viewer");
-  if (!scene || !controls || !viewer || scene.children.length !== 2) return;
+  if (!scene || !controls || !viewer) return;
   const root = document.documentElement;
-  let dark = root.classList.contains("dark");
-  function update() {
-    const photo = scene.children[Number(dark !== scene.classList.contains("swapped"))];
-    const {full, caption} = photo.dataset;
-    controls.querySelector("span").textContent = caption;
+  const mode = () => root.classList.contains("dark") ? "dark" : "light";
+  const groups = {};
+  function updateViewer() {
     if (!viewer.open) return;
-    const image = viewer.querySelector("img");
-    image.alt = caption;
-    image.src = full;
-    viewer.querySelector("span").textContent = caption;
+    const group = groups[mode()];
+    viewer.querySelector("img").src = group.photos[group.index].dataset.full;
+  }
+  function show(name, index) {
+    const group = groups[name];
+    const photo = group.photos[index];
+    group.photos[group.index].removeAttribute("data-current");
+    photo.setAttribute("data-current", "");
+    group.index = index;
+    const value = photo.dataset.accent;
+    if (value) root.style.setProperty("--photo-" + name, value);
+    else root.style.removeProperty("--photo-" + name);
+    updateViewer();
+  }
+  for (const name of ["light", "dark"]) {
+    const photos = [...scene.querySelectorAll(".lh-" + name)];
+    if (!photos.length) return;
+    let saved;
+    try { saved = localStorage.getItem("liu:photo:" + name); } catch {}
+    const chosen = Math.max(0, photos.findIndex(p => p.dataset.id === saved));
+    groups[name] = {photos, index:0, target:chosen};
+    show(name, chosen);
+  }
+  // Decode before swapping, and ignore older requests on fast repeated clicks.
+  async function next() {
+    const name = mode();
+    const group = groups[name];
+    const index = group.target = (group.target + 1) % group.photos.length;
+    const photo = group.photos[index];
+    const size = matchMedia("(min-width:1200px)").matches ? "lg" :
+      matchMedia("(min-width:600px)").matches ? "md" : "sm";
+    const preview = new Image();
+    preview.src = photo.dataset[size];
+    try { await preview.decode(); } catch {
+      if (group.target === index) controls.setAttribute("title", "照片加载失败，请再换一张");
+      return;
+    }
+    if (group.target !== index) return;
+    controls.removeAttribute("title");
+    show(name, index);
+    try { localStorage.setItem("liu:photo:" + name, photo.dataset.id); } catch {}
   }
   for (const button of document.querySelectorAll(".lh-change")) {
-    button.addEventListener("click", () => {
-      scene.classList.toggle("swapped");
-      update();
-    });
+    button.addEventListener("click", next);
   }
-  new MutationObserver(() => {
-    if (dark === root.classList.contains("dark")) return;
-    dark = !dark;
-    scene.classList.remove("swapped");
-    update();
-  }).observe(root, {attributes:true, attributeFilter:["class"]});
+  new MutationObserver(updateViewer).observe(root, {attributes:true, attributeFilter:["class"]});
   controls.querySelector(".lh-open").addEventListener("click", () => {
     viewer.showModal();
-    update();
+    updateViewer();
   });
   viewer.addEventListener("click", event => {
     if (event.target === viewer) viewer.close();
   });
-  update();
   controls.hidden = false;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   function move() {
