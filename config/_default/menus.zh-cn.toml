@@ -25,6 +25,11 @@
   weight = 25
 
 [[main]]
+  name = "留言板"
+  pageRef = "guestbook"
+  weight = 27
+
+[[main]]
   name = "友链"
   pageRef = "links"
   weight = 30

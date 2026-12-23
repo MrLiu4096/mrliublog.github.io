@@ -1,0 +1,29 @@
+{{ if or (eq .Section "posts") (eq .Layout "liu-guestbook") }}
+{{ $book := eq .Layout "liu-guestbook" }}
+{{ with resources.Get "css/liu-comments.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+<section id="comments" class="talk" data-key="{{ .Params.commentPath | default .RelPermalink }}" data-book="{{ if $book }}yes{{ else }}no{{ end }}" aria-label="{{ if $book }}留言板{{ else }}文章评论{{ end }}">
+  <form id="talk-compose" method="post">
+    <div class="talk-fields">
+      <label>昵称 <em>必填</em><input name="nick" autocomplete="nickname" required maxlength="32" placeholder="怎么称呼你？"></label>
+      <label>邮箱 <em>选填 · 不公开</em><input name="mail" autocomplete="email" type="email" maxlength="160" placeholder="name@example.com"></label>
+      <label>网站 <em>选填 · 公开</em><input name="link" autocomplete="url" type="url" maxlength="256" placeholder="https://"></label>
+    </div>
+    <button type="button" id="talk-cancel" hidden></button>
+    <textarea aria-label="正文" name="message" maxlength="2000" required rows="5" placeholder="{{ if $book }}最近在折腾什么？也欢迎来交换友链。{{ else }}分享你的经验，或附上设备型号、版本和出错步骤。请先隐去敏感信息。{{ end }}"></textarea>
+    <div class="talk-head"><div><button type="button" id="talk-emoji" aria-expanded="false" aria-label="表情">☺</button> <span>支持加粗、斜体和代码</span></div><output>0 / 2000</output></div>
+    <div id="talk-faces" hidden></div>
+    <div id="talk-verification"></div>
+    <div class="talk-submit"><label class="talk-opt" hidden><input type="checkbox" id="talk-opt">仅在这条{{ if $book }}留言{{ else }}评论{{ end }}收到回复时通知我</label><button class="talk-primary" type="submit" disabled>{{ if $book }}发送留言{{ else }}发表评论{{ end }}</button></div>
+  </form>
+  <div role="status" id="talk-status"></div>
+  <div class="talk-head"><h2>{{ if $book }}留言{{ else }}评论{{ end }} <span id="talk-count"></span></h2></div>
+  <div id="talk-list"></div>
+  <noscript>查看和发表留言需要启用 JavaScript。</noscript>
+  <details class="talk-privacy">
+    <summary>隐私说明</summary>
+    <p>昵称、正文和填写的网站会公开。邮箱仅用于回复提醒和识别自回复。提交时会记录 IP、地区、网络和浏览器信息，供博主管理评论和防止滥用，不会公开。提交时使用 Cloudflare 验证，邮件提醒由 Resend 发送，可在邮件中单独退订。</p>
+  </details>
+  <div class="talk-foot">Powered by <a href="https://waline.js.org/" rel="noopener noreferrer">Waline</a></div>
+</section>
+{{ with resources.Get "js/liu-comments.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
+{{ end }}

@@ -1,0 +1,15 @@
+{{ define "main" }}
+  {{ .Store.Set "suppressBackgroundCanvas" true }}
+  <article class="radio-book">
+    <header class="radio-hero">
+      <div>
+        <span class="radio-call">MR LIU　/　ON AIR</span>
+        <h1>{{ .Title }}</h1>
+        <p>这里是 Mr Liu 的无线电收发室。</p>
+        <p>聊聊最近在折腾什么，或是路过打个招呼。<br>期待收到你的回信，73！</p>
+      </div>
+      {{ partial "liu-radio.html" . }}
+    </header>
+    {{ partial "comments.html" . }}
+  </article>
+{{ end }}

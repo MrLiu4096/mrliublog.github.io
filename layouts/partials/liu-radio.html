@@ -1,0 +1,43 @@
+<svg viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="radio-art" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="ra-sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--dusk)"/></linearGradient>
+  <linearGradient id="ra-veil"><stop stop-color="var(--fog)"/><stop offset=".35" stop-color="var(--fog)" stop-opacity="0"/></linearGradient>
+  <linearGradient id="ra-wood" x2=".2" y2="1"><stop stop-color="var(--wood)"/><stop offset="1" stop-color="var(--oak)"/></linearGradient>
+  <pattern id="ra-speaker" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#0d2230"/></pattern>
+  <g id="ra-pine"><path d="M0 0-14 28h6l-12 23h9l-15 27h52L11 51h9L8 28h6Z"/></g>
+  <g id="ra-dial"><circle r="11" fill="#162633"/><circle r="8" fill="#788991"/><circle r="6" fill="#293e4c"/><path stroke="#f8d69e" stroke-width="2" d="M0-9v5"/></g>
+ </defs>
+ <rect width="640" height="320" fill="url(#ra-sky)"/>
+ <g class="ra-day"><circle cx="408" cy="73" r="52" fill="#ffe3aa" opacity=".46"/><circle cx="408" cy="73" r="38" fill="#fff3cc"/>
+ <path d="M85 79q27-22 54-10 23-44 65-11 27-7 59 21zm261 16q20-16 43-8 28-26 48 0 30-8 52 8Z" fill="#fff" opacity=".64"/></g>
+ <g class="ra-night" fill="#fff3c7"><path d="M432 91a34 34 0 1 1-25-54q-30 39 25 54Z"/>
+ {{ range seq 28 }}<circle cx="{{ mod (mul . 113) 640 }}" cy="{{ mod (mul . 71) 118 }}" r="{{ add 1 (mod . 2) }}"/>{{ end }}</g>
+ <path fill="var(--far)" d="M0 179 119 122 167 135 264 88 344 143 410 116 463 129 542 83 640 117V250H0Z"/>
+ <path fill="var(--near)" d="M0 130 125 172 185 147 285 186 375 158 461 172 640 102V252H0Z"/>
+ <g fill="var(--tree)">{{ range seq 14 }}<use href="#ra-pine" transform="translate({{ mul . 46 }} {{ add 131 (mod (mul . 37) 47) }}) scale(.92)"/>{{ end }}</g>
+ <g stroke="var(--tree)" fill="none" stroke-width="3"><path d="M158 207 175 41 192 207m-28-66 25 36m-29 0 26-36-18-34 14-29-14-20M175 41V12m-49 47 99-24m-105 4 38 35m-7-43 38 35m-7-43 38 35m-8-40 35 32M170 83 56 210m125-126 108 125"/></g>
+ <path fill="#624c48" d="M0 211h640v23H0ZM540 0h15v215h-15Z"/>
+ <path fill="url(#ra-wood)" d="M0 221h640v99H0Z"/>
+ <path stroke="#633d38" opacity=".35" stroke-width="2" d="M0 255h640M0 292h640M132 266h148m190 40h115M113 241h356"/>
+ <g stroke="#283843" stroke-width="9" fill="none" stroke-linejoin="round"><path d="m573 241 44-135-95-46"/><path stroke-width="14" d="M542 243h68"/></g>
+ <path fill="#ffdc8a" opacity=".28" d="m469 89 81 19 74 142-272-4Z"/>
+ <path fill="#d98039" d="m458 85 99 26q9-44-31-58t-68 32Z"/><path d="m461 86 91 25" stroke="#ffe7a2" stroke-width="9" stroke-linecap="round"/>
+ <ellipse cx="377" cy="275" rx="192" ry="15" fill="#452927" opacity=".42"/>
+ <path d="m238 151 31-20h221l23 24v101l-16 18H238Z" fill="#132332"/>
+ <path d="m236 151 32-20h218l22 20Z" fill="#546474"/>
+ <rect x="224" y="149" width="279" height="125" rx="10" fill="#304657" stroke="#192d38" stroke-width="5"/>
+ <rect x="239" y="165" width="149" height="54" rx="4" fill="#112836"/>
+ <rect x="245" y="170" width="137" height="42" rx="3" fill="#ffca69"/>
+ <g fill="#523625" font-family="monospace"><text x="251" y="195" font-size="24" font-weight="bold">14.270</text><text x="346" y="193" font-size="12">MHz</text></g>
+ <path stroke="#925122" stroke-width="6" stroke-dasharray="2 3" d="M253 204h121"/>
+ <circle cx="434" cy="204" r="36" fill="#112735"/><circle cx="434" cy="204" r="31" fill="#788c92"/><circle cx="434" cy="204" r="27" fill="#203544" stroke="#0e2434" stroke-width="3" stroke-dasharray="2 3"/>
+ <path stroke="#ffc868" stroke-width="4" d="m444 184 5-9"/><path fill="url(#ra-speaker)" d="M474 161h19v97h-19Z"/>
+ <use href="#ra-dial" x="254" y="244"/><use href="#ra-dial" x="285" y="244"/>
+ <path stroke="#102432" stroke-width="14" stroke-dasharray="16 6" d="M310 244h90"/>
+ <path stroke="#acc5c8" stroke-width="6" stroke-dasharray="11 11" d="M312 243h90"/>
+ <circle cx="455" cy="252" r="4" fill="#87eca9"/>
+ <path fill="none" d="M238 259q-4 42-51 33t-16-55" stroke="#1d2b39" stroke-width="7"/>
+ <g transform="translate(143 181) rotate(-14)"><rect width="50" height="87" rx="15" fill="#202f38"/><path stroke="#71828b" stroke-width="5" stroke-dasharray="3 5" d="M10 15h31v32H10Z"/><rect x="14" y="59" width="21" height="7" fill="#d89a60"/></g>
+ <path fill="#f9e6bc" d="m426 286 127-14 57 27-133 16Z"/><path fill="none" stroke="#be955d" stroke-width="3" d="m426 286 89 10 38-24"/>
+ <rect width="640" height="320" fill="url(#ra-veil)"/>
+</svg>
