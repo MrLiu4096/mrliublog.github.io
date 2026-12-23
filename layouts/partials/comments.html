@@ -2,6 +2,7 @@
 {{ $book := eq .Layout "liu-guestbook" }}
 {{ with resources.Get "css/liu-comments.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
 <section id="comments" class="talk" data-key="{{ .Params.commentPath | default .RelPermalink }}" data-book="{{ if $book }}yes{{ else }}no{{ end }}" aria-label="{{ if $book }}留言板{{ else }}文章评论{{ end }}">
+  <div id="talk-surface">
   <form id="talk-compose" method="post">
     <div class="talk-fields">
       <label>昵称 <em>必填</em><input name="nick" autocomplete="nickname" required maxlength="32" placeholder="怎么称呼你？"></label>
@@ -12,7 +13,6 @@
     <textarea aria-label="正文" name="message" maxlength="2000" required rows="5" placeholder="{{ if $book }}最近在折腾什么？也欢迎来交换友链。{{ else }}分享你的经验，或附上设备型号、版本和出错步骤。请先隐去敏感信息。{{ end }}"></textarea>
     <div class="talk-head"><div><button type="button" id="talk-emoji" aria-expanded="false" aria-label="表情">☺</button> <span>支持加粗、斜体和代码</span></div><output>0 / 2000</output></div>
     <div id="talk-faces" hidden></div>
-    <div id="talk-verification"></div>
     <div class="talk-submit">
       <label class="talk-opt" hidden><input type="checkbox" role="switch" id="talk-opt" autocomplete="off">{{ if $book }}留言{{ else }}评论{{ end }}收到回复时邮件通知我</label>
       <button class="talk-primary" type="submit" disabled>{{ if $book }}发送留言{{ else }}发表评论{{ end }}</button>
@@ -23,7 +23,16 @@
     <h2>{{ if $book }}留言{{ else }}评论{{ end }} <span id="talk-count"></span></h2>
     <small class="talk-credit">Powered by <a href="https://waline.js.org/" rel="noopener noreferrer">Waline</a></small>
   </div>
+  <div id="talk-pending"></div>
   <div id="talk-list"></div>
+  </div>
+  <div id="talk-veil" hidden>
+    <div id="talk-progress">
+      <div role="status" aria-live="polite"><strong id="talk-phase"></strong><span class="talk-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div id="talk-verification"></div>
+      <button type="button" id="talk-abort" hidden>取消，返回编辑</button>
+    </div>
+  </div>
   <noscript>查看和发表留言需要启用 JavaScript。</noscript>
 </section>
 {{ with resources.Get "js/liu-comments.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}

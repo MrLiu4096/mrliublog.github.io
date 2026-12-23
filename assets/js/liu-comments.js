@@ -41,6 +41,7 @@
   window.addEventListener('pageshow',syncReminder)
   function reply(item){
     if(busy)return
+    recipient=item?.nick||''
     parent=item?.id||0
     cancel.hidden=!parent
     cancel.textContent=parent?'回复 '+item.nick+'　× 取消回复':''
@@ -112,7 +113,7 @@
         else list.append(el('div','这条回复已不可见。','talk-empty'))
         list.append(btn('查看全部',()=>{history.replaceState(null,'','#comments');load()}))
       }else if(!data.count){
-        list.append(el('div',book?'还没有留言，来打个招呼吧。':'还没有评论，欢迎分享你的经验。','talk-empty'))
+        list.append(el('div',book?'还没有留言，来打个招呼吧。':'还没有评论，欢迎分享你的经验。','talk-empty talk-none'))
       }else if(page<data.totalPages){
         list.append(btn('加载更多',e=>{e.target.remove();load(page+1)}))
       }
@@ -142,6 +143,34 @@
     })
     return turnstileLoad
   }
+  const surface=$('#talk-surface'),veil=$('#talk-veil'),progress=$('#talk-progress')
+  const phase=$('#talk-phase'),abort=$('#talk-abort')
+  const cancelled=Symbol('cancelled')
+  let recipient='',posting=''
+  function position(){
+    const r=veil.getBoundingClientRect()
+    const top=Math.max(r.top,64),bottom=Math.min(r.bottom,innerHeight)
+    const half=progress.offsetHeight/2+8
+    progress.style.top=Math.max(half,Math.min(r.height-half,(top+bottom)/2-r.top))+'px'
+  }
+  function show(state){
+    veil.dataset.state=state
+    phase.textContent=state==='check'?'请完成人机验证':posting+(state==='sent'?'已提交':'发送中')
+    abort.hidden=state!=='check'
+    position()
+  }
+  const observer=new ResizeObserver(()=>{if(!veil.hidden)position()})
+  observer.observe(progress)
+  function preview(data){
+    const card=el('article',null,'talk-entry talk-pending')
+    const top=el('div',null,'talk-user')
+    top.append(el('strong',data.nick.trim()),el('b','待审核'),el('span','仅自己可见'))
+    if(data.parent)top.append(el('span','回复 '+recipient))
+    card.append(top,markdown(data.message.trim()))
+    card.tabIndex=-1
+    $('#talk-pending').prepend(card)
+    return card
+  }
   async function verify(){
     await loadCheck()
     const mount=$('#talk-verification')
@@ -151,16 +180,21 @@
         if(done)return
         done=true
         clearTimeout(timer)
-        if(widget!==undefined)turnstile.remove(widget)
-        if(value)resolve(value)
+        abort.onclick=null
+        if(value===cancelled)reject(cancelled)
+        else if(value)resolve(value)
         else reject(new Error('验证未完成，请重新提交。'))
+        if(widget!==undefined)window.turnstile.remove(widget)
       }
       const retry=()=>finish(null)
       const timer=setTimeout(retry,180000)
+      abort.onclick=()=>finish(cancelled)
       try{
-        widget=turnstile.render(mount,{
+        widget=window.turnstile.render(mount,{
           sitekey:config.siteKey,action:'comment',size:mount.clientWidth<300?'compact':'flexible',
           appearance:'interaction-only',retry:'never',callback:finish,
+          'before-interactive-callback':()=>{if(!done)show('check')},
+          'after-interactive-callback':()=>{if(!done)show('sending')},
           'error-callback':()=>{retry();return true},'timeout-callback':retry,'expired-callback':retry
         })
       }catch{retry()}
@@ -173,30 +207,55 @@
     syncReminder()
     const fields=Object.fromEntries(new FormData(form))
     if(!fields.nick.trim()||!fields.message.trim()){say('请填写昵称和正文。',true);return}
+    if(/^mr\s*liu$/i.test(fields.nick.trim())){
+      say('这是博主专用昵称，请更换昵称。',true)
+      form.elements.nick.focus()
+      return
+    }
     const payload={...fields,path,parent:parent||null,optedIn:config.mailEnabled&&opt.checked}
     const snapshot=JSON.stringify(payload)
     if(previous!==snapshot){ticket=crypto.randomUUID().replaceAll('-','');previous=snapshot}
+    let card
     busy=true
-    const controls=Array.from(form.elements).filter(e=>e.matches('button,input,textarea'))
-    controls.forEach(e=>e.disabled=true)
+    posting=parent?'回复':book?'留言':'评论'
+    say('')
+    faces.hidden=true
+    $('#talk-emoji').setAttribute('aria-expanded','false')
+    surface.inert=true
+    send.disabled=true
+    veil.hidden=false
+    window.addEventListener('scroll',position,{passive:true})
+    window.addEventListener('resize',position)
+    show('sending')
     try{
-      say('正在验证…')
       const challenge=await verify()
-      say('正在提交…')
+      show('sending')
       const response=await call('/comments',{...payload,ticket,challenge})
-      if(!response.waiting)throw new Error('暂未确认提交结果，请稍后重试。')
+      if(response.waiting!==true)throw new TypeError()
       previous=null
+      show('sent')
+      await new Promise(resolve=>setTimeout(resolve,550))
+      card=preview(payload)
       box.value='';box.oninput()
       opt.checked=false
-      busy=false;reply(null)
-      say('已收到，审核通过后会在这里显示。')
     }catch(err){
-      say(err.name==='Error'?err.message:'暂未确认提交结果，请保留内容并稍后重试。',true)
+      if(err!==cancelled)say(err.name==='Error'?err.message:'还没收到提交结果，原文已保留。请稍后重试。',true)
     }finally{
+      window.removeEventListener('scroll',position)
+      window.removeEventListener('resize',position)
+      veil.hidden=true
+      $('#talk-verification').replaceChildren()
+      surface.inert=false
       busy=false
-      controls.forEach(e=>e.disabled=false)
+      send.disabled=false
+      if(card){
+        reply(null)
+        card.focus({preventScroll:true})
+        card.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+      }else send.focus({preventScroll:true})
     }
   }
+
   function start(){
     configure()
     const focus=/^#reply-([1-9]\d{0,14})$/.exec(location.hash)

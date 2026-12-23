@@ -77,5 +77,29 @@ body:has(.radio-book) .liu-header a[href$="/guestbook/"]{color:var(--accent,#188
 .talk-entry em{color:inherit;font:inherit;font-style:italic;margin:0}
 .talk-user i{flex:none}
 .talk-user span,.talk-user strong,.talk-user a{overflow-wrap:anywhere;min-width:0}
-#talk-verification:not(:empty){margin-top:8px}
 @media(max-width:355px){.talk form{padding:10px}.talk .talk-opt{font-size:13px}}
+
+.talk{position:relative;isolation:isolate;font-family:var(--liu-system);font-size:16px}
+.talk input:not([type=checkbox]),.talk textarea,.talk-entry p{font:400 16px/1.7 var(--liu-system)}
+.talk input:not([type=checkbox]):focus,.talk textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 15%,transparent)}
+#talk-surface{display:flow-root}
+#talk-veil{position:absolute;inset:0;z-index:3;background:rgba(0,0,0,.73);color:#fff;border-radius:16px}
+#talk-progress{position:absolute;left:50%;top:50%;width:calc(100% - 20px);max-width:330px;text-align:center;transform:translate(-50%,-50%);font-size:18px}
+#talk-verification{width:100%;display:flex;justify-content:center}
+#talk-veil[data-state=check] #talk-verification{margin-top:14px}
+#talk-abort{margin:10px auto 0;padding:4px 10px;color:#fff;font-size:15px}
+.talk-dots{display:inline-flex;vertical-align:middle;gap:4px;margin-left:6px}
+.talk-dots i{display:block;width:5px;height:5px;background:white;border-radius:50%}
+#talk-veil:not([data-state=sending]) .talk-dots{display:none}
+.talk-pending{background:var(--tint);padding:15px 16px;border:0;border-radius:12px}
+.talk-pending .talk-user b{color:var(--ink);background:var(--paper)}
+#talk-pending:not(:empty)+#talk-list .talk-none{display:none}
+@keyframes talk-pulse{0%,65%,100%{opacity:.45;transform:translateY(0)}32%{opacity:1;transform:translateY(-4px)}}
+@keyframes talk-fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #talk-veil,.talk-pending{animation:talk-fade .16s ease-out}
+ .talk-dots i{animation:talk-pulse 1.05s ease-in-out infinite}
+ .talk-dots i:nth-child(2){animation-delay:.14s}
+ .talk-dots i:nth-child(3){animation-delay:.28s}
+}
+@media(forced-colors:active){.talk input:focus,.talk textarea:focus{outline:2px solid Highlight!important}}
