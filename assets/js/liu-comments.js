@@ -87,7 +87,7 @@
     try{
       config=await call('/config')
       syncReminder()
-      send.disabled=!config.accepting||!config.siteKey
+      send.disabled=!config.accepting||(config.turnstileRequired!==false&&!config.siteKey)
       if(send.disabled)say('暂时无法提交，仍可阅读已公开的内容。')
       else say('')
     }catch{
@@ -228,9 +228,13 @@
     window.addEventListener('resize',position)
     show('sending')
     try{
-      const challenge=await verify()
-      show('sending')
-      const response=await call('/comments',{...payload,ticket,challenge})
+      const submission={...payload,ticket}
+      // An older Worker omits this setting and still requires a token.
+      if(config.turnstileRequired!==false){
+        submission.challenge=await verify()
+        show('sending')
+      }
+      const response=await call('/comments',submission)
       if(response.waiting!==true)throw new TypeError()
       previous=null
       show('sent')
