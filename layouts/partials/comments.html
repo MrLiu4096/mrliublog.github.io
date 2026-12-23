@@ -13,17 +13,18 @@
     <div class="talk-head"><div><button type="button" id="talk-emoji" aria-expanded="false" aria-label="表情">☺</button> <span>支持加粗、斜体和代码</span></div><output>0 / 2000</output></div>
     <div id="talk-faces" hidden></div>
     <div id="talk-verification"></div>
-    <div class="talk-submit"><label class="talk-opt" hidden><input type="checkbox" id="talk-opt">仅在这条{{ if $book }}留言{{ else }}评论{{ end }}收到回复时通知我</label><button class="talk-primary" type="submit" disabled>{{ if $book }}发送留言{{ else }}发表评论{{ end }}</button></div>
+    <div class="talk-submit">
+      <label class="talk-opt" hidden><input type="checkbox" role="switch" id="talk-opt" autocomplete="off">{{ if $book }}留言{{ else }}评论{{ end }}收到回复时邮件通知我</label>
+      <button class="talk-primary" type="submit" disabled>{{ if $book }}发送留言{{ else }}发表评论{{ end }}</button>
+    </div>
   </form>
   <div role="status" id="talk-status"></div>
-  <div class="talk-head"><h2>{{ if $book }}留言{{ else }}评论{{ end }} <span id="talk-count"></span></h2></div>
+  <div class="talk-head talk-heading">
+    <h2>{{ if $book }}留言{{ else }}评论{{ end }} <span id="talk-count"></span></h2>
+    <small class="talk-credit">Powered by <a href="https://waline.js.org/" rel="noopener noreferrer">Waline</a></small>
+  </div>
   <div id="talk-list"></div>
   <noscript>查看和发表留言需要启用 JavaScript。</noscript>
-  <details class="talk-privacy">
-    <summary>隐私说明</summary>
-    <p>昵称、正文和填写的网站会公开。邮箱仅用于回复提醒和识别自回复。提交时会记录 IP、地区、网络和浏览器信息，供博主管理评论和防止滥用，不会公开。提交时使用 Cloudflare 验证，邮件提醒由 Resend 发送，可在邮件中单独退订。</p>
-  </details>
-  <div class="talk-foot">Powered by <a href="https://waline.js.org/" rel="noopener noreferrer">Waline</a></div>
 </section>
 {{ with resources.Get "js/liu-comments.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" defer></script>{{ end }}
 {{ end }}

@@ -27,7 +27,18 @@
     if(!r.ok)throw new Error(data.error||'暂时不可用，请稍后重试。')
     return data
   }
-  opt.onchange=()=>{mail.required=opt.checked}
+  let lastAddress=''
+  function syncReminder(){
+    const address=mail.value.trim().toLowerCase()
+    const available=config?.mailEnabled && mail.validity.valid &&
+      /^[a-z0-9_+%~-]+(?:\.[a-z0-9_+%~-]+)*@(?:[a-z0-9-]+\.)+[a-z]{2,63}$/.test(address)
+    if(!available||address!==lastAddress)opt.checked=false
+    opt.parentElement.hidden=!available
+    lastAddress=address
+  }
+  mail.addEventListener('input',syncReminder)
+  mail.addEventListener('change',syncReminder)
+  window.addEventListener('pageshow',syncReminder)
   function reply(item){
     if(busy)return
     parent=item?.id||0
@@ -74,8 +85,7 @@
   async function configure(){
     try{
       config=await call('/config')
-      opt.parentElement.hidden=!config.mailEnabled
-      if(!config.mailEnabled){opt.checked=false;mail.required=false}
+      syncReminder()
       send.disabled=!config.accepting||!config.siteKey
       if(send.disabled)say('暂时无法提交，仍可阅读已公开的内容。')
       else say('')
@@ -160,6 +170,7 @@
   form.onsubmit=async e=>{
     e.preventDefault()
     if(send.disabled||busy||!config?.accepting)return
+    syncReminder()
     const fields=Object.fromEntries(new FormData(form))
     if(!fields.nick.trim()||!fields.message.trim()){say('请填写昵称和正文。',true);return}
     const payload={...fields,path,parent:parent||null,optedIn:config.mailEnabled&&opt.checked}
@@ -176,7 +187,7 @@
       if(!response.waiting)throw new Error('暂未确认提交结果，请稍后重试。')
       previous=null
       box.value='';box.oninput()
-      opt.checked=false;opt.onchange()
+      opt.checked=false
       busy=false;reply(null)
       say('已收到，审核通过后会在这里显示。')
     }catch(err){
