@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#343432">
-<title>吴一把 · 九猫版</title>
+<title>吴一把</title>
 <link rel="canonical" href="https://www.ljx1.com/games/wuyiba/">
 <meta name="description" content="「老吴！」「内个内个……」「哈——！」两只猫加起来只会三句话，偏偏谁都要说最后一句。来《吴一把》吵上 30 秒，看看谁是今天的吴王。">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mr Liu 的博客">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="吴一把 · 30 秒猫咪对战小游戏">
+<meta property="og:title" content="吴一把">
 <meta property="og:description" content="「老吴！」「内个内个……」「哈——！」两只猫加起来只会三句话，偏偏谁都要说最后一句。来《吴一把》吵上 30 秒，看看谁是今天的吴王。">
 <meta property="og:url" content="https://www.ljx1.com/games/wuyiba/">
 <meta property="og:image" content="https://www.ljx1.com/games/wuyiba/preview.jpg">
@@ -98,8 +98,7 @@ button:disabled{opacity:.65;cursor:default}
 dialog{border-radius:18px;max-height:92svh;overflow:auto}
 dialog h3{margin-bottom:10px}
 #guide p{text-align:left;margin:10px 0;font-size:15px;line-height:1.7}
-#guide .close,#break .close{background:var(--chalk);color:var(--bg);width:100%;font-weight:700}
-#break .close{margin-top:8px}
+#guide .close{background:var(--chalk);color:var(--bg);width:100%;font-weight:700}
 body:has(dialog[open]) #scene *{animation-play-state:paused}
 @media(pointer:coarse){main kbd,#keys kbd{display:none}}
 @media(min-width:720px) and (min-aspect-ratio:6/5), (orientation:landscape) and (max-height:560px) and (min-width:470px){
@@ -298,10 +297,21 @@ footer:before{content:"";order:1;width:1px;height:1em;background:var(--rule)}
  #select .choices button[aria-pressed=true]:after{right:3px}
 }
 nav .home-sign{color:var(--chalk);display:flex;align-items:center;min-width:36px}nav .home-sign svg{width:clamp(34px,10cqw,48px);height:auto}
+/* The cat rests its paws on the top edge of the pause panel. */
+#break{width:min(188px,88vw);padding:0;border:0;background:transparent;box-shadow:none;border-radius:0}
+#break::backdrop{background:rgb(13 13 12 / 66%);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#break .groom{display:block;position:relative;width:78%;margin:0 auto -19px;pointer-events:none;fill:var(--bg);stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#break section{padding:25px 16px 17px;border:1.5px solid #fffcf3a6;border-radius:23px;background:var(--bg)}
+#break h3{font-size:20px;line-height:1.4;letter-spacing:.12em;text-indent:.12em;margin:0;font-weight:600}
+#break .close{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:15px 0 0;width:86%;min-height:44px;background:var(--chalk);color:var(--bg);border-radius:30px;font-weight:650;line-height:1.2}
+#break .close:active{transform:scale(.96)}
+#break .lick{transform-origin:77px 61px;animation:groom 2.8s ease-in-out infinite}
+@keyframes groom{0%,20%,52%,100%{transform:scaleY(.36)}9%,31%{transform:scaleY(1)}}
+@media(max-height:240px){#break .groom{display:none}#break section{padding:12px}}
 </style></head>
 <body>
 <main>
-<h1 class="visually-hidden">吴一把 · 30 秒猫咪对战小游戏</h1>
+<h1 class="visually-hidden">吴一把</h1>
 <nav>
 <a class="brand" href="/games/" title="返回小游戏列表" aria-label="吴一把，返回小游戏列表">
 <svg id="logo" role="img" aria-label="吴一把" viewBox="0 0 212 87" fill="none" stroke="var(--chalk)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -339,9 +349,23 @@ nav .home-sign{color:var(--chalk);display:flex;align-items:center;min-width:36px
 <p><kbd>1</kbd> 或 <kbd>Q</kbd> 老吴！　<kbd>2</kbd> 或 <kbd>W</kbd> 内个内个<br><kbd>3</kbd> 或 <kbd>E</kbd> 哈——！</p>
 <p><kbd>空格</kbd> 暂停或继续</p>
 <button class="close">知道了</button></dialog>
-<dialog id="break" aria-label="已暂停"><h3>休息一下</h3><button class="close">继续吵架</button></dialog>
+<dialog id="break" aria-label="已暂停">
+<svg class="groom" viewBox="0 0 152 96" aria-hidden="true">
+ <path d="M35 74Q18 62 32 36Q29 22 34 7Q37 2 60 22Q75 18 92 22Q111 4 116 7Q122 18 119 36Q133 61 115 74Q74 84 35 74Z"/>
+ <path fill="currentColor" stroke="none" d="M32 38Q31 21 35 7Q44 8 60 22Q62 36 48 38Q40 38 32 45Z"/>
+ <path stroke="var(--bg)" stroke-width="2" d="M39 27L40 17L49 24"/>
+ <path d="M103 25L112 17L113 28M45 48Q52 56 61 49M90 49Q99 56 106 48M37 57L18 54M37 63L20 66M115 57L134 54M115 63L132 66" fill="none"/>
+ <path fill="currentColor" d="M73 52Q76 51 79 52L76 55Z"/>
+ <path fill="none" d="M76 55V58M68 59Q72 64 76 58Q80 64 84 59"/>
+ <path d="M37 89C23 88 25 70 40 70C56 69 61 87 49 89ZM36 88L36 83M44 89L44 84"/>
+ <path d="M111 76Q107 69 96 65C94 56 86 56 85 62Q78 60 79 68Q74 71 81 77C89 84 106 96 112 83Q114 80 111 76Z M85 62L87 65M79 68L83 70"/>
+ <path class="lick" d="M72 62Q72 77 80 74Q84 72 80 62Q76 60 72 62" stroke="none" fill="#efa79b"/>
+ <path stroke-width="2" fill="none" d="M126 27L133 19M132 35L143 32"/>
+</svg>
+<section><h3>中场舔毛</h3><button class="close"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 2Q1 0 3 1L11 6Q12.5 7 11 8L3 13Q1 14 1 12Z"/></svg>接着吵</button></section>
+</dialog>
 <dialog id="select" aria-labelledby="chooseTitle"><h3 id="chooseTitle">选一只猫开吵</h3><div class="choices"></div><button class="close">返回</button></dialog>
-<dialog id="records" aria-label="我的战绩"><h3>我的战绩</h3><div id="totals"></div><p id="statsLine"></p><div id="recent"></div><p id="saved"></p><button class="close">返回</button></dialog>
+<dialog id="records" aria-label="我的战绩"><h3>我的战绩</h3><div id="totals"></div><p id="statsLine"></p><div id="recent"></div><p id="saved" hidden></p><button class="close">返回</button></dialog>
 <dialog id="report" aria-label="对局战报">
 <img id="poster" alt="战报" hidden>
 <div class="actions"><a id="download" class="primary" download hidden>保存图片</a><button id="copy">分享</button><button class="close">返回</button></div>
@@ -659,6 +683,7 @@ $('#pick').onclick=()=>{
 };
 const theme=matchMedia('(prefers-color-scheme: dark)');
 const storageKey='wuyiba:matches:v1';
+const recentLimit=30;
 let canSave=true;
 const emptyStats=()=>({wins:0,losses:0,draws:0,run:0,best:0,fastest:0,blocks:0,recent:[]});
 function readStats(){
@@ -701,7 +726,7 @@ function record(m){
  stats.best=Math.max(stats.best,stats.run);
  stats.blocks=Math.max(stats.blocks,m.blocks);
  if(win&&(!stats.fastest||stats.fastest>m.seconds))stats.fastest=m.seconds;
- stats.recent=[m,...stats.recent].slice(0,30);
+ stats.recent=[m,...stats.recent].slice(0,recentLimit);
  try{localStorage.setItem(storageKey,JSON.stringify(stats))}catch{canSave=false}
 }
 function historyPanel(){
@@ -721,7 +746,11 @@ function historyPanel(){
   b.textContent=outcome(m)+'  '+label(m)+' ›';
   a.append(t);row.append(a,b);row.onclick=()=>showReport(m);list.append(row);
  }
- $('#saved').textContent=canSave?'战绩仅保存在本浏览器，最近 30 局可点开战报。':'浏览器未允许保存，当前战绩仅在本页有效。';
+ const notes=[];
+ if(!canSave)notes.push('关闭页面后战绩将丢失');
+ if(total>=recentLimit)notes.push('仅显示最近 '+recentLimit+' 局');
+ $('#saved').textContent=notes.join(' · ');
+ $('#saved').hidden=!notes.length;
  $('#records').showModal();list.scrollTop=0;pause();
 }
 function applyTheme(){
