@@ -1,17 +1,32 @@
 {{ define "main" }}
-  <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
-  <section class="arcade" aria-label="游戏列表">
+  <style>{{ partial "arcade/styles.html" . | safeCSS }}</style>
+  <h1 class="shelf-title">{{ .Title }}</h1>
+  <section class="game-shelf" aria-label="游戏列表">
     {{ range .Params.games }}
-      <a href="{{ .url | relURL }}" class="arcade-item">
+      {{ $slug := path.Base .url }}
+      <a class="playbill {{ $slug }}" href="{{ .url | relURL }}" aria-label="开始游戏，{{ .title }}，{{ .category }}，{{ .duration }}">
+        {{ if eq $slug "huarongdao" }}
+        <svg class="scene" aria-hidden="true" viewBox="0 0 500 330" preserveAspectRatio="none">
+          <path d="M0 60l20 18 24 37 21-12 32 35 40 14 58 30 57-27 60 30 18-33 24-14 9-23 24 9 40-42 15 8 26-26 32-15v281H0Z" fill="#d6d7b9"/>
+          <path d="M0 114l37 21 37 47 21-8 27 26 75-4 55 36 80-48 38 6 69-49 12 8 49-48v229H0Z" fill="#adbfaa"/>
+          <path d="M0 172l37 18 26-4 25 30 64 11 45 18 60-12 44 8 49-25 64-6 29-17 27 4 30-31v164H0Z" fill="#648c80"/>
+          <path d="M0 211l36 16 41 11 48 32 74-8 59 17 82-27 74-8 32-14 31 4 23-19v115H0Z" fill="#2f5b56"/>
+          <path d="M0 234q125 24 250 24t250-22v94H0Z" fill="#183b39"/>
+          <g transform="translate(1 -25)" fill="#32534c"><path d="M381 62q13-2 19 4 7-6 16-7-12 5-16 12-8-7-19-9M417 43q10-1 14 3 6-6 13-6-9 4-13 10-6-5-14-7M74 61q11-1 16 5 6-7 14-7-9 5-14 11-5-5-16-9"/></g>
+        </svg>
+        {{ else if eq $slug "wuyiba" }}
+        <svg class="doodles" viewBox="0 0 500 460" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round">
+          <path d="m57 64 10 10m-19 4 13 4m11-35 4 15M444 320l13-9m-10 20 11-2m-388-1 -9-3m14-6-6-7"/>
+          <path d="M430 69l4 11 11 4-11 4-4 11-4-11-10-4 10-4Z M93 169l2 7 6 2-6 2-2 7-2-7-7-2 7-2Z"/>
+          <g transform="translate(425 145) rotate(26)" fill="currentColor" stroke="none"><ellipse rx="10" ry="7"/><ellipse rx="4" ry="5" cx="-13" cy="-8"/><ellipse rx="4" ry="6" cx="-5" cy="-14"/><ellipse rx="4" ry="6" cx="6" cy="-14"/><ellipse rx="4" ry="5" cx="13" cy="-7"/></g>
+        </svg>
+        {{ end }}
+        <h2><span>{{ .title }}</span>
+          {{ if or (eq $slug "wuyiba") (eq $slug "huarongdao") }}{{ partial (printf "arcade/%s.html" $slug) . }}{{end}}
+        </h2>
+        <span class="genre">{{ .category }}<i></i>{{ .duration }}</span>
         <img class="nozoom" src="{{ .cover | relURL }}" alt="" width="548" height="363">
-        <div>
-          <span class="arcade-meta">{{ .category }} · {{ .duration }}</span>
-          <h2>{{ .title }}</h2>
-          <p>{{ .intro }}</p>
-          <span class="arcade-play">开始游戏
-            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 12 14"><path fill="currentColor" d="M1 1v12L11 7Z"/></svg>
-          </span>
-        </div>
+        <span class="launch">开始游戏<svg width="22" height="18" viewBox="0 0 22 18" aria-hidden="true"><path d="M1 9h19m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg></span>
       </a>
     {{ end }}
   </section>
