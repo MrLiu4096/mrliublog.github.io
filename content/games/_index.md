@@ -14,4 +14,10 @@ games:
     duration: 12 个棋局
     category: 滑块解谜
     intro: 移开众将，助曹操脱身。从两步入门，挑战横刀立马。
+  - title: 叠浪
+    url: /games/dielang/
+    cover: /games/covers/dielang.svg
+    duration: 挑战 2048
+    category: 数字合并
+    intro: 滑动数字方块，攒满五格就能退潮。
 ---

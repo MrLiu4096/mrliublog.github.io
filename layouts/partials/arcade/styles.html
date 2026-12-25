@@ -1,13 +1,16 @@
 .shelf-title,.playbill h2:has(svg) span{position:absolute;width:1px;height:1px;padding:0;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 #main-content:has(.game-shelf){margin-top:-60px;padding-top:clamp(10px,2svh,26px);display:grid;align-content:center}
-.game-shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin:0 0 2rem}
+.game-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin:0 0 2rem}
 .game-shelf .playbill{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;flex-direction:column;background:#393634;color:#fffdf8;text-decoration:none;padding:clamp(22px,4.4vw,52px) 0 32px;border-radius:18px;box-shadow:inset 0 0 0 1px #101a1815,0 8px 20px #1b211e12}
+.playbill.dielang{background:linear-gradient(#9dd8df,#ffeac2 52%);color:#143f4d}
+.playbill.dielang .genre{color:#295967}
 .playbill.huarongdao{background:linear-gradient(#faf2de,#eed8ab);color:#173737}
 .playbill .scene,.playbill .doodles{position:absolute;z-index:-1;pointer-events:none;inset:auto 0 0;width:100%;height:66%}
 .playbill .doodles{top:0;height:87%;color:#f4d392;opacity:.66}
 .playbill h2{display:grid;place-items:center;margin:0;width:100%;aspect-ratio:6/1}
 .playbill h2 svg{display:block;width:39%;height:auto}
 .huarongdao h2 svg{width:48%}
+.dielang h2 svg{width:42%}
 .playbill .genre{font-size:clamp(14px,1.2vw,17px);display:flex;align-items:center;gap:.75em;line-height:1.7;margin-top:14px;color:#f1dbb2}
 .playbill .genre i{width:3px;height:3px;background:currentColor;border-radius:50%}
 .huarongdao .genre{color:#435749}
@@ -26,6 +29,9 @@
  .playbill h2{align-self:end;justify-items:start;aspect-ratio:auto}
  .playbill h2 svg{width:86%}
  .huarongdao h2 svg{width:99%}
+ .dielang h2 svg{width:89%}
+ .playbill.dielang .scene{height:31%}
+ .playbill.dielang .launch,.playbill.dielang .launch svg{color:#103949}
  .playbill .genre{font-size:clamp(11px,3.4vw,16px);gap:.4em;white-space:nowrap;margin-top:9px;justify-content:start}
  .game-shelf .playbill img{width:100%;grid-row:1/4;grid-column:2;margin:0}
  .playbill .launch{align-self:start;justify-content:start;gap:8px;font-size:clamp(14px,3.8vw,17px);margin-top:8px}

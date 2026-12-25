@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 363">
+<defs>
+<g id="tile">
+<rect y="10" width="154" height="154" rx="28" fill="#104659" opacity=".25"/>
+<rect y="7" width="154" height="154" rx="28" fill="currentColor"/>
+<rect width="154" height="154" rx="28"/>
+<path d="M7 40V27Q7 7 28 7H53" stroke="white" opacity=".68" fill="none" stroke-width="5" stroke-linecap="round"/>
+</g>
+<path id="splash" d="M0 0Q-50-68-37-73Q-17-80 0 0M12 -63Q-1 -119 11 -117Q27 -113 12 -63M-28 -18Q-92 -55 -87 -40Q-82 -27 -28 -18"/>
+<path id="eight" d="M0 -3C-36 -8 -30 -47 0 -47C30 -47 36 -8 0 -3C-40 4 -31 47 0 47C31 47 40 4 0 -3Z"/>
+<path id="six" d="M23 -37C-17 -72 -53 16 -20 41C-1 57 34 43 27 14Q19 -15 -22 4"/>
+</defs>
+<ellipse cx="275" cy="307" rx="205" ry="22" fill="#12586b" opacity=".32"/>
+<g fill="#fff6da"><use href="#splash" transform="translate(87 230) rotate(-10) scale(.76)"/><use href="#splash" transform="translate(455 192) scale(-.76 .76)"/><circle cx="94" cy="98" r="8"/><circle cx="436" cy="285" r="7"/><circle cx="475" cy="217" r="10"/></g>
+<g transform="translate(52 120) rotate(-14 77 77)">
+<use href="#tile" fill="#fff6db" color="#d5b883"/>
+<use href="#eight" transform="translate(77 77) scale(.86)" fill="none" stroke="#215260" stroke-width="20"/>
+</g>
+<g transform="translate(335 88) rotate(14 77 77)">
+<use href="#tile" fill="#75d6c5" color="#269d9f"/>
+<path d="M26 52L48 37V116" fill="none" stroke="#0c4859" stroke-width="16" stroke-linejoin="round"/>
+<use href="#six" transform="translate(103 76) scale(.82)" fill="none" stroke="#0c4859" stroke-width="20"/>
+</g>
+<g transform="translate(169 112) rotate(-5 99 99) scale(1.32)">
+<use href="#tile" fill="#ffcd65" color="#d98242"/>
+<use href="#six" transform="translate(46 76) scale(.78)" stroke="#753c22" stroke-width="19" fill="none"/>
+<path d="M120 115V37H114L82 91H137" stroke="#753c22" stroke-width="14" fill="none" stroke-linejoin="round"/>
+</g>
+<g fill="#fffefa"><path d="M227 15Q223 53 194 54Q225 59 227 92Q230 58 260 54Q230 53 227 15M319 56Q316 77 296 78Q316 81 319 101Q322 82 341 78Q321 75 319 56M146 273Q144 294 126 295Q144 299 146 318Q148 298 166 295Q148 293 146 273"/></g>
+</svg>

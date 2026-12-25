@@ -20,9 +20,18 @@
           <path d="M430 69l4 11 11 4-11 4-4 11-4-11-10-4 10-4Z M93 169l2 7 6 2-6 2-2 7-2-7-7-2 7-2Z"/>
           <g transform="translate(425 145) rotate(26)" fill="currentColor" stroke="none"><ellipse rx="10" ry="7"/><ellipse rx="4" ry="5" cx="-13" cy="-8"/><ellipse rx="4" ry="6" cx="-5" cy="-14"/><ellipse rx="4" ry="6" cx="6" cy="-14"/><ellipse rx="4" ry="5" cx="13" cy="-7"/></g>
         </svg>
+        {{ else if eq $slug "dielang" }}
+        <svg class="scene" viewBox="0 0 500 330" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#ffeac2" d="M0 90H500V330H0Z"/>
+          <path fill="#73bdb9" d="M0 106Q80 92 194 110T500 91V330H0Z"/>
+          <path fill="#3399a3" d="M0 137Q76 143 166 155T500 132V330H0Z"/>
+          <path fill="#18667b" d="M0 184Q108 151 241 188T500 174V330H0Z"/>
+          <path fill="#12485f" d="M0 207Q129 253 256 217T500 216V330H0Z"/>
+          <path fill="none" stroke="#c5f6e9" stroke-width="2" d="M0 207Q129 253 256 217T500 216M0 297Q136 274 261 304T500 295" opacity=".56"/>
+        </svg>
         {{ end }}
         <h2><span>{{ .title }}</span>
-          {{ if or (eq $slug "wuyiba") (eq $slug "huarongdao") }}{{ partial (printf "arcade/%s.html" $slug) . }}{{end}}
+          {{ if or (eq $slug "wuyiba") (eq $slug "huarongdao") (eq $slug "dielang") }}{{ partial (printf "arcade/%s.html" $slug) . }}{{end}}
         </h2>
         <span class="genre">{{ .category }}<i></i>{{ .duration }}</span>
         <img class="nozoom" src="{{ .cover | relURL }}" alt="" width="548" height="363">
